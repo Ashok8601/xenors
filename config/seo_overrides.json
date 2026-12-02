@@ -170,5 +170,21 @@
   "/home/code-lab/html/html-security-links/": {
     "title": "Secure External Links in HTML: rel and target Guide",
     "description": "Learn safer external-link patterns using target, rel, noopener, noreferrer and sponsored attributes with practical HTML examples."
+  },
+  "/ai/ai-agent-human-in-the-loop-approvals-2026/": {
+    "title": "Human-in-the-Loop AI Agents: Approval Patterns & Safety",
+    "description": "Design human-in-the-loop approvals for AI agents: when to require review, safe approval flows, risk tiers, audit logs and failure controls."
+  },
+  "/ai/gen-ai-vs-ai-agents-vs-agentic-ai/": {
+    "title": "Generative AI vs AI Agents vs Agentic AI: Key Differences",
+    "description": "Compare generative AI, AI agents and agentic AI by goals, autonomy, tools, memory, risks and real-world use cases with a clear 2026 table."
+  },
+  "/ai/ai-agent-token-costs-latency-optimization-2026/": {
+    "title": "AI Agent Cost & Latency: Token Optimization Guide",
+    "description": "Reduce AI agent token cost and latency with model routing, caching, context control, tool design, batching and measurable optimization steps."
+  },
+  "/ai/openai-dots/": {
+    "title": "OpenAI Dots: What It Is, How It Works & Availability",
+    "description": "OpenAI Dots explained: what the personal agent does, how ongoing tasks work, availability, privacy considerations and practical use cases."
   }
 }
