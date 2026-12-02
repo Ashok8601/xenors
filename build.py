@@ -199,36 +199,48 @@ def add_ga4(s):
     cfg.string="""window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
 gtag('config','G-ZRZ11QPD5B',{'send_page_view':false});
 (function(){
-  let sent=false, validated=false, timer=null;
-  const looksHumanBrowser=()=>!navigator.webdriver &&
-    typeof screen!=='undefined' && screen.width>0 && screen.height>0 &&
-    Array.isArray(navigator.languages) && navigator.languages.length>0 &&
-    document.visibilityState==='visible';
-  const sendValidated=()=>{
-    if(validated||!looksHumanBrowser()) return;
-    validated=true;
+  let sent=false,timer=null,visibleSince=Date.now(),interacted=false;
+  window.xenorsAnalyticsReady=false;
+  const ua=(navigator.userAgent||'').toLowerCase();
+  const botLike=()=>navigator.webdriver ||
+    /bot|crawler|spider|headless|phantom|selenium|puppeteer|playwright|lighthouse|pagespeed|curl|wget/.test(ua) ||
+    typeof screen==='undefined' || screen.width<1 || screen.height<1 ||
+    !Array.isArray(navigator.languages) || navigator.languages.length===0;
+  const visibleLongEnough=()=>document.visibilityState==='visible' && (Date.now()-visibleSince)>=8000;
+  const validate=()=>!botLike() && document.visibilityState==='visible' && (interacted || visibleLongEnough());
+  const sendPage=()=>{
+    if(sent||!validate()) return;
+    sent=true;
+    window.xenorsAnalyticsReady=true;
+    gtag('event','page_view',{
+      page_title:document.title,
+      page_location:location.href,
+      page_path:location.pathname,
+      xenors_human_validated:1
+    });
     gtag('event','xenors_validated_human',{
       page_path:location.pathname,
       engagement_time_msec:1000
     });
+    window.dispatchEvent(new CustomEvent('xenors:analytics-ready'));
   };
-  const sendPage=()=>{
-    if(sent||!looksHumanBrowser()) return;
-    sent=true;
-    gtag('event','page_view',{
-      page_title:document.title,
-      page_location:location.href,
-      page_path:location.pathname
-    });
-    sendValidated();
+  const onInteraction=()=>{
+    interacted=true;
+    if(Date.now()-visibleSince>=1000) sendPage();
+    else setTimeout(sendPage,1000);
   };
-  const onInteraction=()=>sendPage();
-  ['pointerdown','touchstart','keydown','scroll'].forEach(ev=>
+  ['pointerdown','touchstart','keydown','wheel'].forEach(ev=>
     addEventListener(ev,onInteraction,{once:true,passive:true})
   );
+  addEventListener('scroll',()=>{
+    if(Math.abs(scrollY)>80) onInteraction();
+  },{once:true,passive:true});
   const arm=()=>{
     if(timer) clearTimeout(timer);
-    if(document.visibilityState==='visible') timer=setTimeout(sendPage,2500);
+    if(document.visibilityState==='visible'){
+      visibleSince=Date.now();
+      timer=setTimeout(sendPage,8000);
+    }
   };
   document.addEventListener('visibilitychange',arm,{passive:true});
   arm();

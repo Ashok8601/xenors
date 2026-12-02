@@ -20,8 +20,8 @@
     "description": "Learn HTML SEO basics with title tags, meta descriptions, headings, semantic structure, canonical tags and crawl-friendly markup."
   },
   "/tech/forklift-safety-light/": {
-    "title": "Forklift Warning Lights: Types, Uses & Safety Guide",
-    "description": "Compare forklift warning lights, blue and red zone lights, placement, visibility and practical safety use in warehouses and factories."
+    "title": "Forklift Safety Lights: Red Zone vs Blue Spot Guide",
+    "description": "Compare forklift red zone lights vs blue spot lights, placement, visibility, warehouse use cases and practical selection considerations."
   },
   "/ai/what-are-ai-agents-and-how-to-create-them/": {
     "title": "What Are AI Agents? How They Work and How to Build One",
@@ -40,8 +40,8 @@
     "description": "Learn git push and git pull with practical examples, remote branch workflow, common errors and safe synchronization steps."
   },
   "/home/code-lab/nodejs/express-js/": {
-    "title": "Express.js Tutorial: Routes, Middleware & REST APIs",
-    "description": "Learn Express.js fundamentals with routes, middleware, request handling and a simple REST API workflow in Node.js."
+    "title": "How to Use Express.js: Routes, Middleware & REST API",
+    "description": "Learn how to use Express.js step by step with setup, routes, middleware, request handling and a practical REST API example."
   },
   "/share-market/best-ai-crypto-trading-bots/": {
     "title": "AI Crypto Trading Bots: How to Evaluate Them Safely",
@@ -88,8 +88,8 @@
     "description": "A practical framework for evaluating stocks priced under 100 using fundamentals, liquidity, risk, valuation and business quality."
   },
   "/home/code-lab/html/html-canonical-tag/": {
-    "title": "Canonical Tag in HTML: Syntax, SEO Use & Examples",
-    "description": "Learn how to add a canonical tag in HTML, when to use it, common mistakes and how canonical URLs help consolidate duplicate signals."
+    "title": "HTML Canonical Tag Example: Syntax, SEO & Mistakes",
+    "description": "Copy a correct HTML canonical tag example, learn where it goes, when to use it, and the SEO mistakes that create duplicate-URL problems."
   },
   "/share-market/ai-stock-in-dow-jones/": {
     "title": "AI Stocks in the Dow Jones: What Investors Should Check",
@@ -124,8 +124,8 @@
     "description": "Learn logistic regression for classification, sigmoid probability, thresholds, evaluation metrics and a simple modeling workflow."
   },
   "/share-market/100-shares-of-stock-is-called/": {
-    "title": "What Is 100 Shares of Stock Called? Round Lot Explained",
-    "description": "100 shares of stock are traditionally called a round lot. Learn what that means, how odd lots differ and why lot size matters."
+    "title": "100 Shares of Stock Is Called What? Round Lot Explained",
+    "description": "100 shares of stock are traditionally called a round lot. Learn what round lots and odd lots mean and whether lot size still matters today."
   },
   "/plc/plc-basics-inputs-outputs-ladder-logic/": {
     "title": "PLC Basics: Inputs, Outputs and Ladder Logic",
@@ -170,5 +170,33 @@
   "/home/code-lab/html/html-security-links/": {
     "title": "Secure External Links in HTML: rel and target Guide",
     "description": "Learn safer external-link patterns using target, rel, noopener, noreferrer and sponsored attributes with practical HTML examples."
+  },
+  "/ai/ai-agent-human-in-the-loop-approvals-2026/": {
+    "title": "Human-in-the-Loop AI Agents: Approval Patterns & Safety",
+    "description": "Design human-in-the-loop approvals for AI agents: when to require review, safe approval flows, risk tiers, audit logs and failure controls."
+  },
+  "/ai/gen-ai-vs-ai-agents-vs-agentic-ai/": {
+    "title": "Generative AI vs AI Agents vs Agentic AI: Key Differences",
+    "description": "Compare generative AI, AI agents and agentic AI by goals, autonomy, tools, memory, risks and real-world use cases with a clear 2026 table."
+  },
+  "/ai/ai-agent-token-costs-latency-optimization-2026/": {
+    "title": "AI Agent Cost & Latency: Token Optimization Guide",
+    "description": "Reduce AI agent token cost and latency with model routing, caching, context control, tool design, batching and measurable optimization steps."
+  },
+  "/ai/openai-dots/": {
+    "title": "OpenAI Dots: What It Is, How It Works & Availability",
+    "description": "OpenAI Dots explained: what the personal agent does, how ongoing tasks work, availability, privacy considerations and practical use cases."
+  },
+  "/share-market/invest-10-and-earn-daily/": {
+    "title": "Invest $10 and Earn Daily? Returns, Risks & Reality",
+    "description": "Can you invest $10 and earn daily? See realistic return math, compounding limits, scam red flags and safer expectations before risking money."
+  },
+  "/share-market/how-to-earn-1000-rupees-per-day-from-trading/": {
+    "title": "How to Earn ₹1,000 Per Day Trading? Capital & Risk",
+    "description": "See what earning ₹1,000 per day from trading would require in capital, win rate, fees and risk—and why daily profit is never guaranteed."
+  },
+  "/plc/": {
+    "title": "PLC Courses & Tutorials: Ladder Logic, I/O and Automation",
+    "description": "Learn PLC basics through practical tutorials covering inputs, outputs, ladder logic, HMI, industrial networking and automation projects."
   }
 }

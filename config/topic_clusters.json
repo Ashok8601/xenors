@@ -3,6 +3,9 @@
     "pillar": "/ai/what-are-ai-agents-and-how-to-create-them/",
     "pages": [
       "/ai/how-to-build-an-ai-agent-with-chatgpt/",
+      "/ai/ai-agent-human-in-the-loop-approvals-2026/",
+      "/ai/ai-agent-token-costs-latency-optimization-2026/",
+      "/ai/ai-agent-workflow-automation-2026/",
       "/ai/ai-agent-memory-explained-2026/",
       "/ai/ai-agent-evaluation-testing-2026/",
       "/ai/ai-agent-guardrails-safety-2026/",
@@ -32,6 +35,41 @@
     "pillar": "/tech/ai-text-watermarking-detect-ai-content-2026/",
     "pages": [
       "/tech/ai-text-watermark-vs-ai-detector-c2pa/"
+    ]
+  },
+  "generative-agentic-ai": {
+    "pillar": "/ai/gen-ai-vs-ai-agents-vs-agentic-ai/",
+    "pages": [
+      "/ai/agentic-ai-vs-generative-ai-2026/",
+      "/ai/what-are-ai-agents-and-how-to-create-them/",
+      "/ai/multi-agent-systems-explained-2026/"
+    ]
+  },
+  "share-market-intent": {
+    "pillar": "/share-market/",
+    "pages": [
+      "/share-market/can-trading-make-you-a-billionaire/",
+      "/share-market/invest-10-and-earn-daily/",
+      "/share-market/how-to-earn-1000-rupees-per-day-from-trading/",
+      "/share-market/how-much-money-can-you-make-from-stocks-in-a-month/",
+      "/share-market/100-shares-of-stock-is-called/"
+    ]
+  },
+  "html-seo": {
+    "pillar": "/home/code-lab/html/html-seo-basics/",
+    "pages": [
+      "/home/code-lab/html/html-canonical-tag/",
+      "/home/code-lab/html/html-alt-text/",
+      "/home/code-lab/html/html-link-target-rel/",
+      "/home/code-lab/html/html-security-links/"
+    ]
+  },
+  "plc-learning": {
+    "pillar": "/plc/",
+    "pages": [
+      "/plc/plc-basics-inputs-outputs-ladder-logic/",
+      "/plc/edge-ai-vision-plc-modbus-integration/",
+      "/industrial-automation-plc-integration/"
     ]
   }
 }
