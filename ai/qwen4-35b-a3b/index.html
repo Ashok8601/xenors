@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<title>Qwen4-35B-A3B: Requirements, GGUF, Local Setup & 1M Context</title>
+<meta name="description" content="Qwen4-35B-A3B guide: hardware requirements, GGUF sizes, local setup with Ollama and llama.cpp, 1M context details, architecture, license and practical tips."/>
+<meta name="author" content="Ashok Kumar Yadav"/>
+<meta name="publisher" content="Xenors"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#0f172a"/>
+<link rel="canonical" href="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<link rel="alternate" hreflang="en" href="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<link rel="alternate" hreflang="x-default" href="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Xenors"/>
+<meta property="og:url" content="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<meta property="og:title" content="Qwen4-35B-A3B: Requirements, GGUF, Local Setup & 1M Context"/>
+<meta property="og:description" content="A practical Qwen4-35B-A3B guide covering local hardware requirements, GGUF choices, Ollama and llama.cpp setup, 1M context and architecture."/>
+<meta property="og:image" content="https://xenors.in/images/ai-392267527748.webp"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="article:published_time" content="2026-12-04T21:15:00+05:30"/>
+<meta property="article:modified_time" content="2026-12-04T21:15:00+05:30"/>
+<meta property="article:section" content="AI Models"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@xenors77"/>
+<meta name="twitter:creator" content="@xenors77"/>
+<meta name="twitter:title" content="Qwen4-35B-A3B: Requirements, GGUF, Local Setup & 1M Context"/>
+<meta name="twitter:description" content="Qwen4-35B-A3B hardware requirements, GGUF choices, local setup, 1M context, architecture and practical deployment notes."/>
+<meta name="twitter:image" content="https://xenors.in/images/ai-392267527748.webp"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://xenors.in/#organization",
+      "name":"Xenors",
+      "url":"https://xenors.in/",
+      "logo":{"@type":"ImageObject","url":"https://xenors.in/images/xenors.png"},
+      "sameAs":["https://x.com/xenors77","https://github.com/Ashok8601","https://www.linkedin.com/in/ashok-kumar-9a3ba5228","https://youtube.com/@xenors7"]
+    },
+    {
+      "@type":"Person",
+      "@id":"https://xenors.in/#author",
+      "name":"Ashok Kumar Yadav",
+      "url":"https://xenors.in/ashok-kumar-yadav-biography/"
+    },
+    {
+      "@type":"BreadcrumbList",
+      "@id":"https://xenors.in/ai/qwen4-35b-a3b/#breadcrumb",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},
+        {"@type":"ListItem","position":2,"name":"AI","item":"https://xenors.in/ai/"},
+        {"@type":"ListItem","position":3,"name":"Qwen4-35B-A3B","item":"https://xenors.in/ai/qwen4-35b-a3b/"}
+      ]
+    },
+    {
+      "@type":"TechArticle",
+      "@id":"https://xenors.in/ai/qwen4-35b-a3b/#article",
+      "mainEntityOfPage":"https://xenors.in/ai/qwen4-35b-a3b/",
+      "url":"https://xenors.in/ai/qwen4-35b-a3b/",
+      "headline":"Qwen4-35B-A3B: Requirements, GGUF, Local Setup & 1M Context",
+      "description":"Qwen4-35B-A3B guide covering requirements, GGUF, local setup, 1M context, architecture, license and deployment tips.",
+      "datePublished":"2026-12-04T21:15:00+05:30",
+      "dateModified":"2026-12-04T21:15:00+05:30",
+      "image":["https://xenors.in/images/ai-392267527748.webp"],
+      "author":{"@id":"https://xenors.in/#author"},
+      "publisher":{"@id":"https://xenors.in/#organization"},
+      "articleSection":"AI Models",
+      "keywords":[
+        "Qwen4-35B-A3B",
+        "Qwen4 35B A3B requirements",
+        "Qwen4 35B A3B local setup",
+        "Qwen4 35B A3B GGUF",
+        "Qwen4 35B A3B 1M context"
+      ],
+      "inLanguage":"en",
+      "isAccessibleForFree":true
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://xenors.in/ai/qwen4-35b-a3b/#faq",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"What are the Qwen4-35B-A3B requirements?",
+          "acceptedAnswer":{"@type":"Answer","text":"Requirements depend on format. The official BF16 checkpoint is very large, while current Q4 GGUF builds are roughly in the mid-30 GB range. Practical local use therefore depends on available RAM or VRAM, runtime, context length and quantization."}
+        },
+        {
+          "@type":"Question",
+          "name":"Can Qwen4-35B-A3B run locally?",
+          "acceptedAnswer":{"@type":"Answer","text":"Yes. The official ecosystem lists local runtimes including llama.cpp, and Ollama currently exposes Qwen4-35B-A3B variants. Quantized GGUF builds reduce memory requirements compared with BF16."}
+        },
+        {
+          "@type":"Question",
+          "name":"Does Qwen4-35B-A3B support a 1M context window?",
+          "acceptedAnswer":{"@type":"Answer","text":"Yes. The official Qwen model card lists a native context length of 1,048,576 tokens. Actual memory use and speed still depend heavily on the runtime, quantization and chosen context size."}
+        },
+        {
+          "@type":"Question",
+          "name":"Is Qwen4-35B-A3B open source?",
+          "acceptedAnswer":{"@type":"Answer","text":"The weights are publicly available and the official release is licensed under Apache 2.0. Open-weight is the more precise description for the released model weights."}
+        },
+        {
+          "@type":"Question",
+          "name":"Which Qwen4-35B-A3B GGUF should I use?",
+          "acceptedAnswer":{"@type":"Answer","text":"Choose based on memory and quality needs. Q4-class GGUFs are the practical starting point for many local users, while higher-bit quantizations need more memory but preserve more model fidelity."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--text:#101828;--muted:#596579;--line:#e4e9f0;--brand:#315efb;--brand2:#7c3aed;--soft:#eef3ff;--green:#087f5b;--amber:#a15c00;--shadow:0 18px 52px rgba(15,23,42,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f7f9fc,#f4f7fb);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.72}
+a{color:var(--brand);text-underline-offset:3px}.page{width:min(1180px,calc(100% - 28px));margin:auto;padding:30px 0 80px}.crumbs{font-size:.9rem;color:#667085;margin:0 0 18px}.crumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.crumbs li:not(:last-child)::after{content:"/";margin-left:8px;color:#a3adbb}.crumbs a{color:inherit;text-decoration:none}
+.hero{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.hero-copy{padding:46px}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--brand)}h1{font-size:clamp(2.4rem,5.2vw,4.8rem);line-height:1.02;letter-spacing:-.05em;margin:12px 0 16px}.lede{font-size:1.1rem;color:var(--muted);max-width:930px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:#667085;font-size:.9rem;margin-top:18px}
+.layout{display:grid;grid-template-columns:245px minmax(0,800px);justify-content:center;gap:42px;margin-top:42px}.toc{position:sticky;top:18px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}.toc strong{display:block;margin-bottom:8px}.toc ol{margin:0;padding-left:20px}.toc li{font-size:.85rem;margin:7px 0;color:#667085}.toc a{color:inherit;text-decoration:none}
+.content section{margin-bottom:52px;scroll-margin-top:18px}.content h2{font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.18;letter-spacing:-.025em;margin:0 0 16px}.content h3{font-size:1.2rem;margin:26px 0 9px}.content p,.content li{color:#344054}.content p{margin:0 0 18px}.content ul,.content ol{padding-left:24px}.content li{margin:8px 0}
+.quick,.note,.warning{padding:22px 24px;border-radius:16px;margin:24px 0}.quick{background:#eef4ff;border:1px solid #cbdcff}.note{background:#f0fdf4;border:1px solid #c6ecd8}.warning{background:#fff7e8;border:1px solid #efddae}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;margin:24px 0}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f8fafc;font-size:.88rem}tr:last-child td{border-bottom:0}
+code{background:#eef2f7;padding:.15em .4em;border-radius:6px}pre{background:#101828;color:#f8fafc;border-radius:14px;padding:18px;overflow:auto;line-height:1.5}pre code{background:transparent;padding:0;color:inherit}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.pill{font-size:.82rem;padding:7px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#475467}.sources{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:15px}.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;margin:11px 0}.faq summary{cursor:pointer;padding:16px 18px;font-weight:800}.faq details p{padding:0 18px 18px;margin:0}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.toc ol{columns:2}}@media(max-width:650px){.page{width:min(100% - 18px,1180px)}.hero-copy{padding:25px}.toc ol{columns:1}}
+</style>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<link href="/components/header.css" rel="stylesheet"/>
+<link href="/components/footer.css" rel="stylesheet"/>
+<link href="/components/read-also.css" rel="stylesheet"/>
+<link href="/styles/seo-global.css" rel="stylesheet"/>
+<script defer data-xenors-common="read-also-js" src="/components/read-also.js"></script>
+<script async data-xenors-ga="gtag-js" src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ11QPD5B"></script>
+<script data-xenors-ga="gtag-config">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZRZ11QPD5B');</script>
+</head>
+<body>
+<a class="xenors-skip-link" href="#xenors-main-content">Skip to main content</a>
+<header class="xenors-site-header" data-xenors-build="header">
+<div class="xenors-header-inner">
+<a class="xenors-brand" href="/" aria-label="Xenors home"><img src="/images/xenors.png" alt="Xenors" width="42" height="42" loading="lazy" decoding="async"/><span>Xenors</span></a>
+<button class="xenors-menu-toggle" type="button" aria-controls="xenors-primary-nav" aria-expanded="false" aria-label="Open navigation"><span class="xenors-menu-icon" aria-hidden="true"></span><span class="xenors-menu-label">Menu</span></button>
+<nav class="xenors-primary-nav" id="xenors-primary-nav" aria-label="Primary navigation">
+<a href="/">Home</a><a href="/ai/" aria-current="page">AI</a><a href="/tech/">Tech</a><a href="/coding/">Coding</a><a href="/plc/">PLC</a><a href="/finance/">Finance</a><a href="/share-market/">Markets</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+</nav>
+</div>
+</header>
+
+<main class="page" id="xenors-main-content">
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ai/">AI</a></li><li aria-current="page">Qwen4-35B-A3B</li></ol></nav>
+
+<header class="hero">
+<div class="hero-copy">
+<div class="eyebrow">Xenors • AI Models • December 4, 2026</div>
+<h1>Qwen4-35B-A3B: Requirements, GGUF, Local Setup and 1M Context</h1>
+<p class="x-quick-answer"><strong>Qwen4-35B-A3B</strong> is Alibaba Qwen's new open-weight multimodal MoE model with about 35B main parameters, roughly 3.8B active parameters per token, text-image-video input, a native 1,048,576-token context window and Apache-2.0 licensing. For local use, current Q4 GGUF/Ollama packages are roughly in the mid-30 GB range, so memory—not parameter count alone—is the key planning constraint.</p>
+<p class="lede">This guide answers the five questions local AI users are searching for right now: Qwen4-35B-A3B requirements, Qwen4-35B-A3B local setup, Qwen4-35B-A3B GGUF choices, Qwen4-35B-A3B 1M context behavior, and what hardware makes practical sense.</p>
+<div class="pills"><span class="pill">Qwen4-35B-A3B</span><span class="pill">Local AI</span><span class="pill">GGUF</span><span class="pill">1M context</span><span class="pill">Ollama</span><span class="pill">llama.cpp</span></div>
+<div class="meta"><span>Published Dec 4, 2026</span><span>•</span><span>Practical setup guide</span><span>•</span><span>Official-source checked</span></div>
+</div>
+</header>
+
+<div class="layout">
+<aside class="toc" aria-label="Table of contents">
+<strong>On this page</strong>
+<ol>
+<li><a href="#what-is">What it is</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#gguf">GGUF choices</a></li>
+<li><a href="#local-setup">Local setup</a></li>
+<li><a href="#context">1M context</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#performance">Performance planning</a></li>
+<li><a href="#use-cases">Best use cases</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol>
+</aside>
+
+<div class="content">
+
+<section id="what-is">
+<h2>What is Qwen4-35B-A3B?</h2>
+<p><strong>Qwen4-35B-A3B</strong> is the first widely available open model in the Qwen4 generation. The official Qwen release describes it as a causal language model with a vision encoder, a hybrid sparse architecture, 40 layers and a native one-million-token context window. Hugging Face's launch post also lists text, image and video input with text output.</p>
+<div class="quick"><strong>Short answer:</strong> if you want a new open-weight model for coding, long-document work, agents, multimodal input and local deployment, Qwen4-35B-A3B is one of the most important releases to evaluate right now.</div>
+<p>The name is easy to misread. “35B-A3B” does not mean the complete downloadable model is only 3B parameters. The core MoE language model has about 35B main parameters, while only a small subset of experts is activated for each token. The official card additionally lists a large n-gram embedding component and an MTP layer, which is why storage and runtime memory still matter.</p>
+</section>
+
+<section id="requirements">
+<h2>Qwen4-35B-A3B requirements: RAM, VRAM and storage</h2>
+<p>The most useful way to think about <strong>Qwen4 35B A3B requirements</strong> is by model format and workload. A BF16 checkpoint, an FP8 checkpoint and a Q4 GGUF have very different memory footprints.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Format / route</th><th>Approx. model size</th><th>Practical memory plan</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>BF16</td><td>About 114 GB in current local packages</td><td>High-memory workstation/server</td><td>Maximum fidelity, research, conversion</td></tr>
+<tr><td>FP8</td><td>Smaller than BF16; official/local packages vary</td><td>Modern high-VRAM GPU setup</td><td>GPU serving with better efficiency</td></tr>
+<tr><td>Q4 GGUF</td><td>Roughly 35–37 GB in current popular builds</td><td>32–64 GB system memory depending runtime/context, or sufficient unified memory</td><td>Most practical local use</td></tr>
+<tr><td>Lower-bit GGUF</td><td>Can be smaller than Q4</td><td>Lower-memory systems</td><td>Testing when capacity matters more than fidelity</td></tr>
+</tbody>
+</table></div>
+
+<div class="warning"><strong>Do not size hardware only from the download file.</strong> Runtime overhead, vision components, MTP, context cache, offload strategy and the size of the prompt can all add memory pressure.</div>
+
+<h3>Can a 24 GB GPU run Qwen4-35B-A3B?</h3>
+<p>A 24 GB GPU by itself is not enough to hold a typical Q4 package entirely in VRAM. However, llama.cpp-style CPU/GPU split execution can offload part of the model to GPU while leaving the rest in system RAM. That can make the model usable, although speed will be lower than a full-GPU deployment.</p>
+
+<h3>Can 32 GB RAM run Qwen4-35B-A3B?</h3>
+<p>It can be possible with carefully chosen GGUF builds and runtimes, but 32 GB is a tight target rather than a comfortable recommendation. The ggml community's current model notes specifically discuss low-memory behavior and lazy loading for some quantizations. For a smoother general-purpose setup, more memory gives you room for the runtime, operating system and larger contexts.</p>
+
+<h3>Recommended practical tiers</h3>
+<ul>
+<li><strong>Testing tier:</strong> 32 GB RAM with a compact quantization and conservative context.</li>
+<li><strong>Comfortable local tier:</strong> 48–64 GB RAM or unified memory for Q4-class usage.</li>
+<li><strong>GPU workstation tier:</strong> enough aggregate VRAM to keep most or all of the selected checkpoint on accelerators.</li>
+<li><strong>1M-context experiments:</strong> treat this as a separate memory-planning problem; do not assume a configuration that handles 8K or 32K prompts will also handle 1M efficiently.</li>
+</ul>
+</section>
+
+<section id="gguf">
+<h2>Qwen4-35B-A3B GGUF: which quantization should you choose?</h2>
+<p><strong>Qwen4 35B A3B GGUF</strong> is the most practical search path for many local users because GGUF works well with llama.cpp-compatible runtimes and can trade some precision for a much smaller memory footprint.</p>
+<p>Current community and ggml-org releases already provide multiple quantizations. A Q4-class build is a sensible first choice when you want a balance between quality and memory. Higher-bit quantizations consume more RAM but preserve more numerical fidelity. Very low-bit variants can be useful on constrained machines, but they should be tested against your real workload before production use.</p>
+
+<div class="note"><strong>Best default:</strong> start with a reputable Q4 GGUF, use a modest context such as 8K–32K for initial testing, verify output quality, then increase context or quantization quality only if your hardware has headroom.</div>
+
+<h3>GGUF checklist before downloading</h3>
+<ul>
+<li>Confirm the repository points back to the official <code>Qwen/Qwen4-35B-A3B</code> model.</li>
+<li>Check whether the vision projection file is separate if you need image input.</li>
+<li>Check whether MTP/speculative decoding needs an additional sidecar.</li>
+<li>Read the runtime version requirement; brand-new architectures may need a recent llama.cpp build.</li>
+<li>Do not assume every “Q4” file is identical. Quantization method and calibration can affect output quality.</li>
+</ul>
+</section>
+
+<section id="local-setup">
+<h2>Qwen4-35B-A3B local setup</h2>
+<p>There are multiple ways to run the model locally. For most users, the fastest test is Ollama. For detailed control over quantization, offloading and context, llama.cpp is the more flexible route. For production GPU serving, the official ecosystem also lists vLLM and SGLang support.</p>
+
+<h3>Option 1: Ollama</h3>
+<p>Ollama currently lists Qwen4-35B-A3B packages in its model registry. After updating Ollama to a version that supports the model, the typical workflow is:</p>
+<pre><code>ollama pull qwen4:35b-a3b
+ollama run qwen4:35b-a3b</code></pre>
+<p>For a machine with limited memory, use a quantized tag when available and start with a small context. Then test coding, document analysis and tool-use prompts before increasing resource usage.</p>
+
+<h3>Option 2: llama.cpp with GGUF</h3>
+<p>Use a current llama.cpp build that recognizes Qwen4. A typical local command looks like this conceptually:</p>
+<pre><code>llama-cli   -m Qwen4-35B-A3B-Q4_K_M.gguf   -c 16384   -ngl 99   -p "Explain the architecture of Qwen4 in five bullet points."</code></pre>
+<p>If the model does not fit entirely in VRAM, reduce GPU layers or let the runtime split work between GPU and CPU. Exact flags vary with build and platform, so use the runtime's current help output for your installed version.</p>
+
+<h3>Option 3: vLLM</h3>
+<p>vLLM published day-zero support for Qwen4-35B-A3B and describes optimizations for the model's sparse attention, n-gram embeddings and MTP behavior. This route is better suited to API serving and high-throughput GPU systems than to a low-memory laptop.</p>
+</section>
+
+<section id="context">
+<h2>Qwen4-35B-A3B 1M context: what does it really mean?</h2>
+<p>The official model card lists <strong>1,048,576 native context tokens</strong>. That makes <strong>Qwen4 35B A3B 1M context</strong> one of the release's biggest differentiators.</p>
+<p>Native support does not mean one million tokens are free to process. Long-context inference still costs memory and time. The Qwen4 architecture reduces that burden using a hybrid of linear attention and sparse attention rather than full attention in every layer. vLLM's release notes specifically emphasize the smaller cache footprint from this design.</p>
+
+<h3>When is 1M context actually useful?</h3>
+<ul>
+<li>Large software repositories and multi-file coding tasks.</li>
+<li>Long policy, legal, technical or research document collections.</li>
+<li>Agent workflows that need a long trail of observations and tool results.</li>
+<li>Video or multimodal workflows where many chunks of context accumulate.</li>
+<li>Enterprise knowledge tasks where retrieval results and instructions must coexist.</li>
+</ul>
+
+<div class="warning"><strong>Do not benchmark only at 1M.</strong> For most users, a shorter context will be much faster. Start with the smallest context that solves the task and expand only when accuracy actually benefits.</div>
+</section>
+
+<section id="architecture">
+<h2>Why Qwen4-35B-A3B is different</h2>
+<p>The official architecture combines three Gated DeltaNet-style linear-attention layers with one Qwen Sparse Attention layer in a repeating pattern. The model also uses 256 routed experts, activating a subset for each token, plus a shared expert. This is designed to reduce the cost of processing long sequences while keeping model capacity high.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Official specification</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Main language parameters</td><td>35B class</td><td>Large capacity without activating all experts every token</td></tr>
+<tr><td>Active parameters</td><td>About 3B–3.8B per token depending counting convention</td><td>Lower active compute than a dense 35B model</td></tr>
+<tr><td>Context</td><td>1,048,576 tokens native</td><td>Very long documents and agent histories</td></tr>
+<tr><td>Input</td><td>Text, image and video</td><td>Multimodal workflows</td></tr>
+<tr><td>License</td><td>Apache 2.0</td><td>Broad commercial and development flexibility subject to license terms</td></tr>
+<tr><td>Reasoning controls</td><td>Multiple effort levels including off/low/high/xhigh in supported runtimes</td><td>Trade latency and depth by task</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="performance">
+<h2>Performance planning: what to test before production</h2>
+<p>Fresh model launches create a common SEO and engineering problem: people copy benchmark numbers before independent testing catches up. A better approach is to separate official claims from your own workload.</p>
+<ol>
+<li><strong>Measure tokens per second</strong> at your real context sizes.</li>
+<li><strong>Test first-token latency</strong>, not only peak generation speed.</li>
+<li><strong>Compare Q4 versus a higher-bit quantization</strong> on the same prompts.</li>
+<li><strong>Test tool calling and structured JSON</strong> if you are building agents.</li>
+<li><strong>Evaluate long context with retrieval-style questions</strong> so you know whether information is actually retained.</li>
+<li><strong>Measure RAM and VRAM peak usage</strong> while the longest prompt is loaded.</li>
+</ol>
+<p>The vLLM team has already published impressive single-request throughput results on high-end accelerator hardware, but those results should not be used to predict laptop performance. Hardware class, runtime and quantization completely change the experience.</p>
+</section>
+
+<section id="use-cases">
+<h2>Best Qwen4-35B-A3B use cases</h2>
+<ul>
+<li><strong>Local coding assistant:</strong> repository understanding, code generation and iterative debugging.</li>
+<li><strong>Private document analysis:</strong> keeping sensitive documents on local infrastructure.</li>
+<li><strong>Agent prototypes:</strong> long-running workflows where context and tool results accumulate.</li>
+<li><strong>Multimodal automation:</strong> reading screenshots, visual UI state, documents and mixed text-image inputs.</li>
+<li><strong>Long-context research:</strong> working across large collections without immediately relying on aggressive chunking.</li>
+</ul>
+<p>If you are comparing the model with other current AI systems, see Xenors' broader <a href="/ai/">AI guides</a> and our practical coverage of <a href="/ai/google-gemini-agent-for-work-2026/">Google Gemini Agent</a>.</p>
+</section>
+
+<section id="faq" class="faq">
+<h2>Qwen4-35B-A3B FAQ</h2>
+<details><summary>What are the Qwen4-35B-A3B requirements?</summary><p>For local use, requirements depend heavily on quantization. Current Q4 packages are roughly in the mid-30 GB range, so 48–64 GB RAM or unified memory is a comfortable planning target, while more constrained setups can work with careful quantization and context choices.</p></details>
+<details><summary>Can Qwen4-35B-A3B run locally?</summary><p>Yes. Qwen lists local-compatible runtimes, Hugging Face provides the official weights, Ollama lists Qwen4 packages, and llama.cpp-compatible GGUF builds are available.</p></details>
+<details><summary>What is the best Qwen4-35B-A3B GGUF?</summary><p>There is no universal best file. Q4-class quantization is a strong default for balancing memory and quality. Choose higher precision when you have more memory and need maximum fidelity.</p></details>
+<details><summary>Does Qwen4-35B-A3B really have 1M context?</summary><p>Yes. The official Qwen model card lists a native context length of 1,048,576 tokens. Real-world speed and memory use still depend on runtime and hardware.</p></details>
+<details><summary>Is Qwen4-35B-A3B free?</summary><p>The official model weights are publicly downloadable under Apache 2.0. Hosted inference providers may charge separately for API usage or compute.</p></details>
+<details><summary>Is Qwen4-35B-A3B multimodal?</summary><p>Yes. Official release material describes text, image and video input with text output.</p></details>
+<details><summary>Can I use Qwen4-35B-A3B with Ollama?</summary><p>Yes. Ollama currently lists Qwen4-35B-A3B variants in its registry. Update Ollama before testing because support for a brand-new architecture may require a recent version.</p></details>
+<details><summary>Can I run Qwen4-35B-A3B on a 24 GB GPU?</summary><p>Not as a typical full Q4 model entirely in VRAM, but CPU/GPU offload can make local inference possible when sufficient system RAM is available.</p></details>
+</section>
+
+<section id="sources">
+<h2>Official and technical sources</h2>
+<div class="sources">
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer">Official Qwen4-35B-A3B model card on Hugging Face</a></li>
+<li><a href="https://github.com/QwenLM/Qwen4" rel="noopener noreferrer">Official Qwen4 GitHub repository</a></li>
+<li><a href="https://huggingface.co/blog/qwen4" rel="noopener noreferrer">Hugging Face launch article for Qwen4</a></li>
+<li><a href="https://ollama.com/library/qwen4" rel="noopener noreferrer">Ollama Qwen4 model registry</a></li>
+<li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" rel="noopener noreferrer">ggml-org Qwen4-35B-A3B GGUF builds and runtime notes</a></li>
+</ul>
+</div>
+<p><em>Last checked: December 4, 2026. This is a fast-moving launch. Model packages, runtimes and hosted availability may change after publication.</em></p>
+</section>
+
+</div>
+</div>
+</article>
+</main>
+<footer class="xenors-site-footer" data-xenors-build="footer">
+<div class="xenors-footer-inner"><p>© 2026 Xenors. Practical AI, technology and engineering guides.</p></div>
+</footer>
+<script>
+document.querySelectorAll('.xenors-menu-toggle').forEach(function(btn){btn.addEventListener('click',function(){var nav=document.getElementById('xenors-primary-nav');var open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));if(nav)nav.classList.toggle('is-open',!open);});});
+</script>
+</body>
+</html>
