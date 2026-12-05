@@ -1,17 +1,58 @@
-XENORS STATIC SEO / BUILD VALIDATION
-========================================================================
-HTML pages checked: 223
-Indexable pages: 220
-Sitemap URLs: 220
-Critical issues: 0
-Warnings: 0
+XENORS FULL-SITE SEO VALIDATION REPORT
+Validated: 2026-12-05
+Pull request: #34
+Branch: seo/full-site-457-rebuild-2026-12-05
 
-CRITICAL ISSUES
-------------------------------------------------------------------------
-- None
+CI proof
+--------
+HTML pages generated: 462
+Indexable sitemap URLs: 459
+Canonical redirect rules: 1926
+Validation errors: 0
+Validation warnings: 0
+Build result: PASS
 
-WARNINGS / REVIEW ITEMS
-------------------------------------------------------------------------
-- None
+Coverage enforced by validate_site.py
+-------------------------------------
+- Minimum 457 indexable URL regression gate
+- Sitemap count must exactly match indexable page count
+- Unique titles and meta descriptions
+- Single H1 on standard pages
+- Self-referencing canonical URLs
+- Canonical trailing-slash sitemap URLs
+- Robots/index/noindex policy
+- Open Graph metadata
+- Twitter metadata
+- en and x-default hreflang
+- Sitewide Organization/WebSite/Breadcrumb JSON-LD
+- Valid JSON-LD parsing
+- Internal link target checks
+- Contextual internal linking
+- Redirect target checks
+- Sitemap-to-page and canonical consistency
+- Refresh-date / sitemap lastmod checks
+- Image alt, dimensions and file-size checks
+- External script allowlist
+- Orphan-page checks
+- Intent-aware near-duplicate title checks
 
-Notes: title/description character limits are diagnostics, not direct ranking rules. A clean validator does not guarantee rankings or Core Web Vitals; production Search Console and field data must still be monitored.
+SEO repair included in PR #34
+-----------------------------
+- Reconciled source inventory to 462 canonical pages and 459 indexable URLs.
+- Rebuilt sitemap from 445 committed URLs to 459 current indexable URLs.
+- Regenerated 1,926 redirects for legacy, no-slash, double-slash, .html and /index.html variants.
+- Added sitewide canonical-support metadata, social metadata, hreflang and structured data.
+- Added concise quick-answer blocks to substantive pages at build time.
+- Strengthened contextual internal linking.
+- Rewrote priority low-CTR snippets using live Google Search Console query data.
+- Filled missing persistent source dates so shallow CI builds are reproducible.
+
+Source of proof
+---------------
+GitHub Actions workflow: Xenors full site validation
+Successful run: 47533316353
+Validator output: html_pages=462, sitemap_urls=459, redirects=1926, errors=0, warnings=0
+
+Important
+---------
+This report proves technical/build validation. It does not claim or guarantee a Google ranking position, click volume, traffic level or indexing decision. Those are measured separately in Google Search Console after deployment.

@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parent
 DIST=ROOT/'dist'
 SITE='https://xenors.in'
 TODAY=date.today().isoformat()
+MIN_INDEXABLE_URLS=457
 NOINDEX={'/404.html','/login/','/signup/'}
 PRIVATE_DIRS={'.git','dist','__pycache__'}
 PRIVATE_EXT={'.py','.md','.csv','.xlsx','.zip','.yaml','.yml'}
@@ -134,6 +135,52 @@ def ensure_property_meta(s,prop,content):
         s.head.append(t)
     t['content']=content
     return t
+
+def ensure_hreflang(s,url):
+    for lang in ('en','x-default'):
+        found=None
+        for t in s.find_all('link',rel='alternate'):
+            if t.get('hreflang')==lang:
+                found=t
+                break
+        if not found:
+            found=s.new_tag('link',rel='alternate')
+            found['hreflang']=lang
+            s.head.append(found)
+        found['href']=SITE+url
+
+def ensure_social_meta(s,url,title,desc):
+    ensure_property_meta(s,'og:type','website' if is_utility(url) else 'article')
+    ensure_property_meta(s,'og:site_name','Xenors')
+    ensure_property_meta(s,'og:url',SITE+url)
+    ensure_property_meta(s,'og:title',title)
+    ensure_property_meta(s,'og:description',desc)
+    ensure_meta(s,'twitter:card','summary_large_image')
+    ensure_meta(s,'twitter:title',title)
+    ensure_meta(s,'twitter:description',desc)
+
+def ensure_sitewide_schema(s,url,title,desc,mod):
+    old=s.find('script',id='xenors-sitewide-schema')
+    if old:
+        old.decompose()
+    parts=[p for p in url.strip('/').split('/') if p]
+    items=[{'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'}]
+    path=''
+    for i,p in enumerate(parts,2):
+        path += '/'+p
+        href=SITE+path+'/'
+        label=p.replace('-',' ').strip().title()
+        items.append({'@type':'ListItem','position':i,'name':label,'item':href})
+    graph=[
+        {'@type':'Organization','@id':SITE+'/#organization','name':'Xenors','url':SITE+'/'},
+        {'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':'Xenors','publisher':{'@id':SITE+'/#organization'}},
+        {'@type':'BreadcrumbList','@id':SITE+url+'#breadcrumb','itemListElement':items},
+    ]
+    sc=s.new_tag('script',id='xenors-sitewide-schema',type='application/ld+json')
+    sc.string=json.dumps({'@context':'https://schema.org','@graph':graph},separators=(',',':'),ensure_ascii=False)
+    s.head.append(sc)
+    if not is_utility(url) and not url.startswith('/web-stories/'):
+        ensure_property_meta(s,'article:modified_time',mod+'T00:00:00Z')
 
 def text_count(s):
     node=s.find('main') or s.body or s
@@ -390,15 +437,22 @@ def add_cluster_links(s,url,pages):
     if hub and hub!=url and hub in pages: cands.append(hub)
     for _,x in scored:
         if x not in cands: cands.append(x)
-        if len(cands)>=3: break
+        if len(cands)>=5: break
+    if len(cands)<2:
+        fallback=['/ai/','/tech/','/blog/','/coding/','/business-news/']
+        for x in fallback:
+            if x!=url and x in pages and x not in cands:
+                cands.append(x)
+            if len(cands)>=2:
+                break
     if not cands: return
     sec=s.new_tag('aside'); sec['class']='x-cluster-links'; h=s.new_tag('h2'); h.string='Continue with related guides'; sec.append(h); ul=s.new_tag('ul')
-    for x in cands[:3]:
+    for x in cands[:5]:
         li=s.new_tag('li'); a=s.new_tag('a',href=x)
         label=x.strip('/').split('/')[-1].replace('-',' ').strip()
         a.string=(label[:1].upper()+label[1:]) if label else 'Related guide'
         li.append(a); ul.append(li)
-    sec.append(ul); (s.find('main') or s.body).append(sec)
+    sec.append(ul); (s.find('main') or s.find('article') or s.body).append(sec)
 
 def ensure_single_h1(s,url,title):
     hs=s.find_all('h1')
@@ -564,9 +618,8 @@ def main():
         for c in s.find_all('link',rel='canonical'):
             if c is not s.find('link',rel='canonical'): c.decompose()
         ensure_link(s,'canonical',SITE+url)
-        ensure_property_meta(s,'og:url',SITE+url)
-        ensure_property_meta(s,'og:title',title)
-        ensure_property_meta(s,'og:description',desc)
+        ensure_hreflang(s,url)
+        ensure_social_meta(s,url,title,desc)
         # Atom discovery
         atom=s.find('link',attrs={'type':'application/atom+xml'})
         if not atom:
@@ -579,6 +632,7 @@ def main():
             raise SystemExit(f'Missing real source date for {p.relative_to(ROOT)}; add it to config/source_dates.json')
         add_ga4(s)
         add_jsonld_modified(s,mod,url,title,desc)
+        ensure_sitewide_schema(s,url,title,desc,mod)
         ensure_single_h1(s,url,title)
         # Standard shell (not AMP web stories)
         if not url.startswith('/web-stories/'):
@@ -594,8 +648,9 @@ def main():
         if url=='/sitemap/': add_complete_sitemap(s,urls)
         normalize_internal_urls(s)
         fix_images(s,url,title)
-        # Add a query-first quick answer to selected low-CTR pages without unsupported metrics.
-        if (url in CTR_META or url in SEO_OVERRIDES) and not s.find(class_='x-quick-answer'):
+        # Put a concise answer immediately after H1 on substantive pages so
+        # searchers and extraction systems can understand the page quickly.
+        if not is_utility(url) and not url.startswith('/web-stories/') and not s.find(class_='x-quick-answer'):
             mainnode=s.find('main') or s.body; h=mainnode.find('h1') if mainnode else None
             if h:
                 qa=s.new_tag('p'); qa['class']='x-quick-answer'; qa.string=desc; h.insert_after(qa)
@@ -615,6 +670,9 @@ def main():
         if r['noindex']: continue
         lines+=['  <url>',f'    <loc>{SITE+r["url"]}</loc>',f'    <lastmod>{r["dateModified"]}</lastmod>','  </url>']
     lines.append('</urlset>'); (DIST/'sitemap.xml').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    indexable_count=sum(1 for r in records if not r['noindex'])
+    if indexable_count < MIN_INDEXABLE_URLS:
+        raise SystemExit(f'Indexable URL regression: {indexable_count} < required minimum {MIN_INDEXABLE_URLS}')
     # Atom latest 30, real dates from source history/data.
     posts=[r for r in records if not r['noindex'] and not is_utility(r['url']) and not r['url'].startswith('/web-stories/')]
     posts.sort(key=lambda x:(x['dateModified'],x['url']),reverse=True); posts=posts[:30]

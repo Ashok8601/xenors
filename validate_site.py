@@ -15,6 +15,7 @@ args = ap.parse_args()
 ROOT = Path(args.root).resolve()
 PROJECT_ROOT = Path(__file__).resolve().parent
 SITE = 'https://xenors.in'
+MIN_INDEXABLE_URLS = 457
 
 errors = []
 warnings = []
@@ -149,6 +150,18 @@ for p in html_files:
     og = s.find('meta', attrs={'property': re.compile(r'^og:url$', re.I)})
     if not og or og.get('content') != expected:
         errors.append(f'{url}: og:url mismatch ({og.get("content") if og else "missing"} != {expected})')
+    for prop in ('og:title','og:description','og:site_name','og:type'):
+        if not s.find('meta', attrs={'property': re.compile('^'+re.escape(prop)+'$', re.I)}):
+            errors.append(f'{url}: missing {prop}')
+    for name in ('twitter:card','twitter:title','twitter:description'):
+        if not s.find('meta', attrs={'name': re.compile('^'+re.escape(name)+'$', re.I)}):
+            errors.append(f'{url}: missing {name}')
+    for lang in ('en','x-default'):
+        alt=s.find('link',attrs={'hreflang':lang})
+        if not alt or alt.get('href') != expected:
+            errors.append(f'{url}: hreflang {lang} mismatch')
+    if not s.find('script',id='xenors-sitewide-schema',attrs={'type':'application/ld+json'}):
+        errors.append(f'{url}: missing sitewide WebSite/Breadcrumb schema')
 
     robots = s.find('meta', attrs={'name': re.compile(r'^robots$', re.I)})
     noindex = bool(robots and 'noindex' in robots.get('content', '').lower())
@@ -214,13 +227,26 @@ for p in html_files:
             warnings.append(f'{url}: fewer than 2 contextual internal links')
 
 title_items = [(u, ' '.join(s.title.stripped_strings).strip()) for u, s in pages.items() if s.title and u not in NOINDEX and u not in POLICY_NOINDEX]
+GENERIC_TITLE_TOKENS={'xenors','code','lab','tutorial','guide','learn','complete','explained','2026','2027','basics','questions','interview'}
+def meaningful_title_tokens(title):
+    return {x for x in re.findall(r'[a-z0-9]+',title.lower()) if len(x)>2 and x not in GENERIC_TITLE_TOKENS}
 for i in range(len(title_items)):
     u1, t1 = title_items[i]
+    a=meaningful_title_tokens(t1)
+    if len(a)<2:
+        continue
     for j in range(i + 1, len(title_items)):
         u2, t2 = title_items[j]
-        ratio = SequenceMatcher(None, t1.lower(), t2.lower()).ratio()
-        if ratio >= 0.88:
-            warnings.append(f'near-duplicate titles ({ratio:.2f}): {u1} <> {u2}')
+        b=meaningful_title_tokens(t2)
+        if len(b)<2:
+            continue
+        union=a|b
+        overlap=(len(a&b)/len(union)) if union else 0
+        # Warn only when the substantive topic tokens substantially overlap.
+        # This avoids false positives from templated course labels such as
+        # "React Events Tutorial" vs "React State Tutorial".
+        if overlap >= 0.80:
+            warnings.append(f'near-duplicate title intent ({overlap:.2f}): {u1} <> {u2}')
 
 for old, new in redirects.items():
     if old == new:
@@ -251,6 +277,17 @@ except Exception as e:
 if len(locs) != len(set(locs)):
     errors.append('sitemap duplicate URLs')
 
+indexable_page_count=0
+for url,s in pages.items():
+    robots=s.find('meta',attrs={'name':re.compile(r'^robots$',re.I)})
+    is_noindex=bool(robots and 'noindex' in robots.get('content','').lower())
+    if not is_noindex:
+        indexable_page_count += 1
+if indexable_page_count < MIN_INDEXABLE_URLS:
+    errors.append(f'indexable URL regression: {indexable_page_count} < required minimum {MIN_INDEXABLE_URLS}')
+if len(locs) != indexable_page_count:
+    errors.append(f'sitemap/indexable mismatch: sitemap={len(locs)} indexable={indexable_page_count}')
+
 for loc in locs:
     path = urlparse(loc).path
     if path != '/' and path != '/404.html' and not path.endswith('/'):
@@ -262,8 +299,8 @@ for loc in locs:
     if path not in pages:
         errors.append(f'sitemap URL missing page: {path}')
     else:
-        c = pages[path].find('link', rel='canonical')
-        if not c or c.get('href') != loc:
+        canonical = pages[path].find('link', rel='canonical')
+        if not canonical or canonical.get('href') != loc:
             errors.append(f'sitemap canonical mismatch: {loc}')
 
 for url, s in pages.items():
