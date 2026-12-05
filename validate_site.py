@@ -178,7 +178,10 @@ for p in html_files:
     if content_page:
         if not s.find(class_='x-author-box'):
             errors.append(f'{url}: missing visible author box')
-        if not s.find('meta',attrs={'property':re.compile(r'^article:modified_time
+        if not s.find('meta', attrs={'property': re.compile(r'^article:modified_time$', re.I)}):
+            errors.append(f'{url}: missing article:modified_time')
+
+    robots = s.find('meta', attrs={'name': re.compile(r'^robots$', re.I)})
     noindex = bool(robots and 'noindex' in robots.get('content', '').lower())
     should_noindex = url in NOINDEX or url in POLICY_NOINDEX
     if should_noindex and not noindex:
