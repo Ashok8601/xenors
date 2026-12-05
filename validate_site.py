@@ -147,7 +147,23 @@ for p in html_files:
     if not canonical or canonical.get('href') != expected:
         errors.append(f'{url}: canonical mismatch ({canonical.get("href") if canonical else "missing"} != {expected})')
 
-    og = s.find('meta', attrs={'property': re.compile(r'^og:url
+    og = s.find('meta', attrs={'property': re.compile(r'^og:url$', re.I)})
+    if not og or og.get('content') != expected:
+        errors.append(f'{url}: og:url mismatch ({og.get("content") if og else "missing"} != {expected})')
+    for prop in ('og:title','og:description','og:site_name','og:type'):
+        if not s.find('meta', attrs={'property': re.compile('^'+re.escape(prop)+'$', re.I)}):
+            errors.append(f'{url}: missing {prop}')
+    for name in ('twitter:card','twitter:title','twitter:description'):
+        if not s.find('meta', attrs={'name': re.compile('^'+re.escape(name)+'$', re.I)}):
+            errors.append(f'{url}: missing {name}')
+    for lang in ('en','x-default'):
+        alt=s.find('link',attrs={'hreflang':lang})
+        if not alt or alt.get('href') != expected:
+            errors.append(f'{url}: hreflang {lang} mismatch')
+    if not s.find('script',id='xenors-sitewide-schema',attrs={'type':'application/ld+json'}):
+        errors.append(f'{url}: missing sitewide WebSite/Breadcrumb schema')
+
+    robots = s.find('meta', attrs={'name': re.compile(r'^robots$', re.I)})
     noindex = bool(robots and 'noindex' in robots.get('content', '').lower())
     should_noindex = url in NOINDEX or url in POLICY_NOINDEX
     if should_noindex and not noindex:
