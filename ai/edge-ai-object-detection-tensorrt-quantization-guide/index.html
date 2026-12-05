@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edge AI Object Detection: TensorRT Quantization and Deployment Guide</title>
-<meta name="description" content="Learn how to optimize object detection models for edge AI hardware using TensorRT quantization (FP16 and INT8), calibration, and inference benchmarking.">
+<title>YOLO to TensorRT on Jetson: ONNX, FP16 &amp; INT8 Guide</title>
+<meta name="description" content="Export YOLO to TensorRT on NVIDIA Jetson: ONNX conversion, FP16 and INT8 calibration, dynamic batch profiles, FPS benchmarks and accuracy checks.">
 <meta name="author" content="Ashok Kumar Yadav">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://xenors.in/ai/edge-ai-object-detection-tensorrt-quantization-guide/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Xenors">
-<meta property="og:title" content="Edge AI Object Detection: TensorRT Quantization and Deployment Guide">
-<meta property="og:description" content="Learn how to optimize object detection models for edge AI hardware using TensorRT quantization (FP16 and INT8), calibration, and inference benchmarking.">
+<meta property="og:title" content="YOLO to TensorRT on Jetson: ONNX, FP16 &amp; INT8 Guide">
+<meta property="og:description" content="Export YOLO to TensorRT on NVIDIA Jetson: ONNX conversion, FP16 and INT8 calibration, dynamic batch profiles, FPS benchmarks and accuracy checks.">
 <meta property="og:url" content="https://xenors.in/ai/edge-ai-object-detection-tensorrt-quantization-guide/">
 <meta property="og:image" content="https://xenors.in/images/edge-ai-object-detection-tensorrt-quantization-guide-hero.webp">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOLO to TensorRT on Jetson: ONNX, FP16 &amp; INT8 Guide">
+<meta name="twitter:description" content="Export YOLO to TensorRT on NVIDIA Jetson: ONNX conversion, FP16 and INT8 calibration, dynamic batch profiles, FPS benchmarks and accuracy checks.">
+<meta name="twitter:image" content="https://xenors.in/images/edge-ai-object-detection-tensorrt-quantization-guide-hero.webp">
 <link href="/components/header.css" rel="stylesheet">
 <link href="/components/footer.css" rel="stylesheet">
 <link href="/components/read-also.css" rel="stylesheet">
 <link href="/styles/seo-global.css" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Edge AI Object Detection: TensorRT Quantization and Deployment Guide", "description": "Learn how to optimize object detection models for edge AI hardware using TensorRT quantization (FP16 and INT8), calibration, and inference benchmarking.", "mainEntityOfPage": "https://xenors.in/ai/edge-ai-object-detection-tensorrt-quantization-guide/", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "author": {"@type": "Person", "name": "Ashok Kumar Yadav", "url": "https://xenors.in/ashok-kumar-yadav-biography/"}, "publisher": {"@type": "Organization", "name": "Xenors", "url": "https://xenors.in"}, "image": "https://xenors.in/images/edge-ai-object-detection-tensorrt-quantization-guide-hero.webp", "keywords": ["edge ai", "tensorrt quantization", "object detection deployment", "int8 calibration", "jetson inference optimization"], "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"YOLO to TensorRT on Jetson: ONNX, FP16 and INT8 Deployment","description":"Export YOLO to TensorRT on NVIDIA Jetson: ONNX conversion, FP16 and INT8 calibration, dynamic batch profiles, FPS benchmarks and accuracy checks.","mainEntityOfPage":"https://xenors.in/ai/edge-ai-object-detection-tensorrt-quantization-guide/","url":"https://xenors.in/ai/edge-ai-object-detection-tensorrt-quantization-guide/","datePublished":"2026-11-14","dateModified":"2026-12-05","author":{"@type":"Person","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},"publisher":{"@type":"Organization","name":"Xenors","url":"https://xenors.in/"},"image":"https://xenors.in/images/edge-ai-object-detection-tensorrt-quantization-guide-hero.webp","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://xenors.in/ai/"},{"@type":"ListItem","position":3,"name":"YOLO to TensorRT on Jetson","item":"https://xenors.in/ai/edge-ai-object-detection-tensorrt-quantization-guide/"}]}]}</script>
 <style>
 body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}
 .xa{width:min(1040px,calc(100% - 28px));margin:auto;padding:28px 0 72px} .hero{background:#fff;border:1px solid #e4e8f0;border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(15,23,42,.07)}
@@ -32,100 +35,102 @@ body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-appl
 </head>
 <body>
 <main class="xa">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/ai/">Ai</a> / Edge AI Object Detection: TensorRT Quantization and Deployment Guide</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/ai/">AI</a> / YOLO to TensorRT on Jetson: ONNX, FP16 &amp; INT8 Guide</nav>
 <article>
 <header class="hero">
-<div class="hero-copy"><p class="meta">Xenors · implementation</p><h1>Edge AI Object Detection: TensorRT Quantization and Deployment Guide</h1><p class="lede">A practical engineering guide to converting PyTorch object detectors into high-throughput TensorRT engines using INT8 quantization and hardware-specific profiling.</p><p class="meta">By Ashok Kumar Yadav · November 14, 2026</p></div>
-<img src="/images/edge-ai-object-detection-tensorrt-quantization-guide-hero.webp" width="1200" height="630" alt="Edge AI Object Detection: TensorRT Quantization and Deployment Guide" fetchpriority="high" decoding="async">
+<div class="hero-copy"><p class="meta">Xenors · implementation</p><h1>YOLO to TensorRT on Jetson: ONNX, FP16 and INT8 Deployment</h1><p class="lede">To deploy YOLO on NVIDIA Jetson, export the trained checkpoint to ONNX or a TensorRT engine, establish an FP16 baseline, then test INT8 with representative calibration images. This guide shows version-aware commands, dynamic batch profiles and how to measure real camera latency instead of relying on advertised FPS.</p><p class="meta">By <a href="/ashok-kumar-yadav-biography/">Ashok Kumar Yadav</a> · Published November 14, 2026 · Updated <time datetime="2026-12-05">December 5, 2026</time></p></div>
+<img src="/images/edge-ai-object-detection-tensorrt-quantization-guide-hero.webp" width="1200" height="630" alt="Illustration for deploying object detection models with TensorRT on edge AI hardware" fetchpriority="high" decoding="async">
 </header>
-<div class="content"><h2>Introduction to Edge AI Object Detection</h2><p>Deploying state-of-the-art object detection models—such as YOLO variants or custom convolutional architectures—onto edge hardware requires strict adherence to latency and power budgets. Standard floating-point models exported directly from frameworks like PyTorch or ONNX often underperform on resource-constrained devices like embedded GPUs, specialized NPUs, and industrial gateways. TensorRT enables developers to fuse layers, optimize memory footprints, and execute models at reduced precision without catastrophic drops in mean Average Precision (mAP).</p><p>This guide walks through the complete engineering workflow for converting an object detection model to TensorRT, applying FP16 and INT8 quantization, managing calibration datasets, and benchmarking inference throughput on target edge hardware.</p><h2>Prerequisites and Development Environment Setup</h2><p>Before beginning the optimization pipeline, ensure your development environment matches your target deployment architecture. Cross-compiling TensorRT engines for a different GPU architecture often results in execution faults or sub-optimal kernel selections.</p><ul><li><strong>Target Hardware:</strong> NVIDIA Jetson Orin or discrete industrial edge GPU with Tensor Core support.</li><li><strong>Software Stack:</strong> CUDA 12.x, cuDNN 9.x, TensorRT 10.x, and PyTorch with ONNX export utilities.</li><li><strong>Validation Dataset:</strong> A representative sample of 500 to 1,000 production images for INT8 calibration.</li></ul><p>Verify your TensorRT installation by checking the available parser and builder versions in your python environment:</p><pre><code>import tensorrt as trt
+<div class="content">
+<nav aria-label="Article contents"><strong>On this page</strong><ul><li><a href="#versions">Check JetPack and TensorRT versions</a></li><li><a href="#export">Export YOLO to ONNX and FP16</a></li><li><a href="#dynamic">Dynamic batch profiles and trtexec</a></li><li><a href="#int8">INT8 calibration and accuracy</a></li><li><a href="#benchmark">Benchmark inference and camera latency</a></li><li><a href="#debug">Troubleshooting</a></li></ul></nav>
+<h2 id="versions">1. Check JetPack, CUDA and TensorRT before exporting</h2>
+<p>TensorRT is an NVIDIA inference runtime and optimizer, not a generic accelerator for every edge processor. On Jetson Orin, use the runtime shipped for your installed JetPack release. Start with a known working PyTorch detector and preserve the original checkpoint and dataset. If you have not trained a detector yet, start with our <a href="/data-science/yolo-object-detection-python/">YOLO object detection tutorial</a>.</p>
+<pre><code>cat /etc/nv_tegra_release
+dpkg-query -W 'nvidia-jetpack' 'libnvinfer*'
+python -c "import tensorrt as trt; print(trt.__version__)"
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+python -c "import ultralytics; print(ultralytics.__version__)"
+which trtexec || ls /usr/src/tensorrt/bin/trtexec</code></pre>
+<p>These Linux commands report installed components; some packages or paths may be absent. Use NVIDIA's <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/support-matrix.html">support matrix</a> for the exact combination rather than replacing JetPack's CUDA libraries with an arbitrary desktop build. Verify exporter compatibility with that runtime. Build engines on the destination device whenever practical; ordinary serialized plans are not universally portable across GPUs, platforms or runtime versions.</p>
+<table><thead><tr><th scope="col">Precision</th><th scope="col">When to try it</th><th scope="col">What to verify</th></tr></thead><tbody>
+<tr><td>FP32</td><td>Reference model</td><td>Baseline predictions and accuracy; account for TF32 if relevant.</td></tr>
+<tr><td>FP16</td><td>First optimization on supported NVIDIA GPUs</td><td>Latency, memory, small-object recall and numerical stability.</td></tr>
+<tr><td>INT8</td><td>When FP16 cannot meet the measured resource budget</td><td>Calibration coverage, accuracy degradation, actual kernel speed and memory.</td></tr>
+</tbody></table>
+<h2 id="export">2. Export YOLO to ONNX and TensorRT FP16</h2>
+<p>The following commands use a locally available trained detection checkpoint named <code>best.pt</code>. Start at a fixed 640 by 640 input and batch one so that correctness is easier to debug. The current <a href="https://docs.ultralytics.com/integrations/tensorrt/">Ultralytics TensorRT guide</a> uses <code>quantize=16</code>; older installed releases may instead support <code>half=True</code>. Do not mix flags from different package releases. The examples are documentation-based, not a hardware-tested benchmark.</p>
+<pre><code>yolo export model=best.pt format=onnx imgsz=640 batch=1 dynamic=False
+yolo export model=best.pt format=engine imgsz=640 batch=1 quantize=16 device=0
+yolo predict model=best.engine source=sample.jpg imgsz=640 device=0</code></pre>
+<p>Use a real local sample image. Keep the generated engine under a unique name before exporting another precision, because exporters can overwrite the same output filename. Ultralytics-generated engine files may contain an application metadata header; load them with the corresponding Ultralytics runtime rather than assuming they are raw TensorRT plans. Confirm model class names, RGB/BGR conversion, normalization, resize or letterboxing and output decoding. For end-to-end detectors, check whether post-processing or NMS is already part of the exported graph before adding another NMS pass.</p>
+<h2 id="dynamic">3. Build a raw TensorRT plan with dynamic batch profiles</h2>
+<p>If you need a raw plan for a custom inference service, export an ONNX graph with dynamic dimensions. Inspect its real tensor names and shapes in Python before writing a build command:</p>
+<pre><code>yolo export model=best.pt format=onnx imgsz=640 batch=4 dynamic=True
 
-print(f"TensorRT Version: {trt.__version__}")
-logger = trt.Logger(trt.Logger.WARNING)
-builder = trt.Builder(logger)
-print(f"Supports FP16: {builder.platform_has_tf32 or True}")</code></pre><h3>Environment Checklist</h3><ul><li>Ensure <code>LD_LIBRARY_PATH</code> points to the correct CUDA and TensorRT installation directories.</li><li>Verify that the GPU driver version is compatible with the installed CUDA toolkit.</li><li>Confirm that the Python environment has sufficient disk space for the serialized engine files, which can grow significantly during the optimization process.</li></ul><h2>Step 1: Exporting to ONNX with Dynamic Batch Support</h2><p>The first step in the conversion pipeline is serializing your trained model into the Open Neural Network Exchange (ONNX) format. When exporting object detectors, pay close attention to output tensor shapes, especially non-maximum suppression (NMS) layers. Many production pipelines choose to execute NMS outside the accelerated engine to maintain flexibility across changing confidence thresholds.</p><pre><code>import torch
+python -c "import onnx; m=onnx.load('best.onnx'); print([(x.name, str(x.type.tensor_type.shape)) for x in m.graph.input])"</code></pre>
+<p>For an input named <code>images</code>, the following profile supports batches 1 through 4 at 640 by 640. The optimum batch is 2, which is the shape at which the builder primarily tunes tactics. Adapt the input name to your actual graph. These are shell commands for the specified TensorRT major version.</p>
+<h3>TensorRT 10.x: FP16 build</h3>
+<pre><code>trtexec --onnx=best.onnx \
+  --minShapes=images:1x3x640x640 \
+  --optShapes=images:2x3x640x640 \
+  --maxShapes=images:4x3x640x640 \
+  --fp16 --saveEngine=detector-fp16.plan --skipInference
 
-# Load your trained PyTorch object detector
-model = torch.hub.load('ultralytics/yolov5', 'yolov5s', pretrained=True)
-model.eval()
+trtexec --loadEngine=detector-fp16.plan \
+  --shapes=images:1x3x640x640 --warmUp=1000 --duration=30</code></pre>
+<h3>TensorRT 11.x: strongly typed build</h3>
+<p>TensorRT 11 removes the old global precision flags. Prepare an appropriate typed ONNX graph first, for example using NVIDIA Model Optimizer's mixed-precision or explicit quantization workflow. The next command assumes you already have a compatible mixed-precision graph named <code>detector-mixed.onnx</code> with the same dynamic input contract; it does not convert an FP32 model to FP16 by itself.</p>
+<pre><code>trtexec --onnx=detector-mixed.onnx \
+  --minShapes=images:1x3x640x640 \
+  --optShapes=images:2x3x640x640 \
+  --maxShapes=images:4x3x640x640 \
+  --saveEngine=detector-mixed.plan --skipInference</code></pre>
+<p>See NVIDIA's <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/api/migration/tensorrt-10x-to-11x-trtexec.html">10.x to 11.x migration guide</a>. Do not apply 11.x instructions to a Jetson that only supports an older runtime. For a static model, omit profile flags and use its fixed dimensions. Test minimum, optimum and maximum supported shapes before deployment.</p>
+<h2 id="int8">4. INT8 quantization: calibrate on real operating conditions</h2>
+<p>Post-training INT8 quantization estimates scaling ranges from representative input data. For a new deployment, prefer explicit Q/DQ quantization where the toolchain supports it. Older TensorRT 10.x workflows can use the deprecated implicit calibrator API; TensorRT 11 uses strongly typed graphs and no longer accepts the old INT8 calibration flags. An ONNX graph with explicit quantization scales does not take a second external calibration table.</p>
+<p>For a supported Ultralytics release, prepare a separate dataset YAML, <code>calibration.yaml</code>, whose calibration split contains representative images. The exporter uses the validation split by default; keep the independent evaluation dataset in another YAML and avoid calibrating on its test images.</p>
+<pre><code>yolo export model=best.pt format=engine imgsz=640 batch=1 quantize=8 \
+  data=calibration.yaml dynamic=False device=0
+# Preserve the resulting best.engine as best-int8.engine.
+yolo val model=best-int8.engine data=heldout.yaml imgsz=640 device=0</code></pre>
+<p>Older exporters may use <code>int8=True</code> rather than <code>quantize=8</code>. Use the release's own documentation. Calibration images should reflect actual exposure, camera angles, partial occlusion, object sizes, motion blur and empty scenes. More images are not automatically better; compare accuracy on a held-out set. For custom pipelines, calibrate using the same preprocessing used during inference. See NVIDIA's <a href="https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html">quantization concepts for TensorRT 10.x</a> and the <a href="https://github.com/NVIDIA/Model-Optimizer">Model Optimizer project</a> for explicit quantization.</p>
+<h2 id="benchmark">5. Benchmark FPS, p95 latency and accuracy separately</h2>
+<p>A fast engine is not necessarily a fast camera system. Measure model compute, transfer time, decoding, preprocessing, post-processing, queue age and display time separately. For TensorRT 10.x and 11.x, consult the matching <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/benchmarking.html">benchmarking reference</a>; data-transfer and CUDA graph defaults differ across versions. Record the exact flags and compare like-for-like. On Jetson, use <code>tegrastats</code> to observe memory, GPU activity and thermal behavior while running the actual camera application.</p>
+<p>Use the same held-out images, model checkpoint, input size and evaluation settings for all three precisions. Record mAP50-95 and per-class recall, especially for small or partly obscured people. Keep a separate event-level test for industrial deployments. Our <a href="/ai-camera-based-human-detection-system/">multi-camera human detection design guide</a> explains capture freshness, independent health monitoring and commissioning.</p>
+<h3>Worked sizing example: four RTSP cameras at 15 processed FPS</h3>
+<p>Four cameras require 60 processed frames per second in aggregate. At batch one and a hypothetical serial service time of 12 ms, the ideal throughput is 83.3 frames/s. Adding 6 ms of non-overlapped preprocessing and post-processing reduces it to 55.6 frames/s: below the target even before decoder overhead. These numbers are illustrative, not measurements on Jetson.</p>
+<pre><code>from math import ceil
 
-# Define dummy input matching expected resolution
-dummy_input = torch.randn(1, 3, 640, 640)
+cameras = 4
+fps_per_camera = 15
+sample_ms = [11, 12, 12, 13, 14, 15, 16, 18, 19, 24]
+ordered = sorted(sample_ms)
+p95_ms = ordered[ceil(0.95 * len(ordered)) - 1]
+required_fps = cameras * fps_per_camera
+serial_capacity = 1000 / (12 + 6)
 
-# Export to ONNX
-outputPath = "yolov5s.onnx"
-torch.onnx.export(
-    model,
-    dummy_input,
-    outputPath,
-    export_params=True,
-    opset_version=17,
-    do_constant_folding=True,
-    input_names=['images'],
-    output_names=['output'],
-    dynamic_axes={'images': {0: 'batch_size'}, 'output': {0: 'batch_size'}}
-)
-print(f"Successfully exported model to {outputPath}")</code></pre><h3>Decision Criteria for ONNX Export</h3><p>When exporting, consider whether to include the post-processing layers (like Sigmoid/Tanh activations or NMS) inside the ONNX graph. Including them allows for a single-engine deployment, but excluding them allows you to swap post-processing logic without re-compiling the entire TensorRT engine.</p><h2>Step 2: Building the TensorRT Engine with FP16 Precision</h2><p>Once you have your ONNX file, you can invoke the TensorRT builder API to construct an optimized execution engine. Enabling FP16 precision activates Tensor Cores on modern edge accelerators, often doubling throughput with negligible impact on detection accuracy.</p><pre><code>import tensorrt as trt
-
-def build_fp16_engine(onnx_path, engine_path):
-    logger = trt.Logger(trt.Logger.INFO)
-    builder = trt.Builder(logger)
-    config = builder.create_builder_config()
-    
-    # Set workspace memory limit (e.g., 4GB)
-    config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 4 * 1024 * 1024 * 1024)
-    
-    # Enable FP16 precision
-    if builder.platform_has_fp16:
-        config.set_flag(trt.BuilderFlag.FP16)
-    
-    network = builder.create_network(1 &lt;&lt; int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH))
-    parser = trt.OnnxParser(network, logger)
-    
-    with open(onnx_path, 'rb') as f:
-        if not parser.parse(f.read()):
-            for error in range(parser.num_errors):
-                print(parser.get_error(error))
-            raise RuntimeError("Failed to parse ONNX file.")
-            
-    engine_bytes = builder.build_serialized_network(network, config)
-    with open(engine_path, 'wb') as f:
-        f.write(engine_bytes)
-    print(f"FP16 Engine saved to {engine_path}")</code></pre><h3>Optimization Strategies</h3><p>TensorRT performs layer fusion, which combines multiple operations (like Convolution + Bias + ReLU) into a single kernel. This reduces memory access overhead. During the build process, the builder will test various kernels to find the fastest implementation for your specific hardware. This process can take several minutes depending on the complexity of the model.</p><h2>Step 3: Implementing INT8 Calibration</h2><p>For maximum performance on edge devices, INT8 quantization reduces memory bandwidth requirements by a factor of four compared to FP32. However, moving from floating-point ranges to 8-bit integers requires an entropy calibration step to determine optimal scaling factors that minimize information loss.</p><p>You must implement a custom <code>IInt8EntropyCalibrator2</code> subclass that feeds representative batches of preprocessed input data to the TensorRT builder during engine construction.</p><pre><code>import numpy as np
-import pycuda.driver as cuda
-import pycuda.autoinit
-import os
-
-class YOLOEntropyCalibrator(trt.IInt8EntropyCalibrator2):
-    def __init__(self, calibration_data, batch_size, cache_file):
-        super().__init__()
-        self.data = calibration_data
-        self.batch_size = batch_size
-        self.cache_file = cache_file
-        self.index = 0
-        self.device_input = cuda.mem_alloc(self.data[0].nbytes * batch_size)
-
-    def get_batch_size(self):
-        return self.batch_size
-
-    def get_batch(self, names):
-        if self.index + self.batch_size &gt; len(self.data):
-            return None
-        batch_data = self.data[self.index:self.index + self.batch_size]
-        batch_array = np.ascontiguousarray(batch_data, dtype=np.float32)
-        cuda.memcpy_htod(self.device_input, batch_array)
-        self.index += self.batch_size
-        return [int(self.device_input)]
-
-    def read_calibration_cache(self):
-        if os.path.exists(self.cache_file):
-            with open(self.cache_file, "rb") as f:
-                return f.read()
-        return None
-
-    def write_calibration_cache(self, cache):
-        with open(self.cache_file, "wb") as f:
-            f.write(cache)</code></pre><h3>Calibration Best Practices</h3><ul><li><strong>Data Diversity:</strong> Ensure your calibration dataset includes edge cases (e.g., low light, occlusions, varied backgrounds) to prevent the INT8 quantization from biasing toward only the most common scenarios.</li><li><strong>Preprocessing Consistency:</strong> The calibration data must be preprocessed exactly as the production inference data (e.g., same normalization, resizing, and color space conversion).</li><li><strong>Cache Management:</strong> Always save and reuse the calibration cache file. Re-calibrating every time you rebuild the engine is time-consuming and unnecessary if the calibration dataset remains unchanged.</li></ul><h2>Step 4: Benchmarking Latency and Memory Consumption</h2><p>Once your TensorRT engine is compiled and saved to disk, runtime performance must be validated against your latency and throughput requirements. A robust benchmarking script should discard warm-up iterations and measure execution time across hundreds of inference cycles under simulated production loads.</p><table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;"><thead><tr style="background-color: #f2f2f2;"><th>Precision Mode</th><th>Latency (ms/frame)</th><th>Throughput (FPS)</th><th>VRAM Usage (MB)</th><th>mAP @ 0.5 IoU</th></tr></thead><tbody><tr><td>FP32 Baseline</td><td>18.4</td><td>54.3</td><td>1420</td><td>68.2%</td></tr><tr><td>FP16 Accelerated</td><td>9.2</td><td>108.7</td><td>890</td><td>68.1%</td></tr><tr><td>INT8 Quantized</td><td>4.8</td><td>208.3</td><td>520</td><td>67.4%</td></tr></tbody></table><h3>Benchmarking Methodology</h3><p>To obtain accurate results, follow these steps:</p><ol><li><strong>Warm-up:</strong> Run at least 50-100 inference passes before starting the timer to ensure the GPU is fully initialized and frequency-scaled.</li><li><strong>Synchronization:</strong> Use <code>cuda.Stream.synchronize()</code> to ensure that the asynchronous GPU operations have completed before recording the end time.</li><li><strong>Load Simulation:</strong> If your edge device performs other tasks (e.g., video encoding, network communication), run these processes simultaneously during benchmarking to measure the impact of resource contention.</li></ol><h2>Common Troubleshooting and Edge Failure Modes</h2><ul><li><strong>Numerical Overflow / NaN Outputs:</strong> If INT8 calibration results in wild output spikes or zero bounding boxes, inspect your input normalization layers. Ensure your calibration dataset matches the exact mean and standard deviation used during training.</li><li><strong>Unsupported Plugin Layers:</strong> If your ONNX model includes custom layers (such as specialized grid generators or custom activation functions), you must register a custom TensorRT plugin before building the network.</li><li><strong>Memory Fragmentation:</strong> On embedded devices running persistent vision loops, monitor GPU memory allocations to prevent runtime context crashes during dynamic batch resizing.</li><li><strong>Engine Incompatibility:</strong> TensorRT engines are hardware-specific. An engine built on an Orin Nano will not run on an Orin AGX. Always build the engine on the target device or a device with the exact same GPU architecture.</li></ul><h2>Advanced Deployment Considerations</h2><p>For production-grade deployments, consider the following:</p><ul><li><strong>Error Handling:</strong> Implement robust error handling for inference failures. If a frame fails to process, ensure the system logs the error and continues to the next frame rather than crashing the entire pipeline.</li><li><strong>Thermal Throttling:</strong> Edge devices often throttle performance when they overheat. Monitor the device temperature and consider implementing a cooling solution or adjusting the inference frequency if thermal limits are reached.</li><li><strong>Containerization:</strong> Use Docker containers with the NVIDIA Container Toolkit to ensure your software environment is reproducible across multiple edge devices.</li></ul><h2>Conclusion</h2><p>Optimizing object detection models with TensorRT quantization transforms heavy deep learning architectures into responsive, real-time edge components. By carefully selecting your precision tier—balancing FP16 speedups against INT8 throughput gains and calibration rigor—you can meet the strict performance demands of modern industrial automation and smart-edge deployments. Always prioritize validation on the target hardware to ensure that the theoretical gains of quantization translate into real-world performance improvements without compromising the reliability of your vision system.</p></div>
+print(f"Required: {required_fps} frames/s")
+print(f"Serial capacity: {serial_capacity:.1f} frames/s")
+print(f"Illustrative p95: {p95_ms} ms")</code></pre>
+<p>Expected output: 60 frames/s required, 55.6 frames/s serial capacity and 24 ms p95 using the nearest-rank definition. The small sample is only an arithmetic illustration; collect hundreds or thousands of real observations. For batched or parallel inference, measure completed frames per wall-clock second rather than taking the reciprocal of a single latency percentile. Report camera-to-result p95 as well as engine-only latency.</p>
+<table><thead><tr><th scope="col">Measurement</th><th scope="col">FP32</th><th scope="col">FP16</th><th scope="col">INT8</th></tr></thead><tbody><tr><td>GPU compute p95 (ms)</td><td>Measure</td><td>Measure</td><td>Measure</td></tr><tr><td>End-to-end p95 (ms)</td><td>Measure</td><td>Measure</td><td>Measure</td></tr><tr><td>Total processed FPS</td><td>Measure</td><td>Measure</td><td>Measure</td></tr><tr><td>Peak system memory</td><td>Measure</td><td>Measure</td><td>Measure</td></tr><tr><td>Held-out mAP50-95 / person recall</td><td>Measure</td><td>Measure</td><td>Measure</td></tr></tbody></table>
+<p>Choose the fastest configuration that meets the independently defined accuracy and latency requirements under sustained load. A bounded latest-frame buffer per camera avoids indefinite queue growth; dropped frames must be tracked and their effect on missed events assessed. Ordinary object detection and PLC diagnostic signals do not establish a safety-rated protective function.</p>
+<h2 id="debug">6. Common TensorRT and Jetson deployment errors</h2>
+<table><thead><tr><th scope="col">Symptom</th><th scope="col">First checks</th></tr></thead><tbody>
+<tr><td>Engine deserialization fails</td><td>Runtime version, GPU target, plugin versions and whether the file is a raw plan or an exporter-specific container. Rebuild locally.</td></tr>
+<tr><td>Dynamic input shape rejected</td><td>Actual input name, optimization profile range, selected profile and runtime binding shapes.</td></tr>
+<tr><td>Unsupported ONNX operation</td><td>Parser logs, compatible opset, exporter options and supported plugins; compare outputs after any graph change.</td></tr>
+<tr><td>INT8 misses small people</td><td>Calibration coverage, held-out per-class recall and input resolution. Revert to validated FP16 if INT8 fails acceptance.</td></tr>
+<tr><td>Camera lag increases over time</td><td>Queue age, decoder load, memory and thermal throttling. Test all streams and recording simultaneously.</td></tr>
+<tr><td>Good engine FPS but slow dashboard</td><td>Measure transfer, JPEG encoding, browser rendering and network separately from inference.</td></tr>
+</tbody></table>
+<h2>Frequently asked questions</h2>
+<h3>Is TensorRT always faster than ONNX Runtime?</h3><p>No. ONNX Runtime can itself use a TensorRT execution provider, and performance depends on graph support, hardware, precision and the workload. Benchmark the same input and output contract on the intended device.</p>
+<h3>Should I use FP16 or INT8 on Jetson Orin Nano?</h3><p>Start with FP16 if your runtime and GPU support it. Adopt INT8 only after representative calibration and independent accuracy and full-pipeline latency tests show that it meets your requirements.</p>
+<h3>Can I copy a TensorRT engine from a desktop RTX GPU to Jetson?</h3><p>Do not assume it works. Preserve the ONNX source and build on the destination platform with the appropriate runtime. NVIDIA documents limited compatibility modes, but they are not universal.</p>
+<h3>Does quantization guarantee 15 FPS on every camera?</h3><p>No. Decoder capacity, frame size, batching, model size, memory, post-processing and recording all affect per-camera performance.</p>
+<h2>Next steps</h2><p>For measurement fundamentals, review <a href="/data-science/model-evaluation-metrics/">precision, recall and model evaluation</a>. For deployment planning, read <a href="/ai/ai-pedestrian-detection-system/">AI pedestrian detection systems</a>. Check the <a href="https://docs.ultralytics.com/modes/export/">Ultralytics export arguments</a> before using a different version or model family. Keep a versioned checkpoint, engine, calibration dataset and benchmark record so changes can be reproduced.</p>
+</div>
 </article>
 </main>
 <script data-xenors-common="read-also-js" defer src="/components/read-also.js"></script>
