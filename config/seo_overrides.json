@@ -1,19 +1,19 @@
 {
   "/ai/google-gemini-agent-for-work-2026/": {
-    "title": "Google Gemini Agent for Work: What It Does & Limits",
-    "description": "Google Gemini agent for work explained with practical tasks, workflow limits, privacy checks and where it helps most."
+    "title": "Gemini Agent: What It Is, Access & Work Use Cases",
+    "description": "Searching for Gemini Agent? See what Google currently offers, how work tasks and agent-style workflows differ, access limits, privacy checks and use cases."
   },
   "/share-market/can-trading-make-you-a-billionaire/": {
-    "title": "Can Trading Make You a Billionaire? Risks & Reality",
-    "description": "Can trading make you a billionaire? See what would have to go right, why the odds are extreme, and how risk changes the answer."
+    "title": "Can Trading Make You a Billionaire? Real Odds & Math",
+    "description": "Can trading really make you a billionaire? See the capital, compounding math, extreme risks and why rare billionaire traders are not a normal outcome."
   },
   "/data-science/transfer-learning-keras-pytorch/": {
     "title": "Transfer Learning in Keras & PyTorch: Practical Guide",
     "description": "Transfer learning in Keras and PyTorch: compare workflows, freezing layers, fine-tuning and evaluation steps for real projects."
   },
   "/ai/how-to-build-an-ai-agent-with-chatgpt/": {
-    "title": "How to Build an AI Agent with ChatGPT: Step-by-Step",
-    "description": "Build an AI agent with ChatGPT using tools, memory, reasoning loops and practical workflows, with clear limits and testing steps."
+    "title": "How to Build an AI Agent With ChatGPT: Free Steps",
+    "description": "Build an AI agent with ChatGPT step by step: define the goal, tools, memory and loop, test failures, and understand what is possible on free vs paid access."
   },
   "/home/code-lab/html/html-seo-basics/": {
     "title": "HTML SEO Basics: Tags, Structure & Best Practices",
@@ -92,8 +92,8 @@
     "description": "Copy a correct HTML canonical tag example, learn where it goes, when to use it, and the SEO mistakes that create duplicate-URL problems."
   },
   "/share-market/ai-stock-in-dow-jones/": {
-    "title": "AI Stocks in the Dow Jones: What Investors Should Check",
-    "description": "Understand how to identify AI exposure among Dow Jones companies and evaluate business fundamentals instead of relying on AI hype."
+    "title": "AI Stocks in the Dow Jones: 2026 List & Research Guide",
+    "description": "Which Dow Jones companies have meaningful AI exposure? Review the relevant stocks, what drives their AI thesis, risks and how to research them before investing."
   },
   "/ai/multi-agent-systems-explained-2026/": {
     "title": "Multi-Agent Systems Explained: Architecture & Use Cases",
@@ -125,7 +125,7 @@
   },
   "/share-market/100-shares-of-stock-is-called/": {
     "title": "100 Shares of Stock Is Called What? Round Lot Explained",
-    "description": "100 shares of stock are traditionally called a round lot. Learn what round lots and odd lots mean and whether lot size still matters today."
+    "description": "100 shares of a stock is traditionally called a round lot. Learn what round lots, odd lots and board lots mean and why the terms still matter."
   },
   "/plc/plc-basics-inputs-outputs-ladder-logic/": {
     "title": "PLC Basics: Inputs, Outputs and Ladder Logic",
@@ -136,8 +136,8 @@
     "description": "Explore practical AI engineering guides on agents, computer vision, industrial AI, edge inference, safety systems and implementation."
   },
   "/ashok-kumar-yadav-biography/": {
-    "title": "Ashok Kumar Yadav: AI & Industrial Automation Profile",
-    "description": "Profile of Ashok Kumar Yadav covering AI engineering, industrial automation, computer vision and practical technology work."
+    "title": "Ashok Kumar Yadav: Xenors Founder & AI Engineer",
+    "description": "Who is Ashok Kumar Yadav? Read the Xenors founder and AI engineer biography, including engineering work, industrial AI projects, background and current focus."
   },
   "/home/code-lab/html/html-dialog/": {
     "title": "HTML dialog Element: Modal Examples and Best Practices",
@@ -152,8 +152,8 @@
     "description": "Practical guides on AI engineering, industrial AI, computer vision, edge AI, PLC automation and emerging technology."
   },
   "/share-market/can-i-earn-500-daily-by-trading/": {
-    "title": "Can You Earn 500 Daily From Trading? Risks & Reality",
-    "description": "Understand what earning 500 per day from trading would require, including capital, consistency, fees, risk and realistic expectations."
+    "title": "Can You Earn ₹500 Daily From Trading? Capital & Risk",
+    "description": "Can you earn ₹500 every day from trading? See realistic capital needs, fees, drawdowns, win-rate math and why daily profit cannot be guaranteed."
   },
   "/home/code-lab/html/html-layout/": {
     "title": "HTML Layout: Semantic Page Structure with Examples",
@@ -172,8 +172,8 @@
     "description": "Learn safer external-link patterns using target, rel, noopener, noreferrer and sponsored attributes with practical HTML examples."
   },
   "/ai/ai-agent-human-in-the-loop-approvals-2026/": {
-    "title": "Human-in-the-Loop AI Agents: Approval Patterns & Safety",
-    "description": "Design human-in-the-loop approvals for AI agents: when to require review, safe approval flows, risk tiers, audit logs and failure controls."
+    "title": "Human-in-the-Loop AI Agents: Approval Workflow Guide",
+    "description": "Design human-in-the-loop AI agent approvals: where to pause actions, verify tool calls, log decisions, handle MCP workflows and prevent unsafe automation."
   },
   "/ai/gen-ai-vs-ai-agents-vs-agentic-ai/": {
     "title": "Generative AI vs AI Agents vs Agentic AI: Key Differences",
@@ -202,5 +202,25 @@
   "/ai/qwen4-35b-a3b/": {
     "title": "Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp",
     "description": "Qwen4-35B-A3B local setup with current Q4_K_M size, 32GB RAM guidance, llama.cpp commands, MTP files, vision support and native 1M context."
+  },
+  "/home/code-lab/html/html-attributes/": {
+    "title": "HTML Attributes Explained: Syntax, Types & Examples",
+    "description": "Learn HTML attributes with clear syntax and examples: id, class, href, src, alt, title, data attributes, boolean attributes and common mistakes."
+  },
+  "/share-market/is-it-possible-to-make-100-a-day-in-stock-market/": {
+    "title": "Can You Make $100 a Day in Stocks? Capital & Risk Math",
+    "description": "Can you make $100 a day in the stock market? See the capital, return rate, fees, drawdowns and risk required—and why daily profit is never guaranteed."
+  },
+  "/ai/gpt-6-1-sol-ultrafast-explained/": {
+    "title": "GPT-6.1 Sol Ultrafast: Speed, Uses & Limits Explained",
+    "description": "GPT-6.1 Sol Ultrafast explained: what the fast model is designed for, where speed helps, practical use cases, limitations and checks before relying on output."
+  },
+  "/interview-preparation/": {
+    "title": "Interview Preparation: Data Science, AI & Coding Guides",
+    "description": "Prepare for data science, AI and coding interviews with practical project, resume, concept and technical-question guides organized for focused study."
+  },
+  "/home/code-lab/dsa/": {
+    "title": "Data Structures & Algorithms: DSA Tutorial Path",
+    "description": "Learn DSA step by step with arrays, linked lists, stacks, queues, sorting, searching, trees, graphs, hash tables and Big O practice."
   }
 }
