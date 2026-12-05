@@ -222,5 +222,21 @@
   "/home/code-lab/dsa/": {
     "title": "Data Structures & Algorithms: DSA Tutorial Path",
     "description": "Learn DSA step by step with arrays, linked lists, stacks, queues, sorting, searching, trees, graphs, hash tables and Big O practice."
+  },
+  "/machine-learning-projects/": {
+    "title": "Machine Learning Projects: Hands-On Practice Ideas",
+    "description": "Explore hands-on machine learning project ideas for practice, from beginner models to real-world AI workflows, with clear skills and implementation goals."
+  },
+  "/interview-preparation/machine-learning-projects-for-beginners/": {
+    "title": "Beginner ML Projects for Resume & Interview Preparation",
+    "description": "Choose beginner machine learning projects that strengthen a resume and interview portfolio, with project scope, skills to demonstrate and discussion points."
+  },
+  "/data-science/data-science-interview-questions/": {
+    "title": "Data Science Interview Questions: Concepts & Answers",
+    "description": "Review data science interview questions on statistics, Python, SQL, machine learning and modeling with concise explanations for core technical concepts."
+  },
+  "/interview-preparation/data-science-interview-questions-2026/": {
+    "title": "Data Science Interview Prep 2026: Scenarios & Practice",
+    "description": "Prepare for 2026 data science interviews with practical scenarios, project discussion prompts, technical rounds and structured practice for job candidates."
   }
 }
