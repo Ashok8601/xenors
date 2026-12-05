@@ -227,13 +227,26 @@ for p in html_files:
             warnings.append(f'{url}: fewer than 2 contextual internal links')
 
 title_items = [(u, ' '.join(s.title.stripped_strings).strip()) for u, s in pages.items() if s.title and u not in NOINDEX and u not in POLICY_NOINDEX]
+GENERIC_TITLE_TOKENS={'xenors','code','lab','tutorial','guide','learn','complete','explained','2026','2027','basics','questions','interview'}
+def meaningful_title_tokens(title):
+    return {x for x in re.findall(r'[a-z0-9]+',title.lower()) if len(x)>2 and x not in GENERIC_TITLE_TOKENS}
 for i in range(len(title_items)):
     u1, t1 = title_items[i]
+    a=meaningful_title_tokens(t1)
+    if len(a)<2:
+        continue
     for j in range(i + 1, len(title_items)):
         u2, t2 = title_items[j]
-        ratio = SequenceMatcher(None, t1.lower(), t2.lower()).ratio()
-        if ratio >= 0.88:
-            warnings.append(f'near-duplicate titles ({ratio:.2f}): {u1} <> {u2}')
+        b=meaningful_title_tokens(t2)
+        if len(b)<2:
+            continue
+        union=a|b
+        overlap=(len(a&b)/len(union)) if union else 0
+        # Warn only when the substantive topic tokens substantially overlap.
+        # This avoids false positives from templated course labels such as
+        # "React Events Tutorial" vs "React State Tutorial".
+        if overlap >= 0.80:
+            warnings.append(f'near-duplicate title intent ({overlap:.2f}): {u1} <> {u2}')
 
 for old, new in redirects.items():
     if old == new:
