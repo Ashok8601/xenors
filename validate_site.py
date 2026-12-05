@@ -160,8 +160,26 @@ for p in html_files:
         alt=s.find('link',attrs={'hreflang':lang})
         if not alt or alt.get('href') != expected:
             errors.append(f'{url}: hreflang {lang} mismatch')
-    if not s.find('script',id='xenors-sitewide-schema',attrs={'type':'application/ld+json'}):
-        errors.append(f'{url}: missing sitewide WebSite/Breadcrumb schema')
+    site_schema=s.find('script',id='xenors-sitewide-schema',attrs={'type':'application/ld+json'})
+    if not site_schema:
+        errors.append(f'{url}: missing sitewide Organization/Person/WebSite/Breadcrumb schema')
+    else:
+        try:
+            site_data=json.loads(site_schema.string or site_schema.get_text() or '{}')
+            graph=site_data.get('@graph',[]) if isinstance(site_data,dict) else []
+            schema_types={x.get('@type') for x in graph if isinstance(x,dict)}
+            for required in ('Organization','Person','WebSite','BreadcrumbList'):
+                if required not in schema_types:
+                    errors.append(f'{url}: sitewide schema missing {required}')
+        except Exception as e:
+            errors.append(f'{url}: invalid sitewide schema: {e}')
+
+    content_page = url not in UTILITY and url not in NOINDEX and url not in POLICY_NOINDEX and not any(url.startswith(x) for x in UTILITY_PREFIX) and not url.startswith('/web-stories/')
+    if content_page:
+        if not s.find(class_='x-author-box'):
+            errors.append(f'{url}: missing visible author box')
+        if not s.find('meta', attrs={'property': re.compile(r'^article:modified_time$', re.I)}):
+            errors.append(f'{url}: missing article:modified_time')
 
     robots = s.find('meta', attrs={'name': re.compile(r'^robots$', re.I)})
     noindex = bool(robots and 'noindex' in robots.get('content', '').lower())

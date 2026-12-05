@@ -171,8 +171,19 @@ def ensure_sitewide_schema(s,url,title,desc,mod):
         href=SITE+path+'/'
         label=p.replace('-',' ').strip().title()
         items.append({'@type':'ListItem','position':i,'name':label,'item':href})
+    person={
+        '@type':'Person','@id':SITE+'/#founder','name':'Ashok Kumar Yadav',
+        'url':SITE+'/ashok-kumar-yadav-biography/','jobTitle':'AI Engineer and Founder of Xenors',
+        'sameAs':['https://www.linkedin.com/in/ashok-kumar-9a3ba5228','https://github.com/Ashok8601','https://youtube.com/@xenors7','https://x.com/xenors77']
+    }
+    organization={
+        '@type':'Organization','@id':SITE+'/#organization','name':'Xenors','url':SITE+'/',
+        'logo':{'@type':'ImageObject','url':SITE+'/images/xenors.png'},
+        'founder':{'@id':SITE+'/#founder'},
+        'sameAs':['https://x.com/xenors77','https://github.com/Ashok8601','https://www.linkedin.com/in/ashok-kumar-9a3ba5228','https://youtube.com/@xenors7']
+    }
     graph=[
-        {'@type':'Organization','@id':SITE+'/#organization','name':'Xenors','url':SITE+'/'},
+        organization,person,
         {'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':'Xenors','publisher':{'@id':SITE+'/#organization'}},
         {'@type':'BreadcrumbList','@id':SITE+url+'#breadcrumb','itemListElement':items},
     ]
@@ -306,7 +317,9 @@ def add_jsonld_modified(s,mod,url,title,desc):
                 types=typ if isinstance(typ,list) else [typ]
                 if any(x in {'Article','BlogPosting','NewsArticle','TechArticle'} for x in types):
                     found_article=True; o['dateModified']=mod
-                    o.setdefault('author',{'@type':'Person','name':'Ashok Kumar Yadav','url':SITE+'/founder/ashok-kumar-yadav-application-engineer/'})
+                    o['author']={'@id':SITE+'/#founder'}
+                    o['publisher']={'@id':SITE+'/#organization'}
+                    o.setdefault('isAccessibleForFree',True)
                 for v in o.values(): walk(v)
             elif isinstance(o,list):
                 for v in o: walk(v)
@@ -314,7 +327,7 @@ def add_jsonld_modified(s,mod,url,title,desc):
     # Don't fabricate article schema on obvious utility pages.
     if not found_article and not is_utility(url) and not url.startswith('/web-stories/'):
         sc=s.new_tag('script',type='application/ld+json')
-        sc.string=json.dumps({'@context':'https://schema.org','@type':'Article','headline':title,'description':desc,'url':SITE+url,'dateModified':mod,'author':{'@type':'Person','name':'Ashok Kumar Yadav','url':SITE+'/founder/ashok-kumar-yadav-application-engineer/'},'publisher':{'@type':'Organization','name':'Xenors','url':SITE+'/' }},separators=(',',':'))
+        sc.string=json.dumps({'@context':'https://schema.org','@type':'Article','headline':title,'description':desc,'url':SITE+url,'dateModified':mod,'author':{'@id':SITE+'/#founder'},'publisher':{'@id':SITE+'/#organization'},'isAccessibleForFree':True},separators=(',',':'))
         s.head.append(sc)
 
 IMAGE_DIM_CACHE={}
@@ -400,11 +413,14 @@ def add_finance_notice(s,url):
 
 def add_author_box(s,url):
     if is_utility(url) or url.startswith('/web-stories/') or s.find(class_='x-author-box'): return
-    main=s.find('main') or s.body
+    main=s.find('main') or s.find('article') or s.body
     if not main: return
-    box=BeautifulSoup('<aside class="x-author-box"><strong>Written by Ashok Kumar Yadav</strong><p>Xenors founder and technical writer. <a href="/founder/ashok-kumar-yadav-application-engineer/">View author profile</a> · <a href="/editorial-policy/">Editorial policy</a> · <a href="/how-we-test/">How we verify</a></p></aside>','html.parser')
+    box=BeautifulSoup('<aside class="x-author-box"><strong>Written by Ashok Kumar Yadav</strong><p>AI engineer and founder of Xenors, focused on industrial computer vision, PLC-linked automation and AI agent engineering. <a href="/ashok-kumar-yadav-biography/">Author profile</a> · <a href="/editorial-policy/">Editorial & corrections policy</a> · <a href="/how-we-test/">How we verify</a></p></aside>','html.parser').find('aside')
     h=main.find('h1')
-    if h: h.insert_after(box)
+    if h:
+        h.insert_after(box)
+    else:
+        main.insert(0,box)
 
 def add_cluster_links(s,url,pages):
     if is_utility(url) or url.startswith('/web-stories/') or s.find(class_='x-cluster-links'): return
