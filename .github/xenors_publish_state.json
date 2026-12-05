@@ -1,8 +1,8 @@
 {
-  "last_slot": "2026-11-20-PM",
-  "last_published_at": "2026-11-20T19:20:36.313815+05:30",
-  "last_title": "Forklift Red Zone Warning Lights: Mounting Height, Line Distance & Safety Zone Setup",
-  "last_url": "https://xenors.in/tech/forklift-red-zone-warning-lights-placement-guide/",
+  "last_slot": "2026-12-05-PM",
+  "last_published_at": "2026-12-05T19:12:12.926925+05:30",
+  "last_title": "Forklift Blue Spot Light Projection Distance: Formula, Mounting Height & Wiring Guide",
+  "last_url": "https://xenors.in/tech/forklift-blue-spot-light-projection-distance-guide/",
   "history": [
     {
       "slot": "2026-11-13-PM",
@@ -38,20 +38,24 @@
       "slot": "2026-11-20-PM",
       "url": "https://xenors.in/tech/forklift-red-zone-warning-lights-placement-guide/",
       "title": "Forklift Red Zone Warning Lights: Mounting Height, Line Distance & Safety Zone Setup"
+    },
+    {
+      "slot": "2026-12-05-PM",
+      "url": "https://xenors.in/tech/forklift-blue-spot-light-projection-distance-guide/",
+      "title": "Forklift Blue Spot Light Projection Distance: Formula, Mounting Height & Wiring Guide"
     }
   ],
   "last_model": "gemini-3.8-flash",
   "last_internal_links": [
     "tech/forklift-safety-light/index.html",
-    "tech/forklift-ai-camera/index.html",
-    "tech/ai-human-detection-camera-industrial-safety/index.html",
-    "tech/ai-pedestrian-detection-plc-integration/index.html"
+    "tech/forklift-red-zone-warning-lights-placement-guide/index.html",
+    "tech/forklift-ai-camera/index.html"
   ],
   "last_keyword_cluster": [
-    "forklift red zone warning lights",
-    "forklift red zone installation height",
-    "forklift boundary line light placement",
-    "pedestrian exclusion zone lighting setup",
-    "red line forklift safety light wiring"
+    "forklift blue spot light",
+    "forklift blue spot light distance",
+    "forklift blue spotlight mounting height",
+    "forklift safety blue light installation",
+    "blue spot vs blue arrow forklift"
   ]
 }
