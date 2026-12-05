@@ -198,5 +198,9 @@
   "/plc/": {
     "title": "PLC Courses & Tutorials: Ladder Logic, I/O and Automation",
     "description": "Learn PLC basics through practical tutorials covering inputs, outputs, ladder logic, HMI, industrial networking and automation projects."
+  },
+  "/ai/qwen4-35b-a3b/": {
+    "title": "Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp",
+    "description": "Qwen4-35B-A3B local setup with current Q4_K_M size, 32GB RAM guidance, llama.cpp commands, MTP files, vision support and native 1M context."
   }
 }

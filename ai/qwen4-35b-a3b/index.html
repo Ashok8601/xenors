@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<title>Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp</title>
+<meta name="description" content="Qwen4-35B-A3B local setup with current Q4_K_M size, 32GB RAM guidance, llama.cpp commands, MTP files, vision support and native 1M context."/>
+<meta name="author" content="Ashok Kumar Yadav"/>
+<meta name="publisher" content="Xenors"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="theme-color" content="#0f172a"/>
+<link rel="canonical" href="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<link rel="alternate" hreflang="en" href="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<link rel="alternate" hreflang="x-default" href="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Xenors"/>
+<meta property="og:url" content="https://xenors.in/ai/qwen4-35b-a3b/"/>
+<meta property="og:title" content="Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp"/>
+<meta property="og:description" content="Current Qwen4-35B-A3B local guide: Q4_K_M size, 32GB RAM caveats, llama.cpp, MTP, vision and native 1M context."/>
+<meta property="og:image" content="https://xenors.in/images/ai-392267527748.webp"/>
+<meta property="article:published_time" content="2026-12-04T21:15:00+05:30"/>
+<meta property="article:modified_time" content="2026-12-05T19:47:00+05:30"/>
+<meta property="article:section" content="AI Models"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@xenors77"/>
+<meta name="twitter:creator" content="@xenors77"/>
+<meta name="twitter:title" content="Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp"/>
+<meta name="twitter:description" content="Current Qwen4-35B-A3B local setup: Q4_K_M size, 32GB RAM caveats, llama.cpp, MTP, vision and 1M context."/>
+<meta name="twitter:image" content="https://xenors.in/images/ai-392267527748.webp"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://xenors.in/#organization",
+      "name":"Xenors",
+      "url":"https://xenors.in/",
+      "logo":{"@type":"ImageObject","url":"https://xenors.in/images/xenors.png"}
+    },
+    {
+      "@type":"Person",
+      "@id":"https://xenors.in/#author",
+      "name":"Ashok Kumar Yadav",
+      "url":"https://xenors.in/ashok-kumar-yadav-biography/"
+    },
+    {
+      "@type":"BreadcrumbList",
+      "@id":"https://xenors.in/ai/qwen4-35b-a3b/#breadcrumb",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},
+        {"@type":"ListItem","position":2,"name":"AI","item":"https://xenors.in/ai/"},
+        {"@type":"ListItem","position":3,"name":"Qwen4-35B-A3B local guide","item":"https://xenors.in/ai/qwen4-35b-a3b/"}
+      ]
+    },
+    {
+      "@type":"TechArticle",
+      "@id":"https://xenors.in/ai/qwen4-35b-a3b/#article",
+      "mainEntityOfPage":"https://xenors.in/ai/qwen4-35b-a3b/",
+      "url":"https://xenors.in/ai/qwen4-35b-a3b/",
+      "headline":"Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp",
+      "description":"Run Qwen4-35B-A3B locally with current Q4_K_M size, 32GB RAM guidance, llama.cpp commands, MTP, vision and native 1M context.",
+      "datePublished":"2026-12-04T21:15:00+05:30",
+      "dateModified":"2026-12-05T19:47:00+05:30",
+      "image":["https://xenors.in/images/ai-392267527748.webp"],
+      "author":{"@id":"https://xenors.in/#author"},
+      "publisher":{"@id":"https://xenors.in/#organization"},
+      "articleSection":"AI Models",
+      "keywords":[
+        "Qwen4 35B A3B 32GB RAM",
+        "Qwen4 35B A3B Q4_K_M",
+        "Qwen4 35B A3B llama cpp",
+        "Qwen4 35B A3B 1M context memory",
+        "Qwen4 35B A3B MTP"
+      ],
+      "about":[
+        {"@type":"SoftwareApplication","name":"Qwen4-35B-A3B"},
+        {"@type":"Thing","name":"GGUF"},
+        {"@type":"SoftwareApplication","name":"llama.cpp"}
+      ],
+      "inLanguage":"en",
+      "isAccessibleForFree":true
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://xenors.in/ai/qwen4-35b-a3b/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"Can Qwen4-35B-A3B run on 32GB RAM?","acceptedAnswer":{"@type":"Answer","text":"The current ggml-org repository does not publish a 32 GB RAM minimum. Its current Q4_K_M download is 32.9 GB and the 20B PLE table is lazy-loaded from disk. An archived day-0 build documented a different 36.0 GB Q4_K_M with 21.9 GB resident RAM on a 32 GB Mac, so do not apply that old resident-RAM figure to the current files."}},
+        {"@type":"Question","name":"How large is Qwen4-35B-A3B Q4_K_M?","acceptedAnswer":{"@type":"Answer","text":"As checked December 5, 2026, the current ggml-org Q4_K_M is 32.9 GB. The current optional Q4_0 MTP sidecar is 1.09 GB and the Q8_0 vision projector is 614 MB."}},
+        {"@type":"Question","name":"How do I run Qwen4-35B-A3B with llama.cpp?","acceptedAnswer":{"@type":"Answer","text":"Use a current llama.cpp build and run llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M. Current ggml-org instructions also show llama cli with the same -hf target."}},
+        {"@type":"Question","name":"Does Qwen4-35B-A3B have a native 1M context window?","acceptedAnswer":{"@type":"Answer","text":"Yes. Official Qwen and Hugging Face material list a native context length of 1,048,576 tokens. Full-context memory depends strongly on runtime and cache format."}},
+        {"@type":"Question","name":"What is Qwen4-35B-A3B MTP?","acceptedAnswer":{"@type":"Answer","text":"MTP is the optional multi-token prediction speculative-decoding head. The ggml-org repository provides MTP sidecars, and Hugging Face reports a 22% generation-speed increase on an Apple Silicon M5 using Q4 with three draft tokens."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--text:#101828;--muted:#526071;--line:#e3e8ef;--blue:#315efb;--purple:#7c3aed;--green:#087f5b;--amber:#a15c00;--shadow:0 18px 52px rgba(15,23,42,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f8faff,#f4f7fb);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.72}a{color:var(--blue);text-underline-offset:3px}
+.page{width:min(1180px,calc(100% - 28px));margin:auto;padding:30px 0 80px}.crumbs{font-size:.9rem;color:#667085;margin:0 0 18px}.crumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.crumbs li:not(:last-child)::after{content:"/";margin-left:8px;color:#a3adbb}.crumbs a{color:inherit;text-decoration:none}
+.hero{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.hero-copy{padding:44px}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(2.3rem,5vw,4.6rem);line-height:1.03;letter-spacing:-.045em;margin:12px 0 16px}.lede{font-size:1.08rem;color:var(--muted);max-width:920px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:#667085;font-size:.9rem;margin-top:18px}
+.spec-hero{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}.spec{background:linear-gradient(180deg,#0f172a,#172554);color:#fff;padding:22px}.spec b{display:block;font-size:1.15rem}.spec span{font-size:.8rem;color:#cbd5e1}
+.layout{display:grid;grid-template-columns:245px minmax(0,820px);justify-content:center;gap:42px;margin-top:42px}.toc{position:sticky;top:18px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}.toc strong{display:block;margin-bottom:8px}.toc ol{margin:0;padding-left:20px}.toc li{font-size:.85rem;margin:7px 0;color:#667085}.toc a{color:inherit;text-decoration:none}
+.content section{margin-bottom:50px;scroll-margin-top:18px}.content h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.18;letter-spacing:-.025em;margin:0 0 16px}.content h3{font-size:1.18rem;margin:26px 0 9px}.content p,.content li{color:#344054}.content p{margin:0 0 18px}.content ul,.content ol{padding-left:24px}.content li{margin:8px 0}
+.quick,.note,.warning{padding:22px 24px;border-radius:16px;margin:24px 0}.quick{background:#eef4ff;border:1px solid #cbdcff}.note{background:#f0fdf4;border:1px solid #c6ecd8}.warning{background:#fff7e8;border:1px solid #efddae}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;margin:24px 0}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:14px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f8fafc;font-size:.88rem}tr:last-child td{border-bottom:0}
+code{background:#eef2f7;padding:.15em .4em;border-radius:6px}pre{background:#101828;color:#f8fafc;border-radius:14px;padding:18px;overflow:auto;line-height:1.5}pre code{background:transparent;padding:0;color:inherit}.sources{padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:15px}.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;margin:11px 0}.faq summary{cursor:pointer;padding:16px 18px;font-weight:800}.faq details p{padding:0 18px 18px;margin:0}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.spec-hero{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.page{width:min(100% - 18px,1180px)}.hero-copy{padding:25px}.spec-hero{grid-template-columns:1fr}}
+</style>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<link href="/components/header.css" rel="stylesheet"/>
+<link href="/components/footer.css" rel="stylesheet"/>
+<link href="/components/read-also.css" rel="stylesheet"/>
+<link href="/styles/seo-global.css" rel="stylesheet"/>
+<script defer data-xenors-common="read-also-js" src="/components/read-also.js"></script>
+<script async data-xenors-ga="gtag-js" src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ11QPD5B"></script>
+<script data-xenors-ga="gtag-config">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZRZ11QPD5B');</script>
+</head>
+<body>
+<a class="xenors-skip-link" href="#xenors-main-content">Skip to main content</a>
+<header class="xenors-site-header" data-xenors-build="header">
+<div class="xenors-header-inner">
+<a class="xenors-brand" href="/" aria-label="Xenors home"><img src="/images/xenors.png" alt="Xenors" width="42" height="42" loading="lazy" decoding="async"/><span>Xenors</span></a>
+<button class="xenors-menu-toggle" type="button" aria-controls="xenors-primary-nav" aria-expanded="false" aria-label="Open navigation"><span class="xenors-menu-icon" aria-hidden="true"></span><span class="xenors-menu-label">Menu</span></button>
+<nav class="xenors-primary-nav" id="xenors-primary-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/ai/" aria-current="page">AI</a><a href="/tech/">Tech</a><a href="/coding/">Coding</a><a href="/plc/">PLC</a><a href="/finance/">Finance</a><a href="/share-market/">Markets</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+</div>
+</header>
+
+<main class="page" id="xenors-main-content">
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ai/">AI</a></li><li aria-current="page">Qwen4-35B-A3B local guide</li></ol></nav>
+<header class="hero">
+<div class="hero-copy">
+<div class="eyebrow">Released December 4, 2026 • Day-0 local deployment guide</div>
+<h1>Qwen4-35B-A3B on 32GB RAM? Q4_K_M & llama.cpp</h1>
+<p class="x-quick-answer"><strong>The current ggml-org Qwen4-35B-A3B Q4_K_M download is 32.9 GB.</strong> The repository says the 20B PLE n-gram table is lazy-loaded from disk, but it does <strong>not</strong> currently publish a 32 GB RAM minimum or current resident-RAM figure. For a reproducible start, use <code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code>. Current auxiliary files include a 1.09 GB Q4_0 MTP sidecar and a 614 MB Q8_0 vision projector.</p>
+<p class="lede">This page is deliberately optimized for five specific day-0 questions: Qwen4 35B A3B 32GB RAM, Qwen4 35B A3B Q4_K_M, Qwen4 35B A3B llama.cpp, Qwen4 35B A3B 1M context memory, and Qwen4 35B A3B MTP.</p>
+<div class="meta"><span>Published Dec 4, 2026</span><span>•</span><span>Primary sources checked</span><span>•</span><span>No independent Xenors benchmark claimed</span></div>
+</div>
+<div class="spec-hero" aria-label="Qwen4-35B-A3B key specifications">
+<div class="spec"><b>32.9 GB</b><span>current Q4_K_M download</span></div>
+<div class="spec"><b>1.09 GB</b><span>current Q4_0 MTP sidecar</span></div>
+<div class="spec"><b>614 MB</b><span>Q8_0 vision projector</span></div>
+<div class="spec"><b>1,048,576</b><span>native context tokens</span></div>
+<div class="spec"><b>3B active</b><span>official Qwen model-card count</span></div>
+</div>
+</header>
+
+<div class="layout">
+<aside class="toc" aria-label="Table of contents"><strong>On this page</strong><ol>
+<li><a href="#answer">Fast answer</a></li>
+<li><a href="#memory">Exact GGUF memory</a></li>
+<li><a href="#32gb">32GB RAM</a></li>
+<li><a href="#llama">llama.cpp commands</a></li>
+<li><a href="#mtp">MTP</a></li>
+<li><a href="#context">1M context memory</a></li>
+<li><a href="#architecture">3B vs 3.8B active</a></li>
+<li><a href="#comparison">Qwen4 vs Qwen3.8</a></li>
+<li><a href="#benchmarks">Day-0 benchmarks</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ol></aside>
+
+<div class="content">
+<section id="answer">
+<h2>Can Qwen4-35B-A3B really run locally?</h2>
+<p>Yes. Qwen4-35B-A3B launched on December 4, 2026 with day-0 support across Transformers, llama.cpp, vLLM, SGLang and other runtimes. It is a multimodal Mixture-of-Experts model with roughly 35B main language-model parameters, a large per-layer n-gram embedding table, native image/video support and a native one-million-token context window.</p>
+<div class="quick"><strong>Best low-memory starting point:</strong> use the official ggml-org <code>Q4_K_M</code> GGUF with current llama.cpp. It is the most clearly documented day-0 route for a 32 GB Mac because lazy loading keeps the large n-gram table on disk instead of forcing the entire 36 GB file into RAM.</div>
+<p>This article separates <strong>official day-0 measurements</strong> from inference. Xenors has not independently benchmarked Qwen4-35B-A3B on every hardware tier listed here, so measured figures are attributed to Qwen, Hugging Face, ggml-org or vLLM rather than presented as our own lab results.</p>
+</section>
+
+<section id="memory">
+<h2>Qwen4-35B-A3B Q4_K_M: current file size and what changed</h2>
+<p>ggml-org revised the public GGUF repository after the initial day-0 build. As checked on <strong>December 5, 2026</strong>, the current repository lists a <strong>32.9 GB Q4_K_M</strong>, a 27.9 GB Q2_K and a 49 GB Q8_0. It no longer lists Q6_K in the current model card.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Current quant/file</th><th>Size</th><th>Current repository note</th><th>Practical use</th></tr></thead>
+<tbody>
+<tr><td><strong>Q2_K</strong></td><td>27.9 GB</td><td>Lowest-size current quant listed</td><td>Memory-constrained testing</td></tr>
+<tr><td><strong>Q4_K_M</strong></td><td><strong>32.9 GB</strong></td><td>Official llama.cpp examples use this target</td><td>Recommended first local test</td></tr>
+<tr><td><strong>Q8_0</strong></td><td>49 GB</td><td>Higher-precision current quant</td><td>More memory, higher fidelity</td></tr>
+<tr><td>Q4_0 MTP sidecar</td><td>1.09 GB</td><td>Optional speculative-decoding sidecar</td><td>MTP acceleration</td></tr>
+<tr><td>Q8_0 vision projector</td><td>614 MB</td><td>Current multimodal projector</td><td>Image input</td></tr>
+</tbody></table></div>
+<p>The current repository states that the <strong>20B PLE n-gram table is lazy-loaded from disk</strong> under the default <code>--lazy-mode auto</code>, so it is not resident in RAM. That helps memory use, but the repository does not publish a current total resident-RAM number for Q4_K_M.</p>
+<div class="warning"><strong>Why older numbers differ:</strong> the archived day-0 GGUF repository listed Q4_K_M at 36.0 GB with 21.9 GB resident RAM, plus a 1.29 GB Q4_K_M MTP sidecar and 903 MB BF16 vision projector. Those figures describe the archived build, not the current files. This guide therefore does not mix them with current commands.</div>
+</section>
+
+<section id="32gb">
+<h2>Qwen4 35B A3B on 32GB RAM: current answer</h2>
+<p><strong>Do not treat 32 GB as a guaranteed current minimum.</strong> The current Q4_K_M download is 32.9 GB, and ggml-org confirms that the large PLE table can stay on disk through lazy loading, but the current repository does not publish a resident-RAM requirement for the new files.</p>
+<h3>Where the “32 GB Mac” claim came from</h3>
+<p>An archived day-0 ggml-org build documented an older 36.0 GB Q4_K_M with 21.9 GB resident RAM and explicitly said it ran on a 32 GB Mac. That is useful historical evidence, but the present repository has changed its quantization layout and file sizes, so the old 21.9 GB resident figure should not be copied onto the current 32.9 GB Q4_K_M.</p>
+<h3>What to do on a 32 GB machine</h3>
+<p>Start with the current Q4_K_M command below, keep <code>--lazy-mode auto</code> enabled, close memory-heavy applications, use fast local storage and test with a short context first. If memory pressure is too high, the current repository also lists Q2_K at 27.9 GB. Long contexts, vision inputs and GPU offload settings can materially change memory use.</p>
+<h3>24 GB GPU</h3>
+<p>A 24 GB GPU cannot hold the full 32.9 GB Q4_K_M download entirely in VRAM. Partial GPU offload plus system RAM may still work, but performance and memory behavior depend on the runtime, context length and hardware.</p>
+</section>
+
+<section id="llama">
+<h2>Qwen4-35B-A3B llama.cpp setup</h2>
+<p>Use a current llama.cpp build with <code>qwen4_moe</code> support. The current ggml-org repository shows these commands:</p>
+<h3>Run Q4_K_M as a local server</h3>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code></pre>
+<h3>Run from the terminal</h3>
+<pre><code>llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code></pre>
+<h3>Windows install</h3>
+<pre><code>winget install llama.cpp</code></pre>
+<p>The current repository also exposes Q2_K and Q8_0. <strong>Q6_K is not currently listed there</strong>, so this guide does not publish a Q6_K shortcut against the current repository.</p>
+<div class="warning"><strong>Version matters.</strong> Qwen4 support landed in recent llama.cpp builds. If a command fails, update llama.cpp before changing model flags or assuming the GGUF is broken.</div>
+</section>
+
+<section id="mtp">
+<h2>Qwen4-35B-A3B MTP: current speculative-decoding files</h2>
+<p>Qwen4 includes an optional one-layer multi-token prediction head. In the current ggml-org repository, the MTP sidecars are separate from the base model. The current low-bit sidecar is <strong>Q4_0 at 1.09 GB</strong>; Q8_0 is 2.01 GB and BF16 is 3.76 GB.</p>
+<pre><code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3</code></pre>
+<p>Hugging Face's launch article reports a <strong>22% generation-speed increase on Apple Silicon M5</strong> using Q4 with three draft tokens. Treat that as a source-specific benchmark, not a universal speed guarantee.</p>
+<div class="note"><strong>Current-file note:</strong> the earlier 1.29 GB Q4_K_M MTP sidecar belongs to the archived day-0 repository. The present repository lists Q4_0 MTP at 1.09 GB.</div>
+</section>
+
+<section id="context">
+<h2>Qwen4-35B-A3B 1M context memory: what to expect</h2>
+<p>Qwen4-35B-A3B has a native context length of <strong>1,048,576 tokens</strong>. The architecture reduces long-context cache cost by mixing 30 Gated DeltaNet layers with only 10 sparse-attention layers, so not every layer needs a conventional full KV cache.</p>
+<p>vLLM reports that with its NVFP4 cache strategy, a full 1M-token context needs about <strong>8 GiB of KV cache</strong> on supported NVIDIA hardware. vLLM also keeps the large n-gram table in host memory. Those numbers describe vLLM's optimized GPU serving path and should not be copied directly to llama.cpp, Ollama or Apple Silicon memory planning.</p>
+<div class="warning"><strong>Key distinction:</strong> “native 1M context” means the model was designed/trained for that length. It does not mean every local 32 GB machine can efficiently load and use a full one-million-token prompt.</div>
+<p>For local testing, start at 8K–32K. Increase context only when your task actually needs it, while monitoring RAM/VRAM and time-to-first-token.</p>
+</section>
+
+<section id="architecture">
+<h2>Why some sources say 3B active and others say 3.8B active</h2>
+<p>This was ambiguous in the first draft, so here is the precise version. The official Qwen model card and vLLM describe the core language model as <strong>35B total with 3B active parameters</strong>, plus roughly 20B of n-gram embeddings and a 2B MTP module. Hugging Face's launch article describes the model as about <strong>35B main parameters with ~3.8B active parameters per token</strong>.</p>
+<p>The safest way to cite the model is therefore to name the source and avoid pretending these counts are identical accounting conventions. For deployment, memory footprint is better predicted from the published checkpoint/GGUF sizes than from the “active parameter” headline alone.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>Published day-0 figure</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Main MoE language model</td><td>~35B</td><td>Total model capacity</td></tr>
+<tr><td>Active main-model parameters</td><td>3B in Qwen/vLLM; ~3.8B in HF launch post</td><td>Decode compute headline</td></tr>
+<tr><td>N-gram embedding table</td><td>~20–20.5B parameters</td><td>Large storage/memory component; can be lazy-loaded</td></tr>
+<tr><td>MTP module</td><td>~2B parameters</td><td>Optional speculative decoding</td></tr>
+<tr><td>Architecture</td><td>40 layers; 3 Gated DeltaNet + 1 QSA repeating</td><td>Reduces long-context cache burden</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="comparison">
+<h2>Qwen4-35B-A3B vs Qwen3.8-Flash-Next</h2>
+<p>Qwen4 carries forward the hybrid design previewed in Qwen3.8-Flash-Next but packages it in a much smaller main model aimed at efficient local and long-context use.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Qwen4-35B-A3B</th><th>Qwen3.8-Flash-Next</th></tr></thead>
+<tbody>
+<tr><td>Main parameters</td><td>35B</td><td>125B</td></tr>
+<tr><td>Activated parameters</td><td>3B official Qwen/vLLM count</td><td>6B</td></tr>
+<tr><td>N-gram embeddings</td><td>~20B</td><td>51B</td></tr>
+<tr><td>MTP</td><td>~2B, one layer</td><td>4B, one layer</td></tr>
+<tr><td>Layers</td><td>40</td><td>48</td></tr>
+<tr><td>Native context</td><td><strong>1,048,576</strong></td><td>262,144 native; extensible to ~1M</td></tr>
+<tr><td>Local positioning</td><td>Day-0 GGUF/llama.cpp focus</td><td>Larger predecessor architecture</td></tr>
+</tbody></table></div>
+<p>This comparison is useful because it explains why Qwen4 can target local deployment while keeping a very long context window: it is not simply “Qwen3.8 with a new name.”</p>
+</section>
+
+<section id="benchmarks">
+<h2>Day-0 Qwen4 performance numbers worth knowing</h2>
+<p>Independent benchmarks will evolve after launch, so this section sticks to clearly attributed day-0 measurements.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>Hardware/runtime</th><th>Measured result</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>vLLM</td><td>1× NVIDIA B300, FP8, 1 request</td><td><strong>514 output tok/s</strong></td><td>High-end server result; not laptop performance</td></tr>
+<tr><td>vLLM</td><td>1× B300, 4 concurrent requests</td><td>336 tok/s per request</td><td>Shows concurrency behavior</td></tr>
+<tr><td>Hugging Face</td><td>Apple Silicon M5, Q4 + MTP</td><td><strong>22% generation-speed increase</strong></td><td>MTP benefit in one tested local setup</td></tr>
+<tr><td>vLLM</td><td>Optimized 1M context cache</td><td>8 GiB NVFP4 KV cache</td><td>Shows hybrid architecture's long-context efficiency</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Editorial rule for this page:</strong> no unlabeled third-party benchmark is presented as an official Qwen number, and no benchmark is presented as Xenors' own unless Xenors actually ran it.</div>
+</section>
+
+<section id="search-intents">
+<h2>Five exact questions this guide is designed to answer</h2>
+<ul>
+<li><strong>Qwen4 35B A3B 32GB RAM:</strong> possible configurations are worth testing, but the current repo does not publish a guaranteed 32 GB minimum; the older 32 GB Mac claim belongs to an archived build.</li>
+<li><strong>Qwen4 35B A3B Q4_K_M:</strong> current download is 32.9 GB; current Q4_0 MTP sidecar is 1.09 GB.</li>
+<li><strong>Qwen4 35B A3B llama cpp:</strong> use the current <code>llama serve -hf ...:Q4_K_M</code> or <code>llama cli -hf ...:Q4_K_M</code> command shown above.</li>
+<li><strong>Qwen4 35B A3B 1M context memory:</strong> native context is 1,048,576 tokens; practical cache and runtime memory vary by engine and hardware.</li>
+<li><strong>Qwen4 35B A3B MTP:</strong> current ggml-org sidecars include Q4_0, Q8_0 and BF16; Hugging Face measured a 22% speed gain on one Apple M5 Q4 test with three draft tokens.</li>
+</ul>
+</section>
+
+<section id="faq" class="faq">
+<h2>Qwen4-35B-A3B FAQ</h2>
+<details><summary>Can Qwen4-35B-A3B run on 32GB RAM?</summary><p>The current repository does not publish a guaranteed 32 GB minimum. It lists Q4_K_M at 32.9 GB and says the 20B PLE table is lazy-loaded from disk. The older 32 GB Mac claim belongs to an archived day-0 build with different file sizes.</p></details>
+<details><summary>How big is Qwen4-35B-A3B Q4_K_M?</summary><p>As checked December 5, 2026, the current ggml-org Q4_K_M download is 32.9 GB. The current Q4_0 MTP sidecar is 1.09 GB and the Q8_0 vision projector is 614 MB.</p></details>
+<details><summary>How do I run Qwen4-35B-A3B in llama.cpp?</summary><p>With a current build, use <code>llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code> or <code>llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M</code>.</p></details>
+<details><summary>Is Q6_K available in the current ggml-org repository?</summary><p>It is not listed in the current December 5 repository. Q6_K was present in the archived day-0 build, so this guide does not use a current-repo Q6_K command.</p></details>
+<details><summary>How do I enable Qwen4 MTP?</summary><p>Add <code>--spec-type draft-mtp --spec-draft-n-max 3</code>. The current repository lists separate MTP sidecars including Q4_0 at 1.09 GB.</p></details>
+<details><summary>Does Qwen4-35B-A3B really have native 1M context?</summary><p>Yes. The official Qwen model card lists a native context length of 1,048,576 tokens. Practical full-context memory and speed depend on runtime and hardware.</p></details>
+<details><summary>Why does Qwen4 say 3B active in some places and 3.8B in others?</summary><p>The official Qwen model card reports 35B with 3B activated, while Hugging Face's launch article describes about 3.8B active parameters per token. This page attributes each count instead of treating them as identical accounting conventions.</p></details>
+</section>
+
+<section id="sources">
+<h2>Primary sources re-checked on December 5, 2026</h2>
+<div class="sources"><ul>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener noreferrer">Qwen/Qwen4-35B-A3B official model card</a> — architecture, 3B activated count and native 1,048,576-token context.</li>
+<li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF" rel="noopener noreferrer">Current ggml-org Qwen4 GGUF repository</a> — current llama.cpp commands, Q4_K_M/Q2_K/Q8_0 lineup, lazy PLE loading and current MTP/vision files.</li>
+<li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/main" rel="noopener noreferrer">Current ggml-org file tree</a> — exact current shard and auxiliary-file sizes.</li>
+<li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF-old" rel="noopener noreferrer">Archived ggml-org day-0 repository</a> — historical 36.0 GB / 21.9 GB / 32 GB Mac figures, kept separate from current-file claims.</li>
+<li><a href="https://huggingface.co/blog/qwen4" rel="noopener noreferrer">Hugging Face Qwen4 launch article</a> — ecosystem support, ~3.8B active accounting and MTP speed test.</li>
+<li><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" rel="noopener noreferrer">vLLM day-0 Qwen4 support and performance notes</a>.</li>
+</ul></div>
+<p><em>Qwen4's GGUF repository changed within a day of launch. This page intentionally labels archived day-0 measurements separately from the current December 5 files so readers do not combine incompatible numbers.</em></p>
+</section>
+
+</div>
+</div>
+</article>
+</main>
+<footer class="xenors-site-footer" data-xenors-build="footer"><div class="xenors-footer-inner"><p>© 2026 Xenors. Practical AI, technology and engineering guides.</p></div></footer>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.xenors-menu-toggle');if(!b)return;var n=document.getElementById('xenors-primary-nav');if(!n)return;var open=n.classList.toggle('is-open');b.setAttribute('aria-expanded',String(open));});</script>
+</body>
+</html>
