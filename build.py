@@ -438,6 +438,13 @@ def add_cluster_links(s,url,pages):
     for _,x in scored:
         if x not in cands: cands.append(x)
         if len(cands)>=5: break
+    if len(cands)<2:
+        fallback=['/ai/','/tech/','/blog/','/coding/','/business-news/']
+        for x in fallback:
+            if x!=url and x in pages and x not in cands:
+                cands.append(x)
+            if len(cands)>=2:
+                break
     if not cands: return
     sec=s.new_tag('aside'); sec['class']='x-cluster-links'; h=s.new_tag('h2'); h.string='Continue with related guides'; sec.append(h); ul=s.new_tag('ul')
     for x in cands[:5]:
