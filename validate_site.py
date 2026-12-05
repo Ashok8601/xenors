@@ -174,7 +174,7 @@ for p in html_files:
         except Exception as e:
             errors.append(f'{url}: invalid sitewide schema: {e}')
 
-    content_page = url not in UTILITY and not any(url.startswith(x) for x in UTILITY_PREFIX) and not url.startswith('/web-stories/')
+    content_page = url not in UTILITY and url not in NOINDEX and url not in POLICY_NOINDEX and not any(url.startswith(x) for x in UTILITY_PREFIX) and not url.startswith('/web-stories/')
     if content_page:
         if not s.find(class_='x-author-box'):
             errors.append(f'{url}: missing visible author box')
