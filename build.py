@@ -452,7 +452,7 @@ def add_cluster_links(s,url,pages):
         label=x.strip('/').split('/')[-1].replace('-',' ').strip()
         a.string=(label[:1].upper()+label[1:]) if label else 'Related guide'
         li.append(a); ul.append(li)
-    sec.append(ul); (s.find('main') or s.body).append(sec)
+    sec.append(ul); (s.find('main') or s.find('article') or s.body).append(sec)
 
 def ensure_single_h1(s,url,title):
     hs=s.find_all('h1')
