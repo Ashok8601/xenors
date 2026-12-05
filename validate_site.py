@@ -266,7 +266,16 @@ if len(locs) != len(set(locs)):
 
 indexable_page_count=0
 for url,s in pages.items():
-    robots=s.find('meta',attrs={'name':re.compile(r'^robots
+    robots=s.find('meta',attrs={'name':re.compile(r'^robots$',re.I)})
+    is_noindex=bool(robots and 'noindex' in robots.get('content','').lower())
+    if not is_noindex:
+        indexable_page_count += 1
+if indexable_page_count < MIN_INDEXABLE_URLS:
+    errors.append(f'indexable URL regression: {indexable_page_count} < required minimum {MIN_INDEXABLE_URLS}')
+if len(locs) != indexable_page_count:
+    errors.append(f'sitemap/indexable mismatch: sitemap={len(locs)} indexable={indexable_page_count}')
+
+for loc in locs:
     path = urlparse(loc).path
     if path != '/' and path != '/404.html' and not path.endswith('/'):
         errors.append(f'sitemap URL is not canonical trailing-slash form: {path}')
@@ -277,8 +286,8 @@ for url,s in pages.items():
     if path not in pages:
         errors.append(f'sitemap URL missing page: {path}')
     else:
-        c = pages[path].find('link', rel='canonical')
-        if not c or c.get('href') != loc:
+        canonical = pages[path].find('link', rel='canonical')
+        if not canonical or canonical.get('href') != loc:
             errors.append(f'sitemap canonical mismatch: {loc}')
 
 for url, s in pages.items():
