@@ -413,11 +413,14 @@ def add_finance_notice(s,url):
 
 def add_author_box(s,url):
     if is_utility(url) or url.startswith('/web-stories/') or s.find(class_='x-author-box'): return
-    main=s.find('main') or s.body
+    main=s.find('main') or s.find('article') or s.body
     if not main: return
-    box=BeautifulSoup('<aside class="x-author-box"><strong>Written by Ashok Kumar Yadav</strong><p>AI engineer and founder of Xenors, focused on industrial computer vision, PLC-linked automation and AI agent engineering. <a href="/ashok-kumar-yadav-biography/">Author profile</a> · <a href="/editorial-policy/">Editorial & corrections policy</a> · <a href="/how-we-test/">How we verify</a></p></aside>','html.parser')
+    box=BeautifulSoup('<aside class="x-author-box"><strong>Written by Ashok Kumar Yadav</strong><p>AI engineer and founder of Xenors, focused on industrial computer vision, PLC-linked automation and AI agent engineering. <a href="/ashok-kumar-yadav-biography/">Author profile</a> · <a href="/editorial-policy/">Editorial & corrections policy</a> · <a href="/how-we-test/">How we verify</a></p></aside>','html.parser').find('aside')
     h=main.find('h1')
-    if h: h.insert_after(box)
+    if h:
+        h.insert_after(box)
+    else:
+        main.insert(0,box)
 
 def add_cluster_links(s,url,pages):
     if is_utility(url) or url.startswith('/web-stories/') or s.find(class_='x-cluster-links'): return
