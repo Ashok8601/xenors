@@ -1,7 +1,22 @@
 {
-  "noindex": [],
-  "keep": [],
+  "noindex": [
+    "/world/world/"
+  ],
+  "keep": [
+    "/ai/ai-pedestrian-detection-system/",
+    "/ai/ai-pedestrian-detection-false-alarms-fixes/",
+    "/ai/ai-agent-guardrails-safety-2026/",
+    "/ai/ai-agent-human-in-the-loop-approvals-2026/",
+    "/ai/ai-agent-evaluation-testing-2026/",
+    "/ai/ai-agent-workflow-automation-2026/",
+    "/ai/ai-agent-token-costs-latency-optimization-2026/",
+    "/ai/ai-agent-state-persistence-recovery-2026/",
+    "/ai/how-to-build-an-ai-agent-with-chatgpt/",
+    "/tech/forklift-safety-light/",
+    "/tech/forklift-ai-camera/",
+    "/plc/"
+  ],
   "merge": {},
   "redirect": {},
-  "notes": "Populate only after GSC/backlink review. Do not bulk-noindex Code Lab or legacy sections without evidence."
+  "notes": "Audit-informed staged policy. /world/world/ is noindexed now because it has negligible search value. Finance, Code Lab and generic data-science pruning remains staged because noindex would intentionally lose current impressions/clicks; review after GSC Page Indexing/backlink checks rather than bulk-removing blindly."
 }
