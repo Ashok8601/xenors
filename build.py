@@ -128,7 +128,61 @@ def ensure_link(s,rel,href,**attrs):
     return t
 
 def ensure_property_meta(s,prop,content):
-    t=s.find('meta',attrs={'property':re.compile('^'+re.escape(prop)+'
+    t=s.find('meta',attrs={'property':re.compile('^'+re.escape(prop)+'$',re.I)})
+    if not t:
+        t=s.new_tag('meta')
+        t['property']=prop
+        s.head.append(t)
+    t['content']=content
+    return t
+
+def ensure_hreflang(s,url):
+    for lang in ('en','x-default'):
+        found=None
+        for t in s.find_all('link',rel='alternate'):
+            if t.get('hreflang')==lang:
+                found=t
+                break
+        if not found:
+            found=s.new_tag('link',rel='alternate')
+            found['hreflang']=lang
+            s.head.append(found)
+        found['href']=SITE+url
+
+def ensure_social_meta(s,url,title,desc):
+    ensure_property_meta(s,'og:type','website' if is_utility(url) else 'article')
+    ensure_property_meta(s,'og:site_name','Xenors')
+    ensure_property_meta(s,'og:url',SITE+url)
+    ensure_property_meta(s,'og:title',title)
+    ensure_property_meta(s,'og:description',desc)
+    ensure_meta(s,'twitter:card','summary_large_image')
+    ensure_meta(s,'twitter:title',title)
+    ensure_meta(s,'twitter:description',desc)
+
+def ensure_sitewide_schema(s,url,title,desc,mod):
+    old=s.find('script',id='xenors-sitewide-schema')
+    if old:
+        old.decompose()
+    parts=[p for p in url.strip('/').split('/') if p]
+    items=[{'@type':'ListItem','position':1,'name':'Home','item':SITE+'/'}]
+    path=''
+    for i,p in enumerate(parts,2):
+        path += '/'+p
+        href=SITE+path+'/'
+        label=p.replace('-',' ').strip().title()
+        items.append({'@type':'ListItem','position':i,'name':label,'item':href})
+    graph=[
+        {'@type':'Organization','@id':SITE+'/#organization','name':'Xenors','url':SITE+'/'},
+        {'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':'Xenors','publisher':{'@id':SITE+'/#organization'}},
+        {'@type':'BreadcrumbList','@id':SITE+url+'#breadcrumb','itemListElement':items},
+    ]
+    sc=s.new_tag('script',id='xenors-sitewide-schema',type='application/ld+json')
+    sc.string=json.dumps({'@context':'https://schema.org','@graph':graph},separators=(',',':'),ensure_ascii=False)
+    s.head.append(sc)
+    if not is_utility(url) and not url.startswith('/web-stories/'):
+        ensure_property_meta(s,'article:modified_time',mod+'T00:00:00Z')
+
+def text_count(s):
     node=s.find('main') or s.body or s
     parts=[]
     for t in node.find_all(string=True):
