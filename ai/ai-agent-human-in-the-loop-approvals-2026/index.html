@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Agent Human-in-the-Loop Approvals: 2026 Guide</title>
-<meta name="description" content="Build safer AI agents with human-in-the-loop approvals: decide what to auto-run, what to pause, how to resume workflows, log decisions, and gate risky tools.">
+<title>Human-in-the-Loop AI Agents: Tool Approvals &amp; Safe Retries</title>
+<meta name="description" content="Build a human-in-the-loop AI agent workflow with per-tool approval, secure pause and resume, MCP permissions, replay protection and a practical test matrix.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Ashok Kumar Yadav">
 <link rel="canonical" href="https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Xenors">
-<meta property="og:title" content="AI Agent Human-in-the-Loop Approvals: 2026 Guide">
-<meta property="og:description" content="A practical guide to approval gates, tool permissions, resumable workflows and audit logs for production AI agents.">
+<meta property="og:title" content="Human-in-the-Loop AI Agents: Tool Approvals &amp; Safe Retries">
+<meta property="og:description" content="Build a human-in-the-loop AI agent workflow with per-tool approval, secure pause and resume, MCP permissions, replay protection and a practical test matrix.">
 <meta property="og:url" content="https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/">
 <meta property="og:image" content="https://xenors.in/images/ai-agent-guardrails-safety-2026-framework.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Agent Human-in-the-Loop Approvals: 2026 Guide">
-<meta name="twitter:description" content="Design approval checkpoints for production AI agents without turning every tool call into a manual bottleneck.">
+<meta name="twitter:title" content="Human-in-the-Loop AI Agents: Tool Approvals &amp; Safe Retries">
+<meta name="twitter:description" content="Build a human-in-the-loop AI agent workflow with per-tool approval, secure pause and resume, MCP permissions, replay protection and a practical test matrix.">
 <meta name="twitter:image" content="https://xenors.in/images/ai-agent-guardrails-safety-2026-framework.webp">
 <link href="/components/header.css" rel="stylesheet">
 <link href="/components/footer.css" rel="stylesheet">
@@ -26,7 +26,7 @@
 :root{--bg:#f6f8fc;--surface:#fff;--text:#101828;--muted:#526074;--line:#e4e8f0;--brand:#275df5;--soft:#eef4ff;--shadow:0 16px 48px rgba(15,23,42,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.72}a{color:var(--brand);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}.page{width:min(1120px,calc(100% - 28px));margin:auto;padding:28px 0 72px}.crumbs{font-size:.9rem;color:#68758a;margin-bottom:18px}.hero{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}.hero-copy{padding:42px}.kicker{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 12px}h1{font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.03;letter-spacing:-.05em;margin:0}.lede{font-size:1.08rem;color:var(--muted);max-width:860px;margin:18px 0 0}.meta{color:#667085;font-size:.9rem;margin-top:18px}.hero figure{margin:0;border-top:1px solid var(--line)}.hero figure img{width:100%;aspect-ratio:1200/630;object-fit:cover}.hero figcaption{padding:10px 14px;background:#fff;color:#667085;font-size:.82rem}.layout{display:grid;grid-template-columns:235px minmax(0,760px);justify-content:center;gap:40px;margin-top:38px}.toc{position:sticky;top:18px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}.toc strong{display:block;margin-bottom:8px}.toc ol{margin:0;padding-left:20px}.toc li{margin:7px 0;color:#667085;font-size:.84rem}.toc a{color:inherit;text-decoration:none}.content section{margin-bottom:46px;scroll-margin-top:20px}.content h2{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.18;letter-spacing:-.025em;margin:0 0 16px}.content h3{margin:24px 0 8px}.content p,.content li{color:#344054}.content p{margin:0 0 17px}.content ul,.content ol{padding-left:22px}.content li{margin:7px 0}.quick,.note{padding:21px 23px;border-radius:16px;margin:23px 0}.quick{background:var(--soft);border:1px solid #cfe0ff}.note{background:#fff8e8;border:1px solid #f0d38d}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:18px 0 24px}table{width:100%;border-collapse:collapse;min-width:680px}th{background:#163a7a;color:#fff;text-align:left;padding:12px}td{padding:11px 12px;border-bottom:1px solid #edf0f5;color:#344054}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}.flow div{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-size:.9rem}.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:11px 0}.faq summary{cursor:pointer;padding:16px 18px;font-weight:750}.faq details p{padding:0 18px 17px;margin:0}.links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.link-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--text)}.link-card span{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.flow{grid-template-columns:1fr 1fr}.toc ol{columns:2}}@media(max-width:620px){.page{width:min(100% - 18px,1120px)}.hero-copy{padding:24px}.flow,.links{grid-template-columns:1fr}.toc ol{columns:1}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xenors.in/#organization","name":"Xenors","url":"https://xenors.in/"},{"@type":"Person","@id":"https://xenors.in/#author","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://xenors.in/ai/"},{"@type":"ListItem","position":3,"name":"AI Agent Human-in-the-Loop Approvals","item":"https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/"}]},{"@type":"TechArticle","headline":"AI Agent Human-in-the-Loop Approvals: 2026 Guide","description":"Build safer AI agents with human-in-the-loop approvals: decide what to auto-run, what to pause, how to resume workflows, log decisions, and gate risky tools.","mainEntityOfPage":"https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/","author":{"@id":"https://xenors.in/#author"},"publisher":{"@id":"https://xenors.in/#organization"},"datePublished":"2026-11-12","dateModified":"2026-11-12","image":"https://xenors.in/images/ai-agent-guardrails-safety-2026-framework.webp","inLanguage":"en","keywords":["human in the loop AI agent","AI agent approvals","AI agent tool permissions","AI agent approval workflow","agent human review","AI agent guardrails"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xenors.in/#organization","name":"Xenors","url":"https://xenors.in/"},{"@type":"Person","@id":"https://xenors.in/#author","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://xenors.in/ai/"},{"@type":"ListItem","position":3,"name":"AI Agent Human-in-the-Loop Approvals","item":"https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/"}]},{"@type":"TechArticle","headline":"Human-in-the-Loop AI Agents: Tool Approvals & Safe Retries","description":"Build a human-in-the-loop AI agent workflow with per-tool approval, secure pause and resume, MCP permissions, replay protection and a practical test matrix.","mainEntityOfPage":"https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/","author":{"@id":"https://xenors.in/#author"},"publisher":{"@id":"https://xenors.in/#organization"},"datePublished":"2026-11-12","dateModified":"2026-12-06","image":"https://xenors.in/images/ai-agent-guardrails-safety-2026-framework.webp","inLanguage":"en","keywords":["human in the loop AI agent","AI agent approvals","AI agent tool permissions","AI agent approval workflow","agent human review","AI agent guardrails"],"url":"https://xenors.in/ai/ai-agent-human-in-the-loop-approvals-2026/"}]}</script>
 </head>
 <body>
 <main class="page">
@@ -35,10 +35,10 @@
 <header class="hero">
 <div class="hero-copy">
 <p class="kicker">AI Agents · Production Safety · 2026</p>
-<h1>AI Agent Human-in-the-Loop Approvals: When an Agent Should Stop and Ask</h1>
+<h1>Human-in-the-Loop AI Agents: Tool Approvals &amp; Safe Retries</h1>
 <p class="x-quick-answer">Human-in-the-loop AI means an agent can prepare or recommend an action, but a person must approve sensitive steps before execution. Good approval design focuses on risk tiers, clear context, audit logs and safe fallback behavior.</p>
-<p class="lede">The most useful production agents are not fully autonomous at every step. They can move quickly on low-risk work, pause before irreversible actions, collect approval, then resume from the same state.</p>
-<p class="meta">By Ashok Kumar Yadav · Published November 12, 2026 · Updated November 12, 2026</p>
+<p class="lede">A human-in-the-loop AI agent can search and draft automatically, but pauses before a sensitive tool call. This guide shows how to build the approval workflow, verify the exact action a reviewer approved, resume safely after a restart, and prevent a duplicate write or an unauthorized MCP tool call.</p>
+<p class="meta">By Ashok Kumar Yadav · Published November 12, 2026 · Updated December 6, 2026</p>
 </div>
 <figure>
 <img src="/images/ai-agent-guardrails-safety-2026-framework.webp" alt="AI agent approval workflow showing guardrails, human review and controlled tool execution" width="1200" height="630" fetchpriority="high" decoding="async">
@@ -54,6 +54,8 @@
 <li><a href="#matrix">Risk matrix</a></li>
 <li><a href="#architecture">Architecture</a></li>
 <li><a href="#state">Pause and resume</a></li>
+<li><a href="#approval-contract">Approval record and replay protection</a></li>
+<li><a href="#sdk">OpenAI SDK and MCP approvals</a></li>
 <li><a href="#permissions">Permissions</a></li>
 <li><a href="#logs">Audit logging</a></li>
 <li><a href="#failure">Failure modes</a></li>
@@ -107,7 +109,7 @@
 <li><strong>Privilege:</strong> public data, internal data, or admin access?</li>
 <li><strong>Confidence:</strong> is the agent operating in a known workflow or making an unusual decision?</li>
 </ul>
-<p>A low-risk read can run automatically. A medium-risk edit may require approval only when confidence is low. A high-risk action should pause regardless of confidence.</p>
+<p>A low-risk read can run automatically. A medium-risk edit may be eligible for automatic execution only under an explicit, bounded policy; model confidence alone must not authorize it. A high-risk action should pause regardless of confidence.</p>
 </section>
 
 <section id="architecture">
@@ -116,7 +118,7 @@
 <div>1. User goal</div><div>2. Agent plans</div><div>3. Tool request</div><div>4. Approval gate</div><div>5. Execute + log</div>
 </div>
 <p>The gate should inspect the actual tool name and structured arguments. For example, “send_email(to, subject, body)” is easier to approve safely than a vague natural-language description such as “contact the customer.”</p>
-<p>The approval UI should show exactly what will happen: destination, amount, file path, command, record IDs or external recipient. A human should be able to approve, reject or edit the request without rebuilding the entire workflow.</p>
+<p>The approval UI should show exactly what will happen: destination, amount, file path, command, record IDs or external recipient. A reviewer can approve or reject the exact proposal. If an edit is needed, cancel the old request and generate a new proposal with a new approval ID; never silently alter arguments after approval.</p>
 </section>
 
 <section id="state">
@@ -124,6 +126,37 @@
 <p>A strong HITL design does not restart the agent from scratch after approval. The run should preserve its state, expose the pending action, store the decision and resume at the interruption point.</p>
 <p>OpenAI's current Agents SDK documentation describes this interruption-and-resume pattern explicitly: approval pauses the workflow, the application resolves the pending decision, and the same serialized state can continue later. This is important for long-running workflows because recreating context from prompts can introduce duplication or inconsistent decisions.</p>
 <div class="note"><strong>Design rule:</strong> Treat approval as workflow state, not as a chat message.</div>
+</section>
+
+<section id="approval-contract">
+<h2>Design an approval record that cannot be reused for a different action</h2>
+<p>Consider a maintenance assistant that proposes a new inspection ticket in a fictional plant's ticketing system. The reviewer approves one ticket for asset CAM-02, not an open-ended permission to modify every asset. The server stores the pending proposal; the browser sends back a decision, not a replacement set of tool arguments.</p>
+<div class="table-wrap"><table><thead><tr><th>Server-side field</th><th>Illustrative value</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>run_id / call_id</td><td>run-42 / call-07</td><td>Identify this interrupted call within its run.</td></tr>
+<tr><td>tenant / resource / version</td><td>demo-plant / CAM-02 / rev-4</td><td>Bind the review to the correct workspace, asset and reviewed state.</td></tr>
+<tr><td>tool and arguments</td><td>create_inspection_ticket; CAM-02; inspect lens</td><td>Store the exact validated action in protected server storage.</td></tr>
+<tr><td>approval_id / expires_at</td><td>approval-07 / 10 minutes after issue</td><td>Give this decision a unique identity and limited validity.</td></tr>
+<tr><td>status / idempotency_key</td><td>PENDING / ticket-run42-call07</td><td>Track consumption and identify one logical external operation.</td></tr>
+</tbody></table></div>
+<p>Before resuming, authenticate the reviewer and check their permission for the stored workspace and action. Compare the approved resource version with the current version, reject expired decisions, and atomically transition the server-owned pending record so two review requests cannot launch the same execution concurrently. A changed action needs a fresh approval. Recheck current permissions and tool arguments immediately before any write.</p>
+<div class="note"><strong>Approval is not exactly-once execution.</strong> If a ticketing API creates a ticket but the response is lost, an approval record alone cannot tell whether the ticket exists. Use a stable idempotency key when the destination enforces it, within its documented retention window. Otherwise reconcile with authoritative destination state before retrying; an uncertain outcome must stay unknown rather than trigger a blind second write.</div>
+<p>For checkpoint design and crash recovery, read the <a href="/ai/ai-agent-state-persistence-recovery-2026/">AI agent state persistence and safe retry guide</a>.</p>
+<h3>Acceptance matrix for the maintenance example</h3>
+<div class="table-wrap"><table><thead><tr><th>Test input</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>Authorized review of unchanged pending proposal</td><td>One logical ticket creation request is eligible to execute.</td></tr>
+<tr><td>Two simultaneous approval submissions</td><td>Only one can consume the pending decision; the other returns the existing status.</td></tr>
+<tr><td>Asset changed to CAM-03 after review</td><td>Reject the changed proposal; obtain a fresh decision.</td></tr>
+<tr><td>Reviewer lacks access or the decision expires</td><td>No external write; record the denial.</td></tr>
+<tr><td>API timeout after sending the ticket request</td><td>Reconcile the outcome or retry with supported destination idempotency; do not create a second ticket blindly.</td></tr>
+</tbody></table></div>
+<p>These are proposed acceptance criteria, not measured test results. Run them against a mock tool before enabling a live integration.</p>
+</section>
+
+<section id="sdk">
+<h2>Implement per-call approval with the OpenAI Agents SDK and MCP</h2>
+<p>The <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">official Python SDK human-in-the-loop guide</a> documents the following lifecycle: mark a function tool with <code>needs_approval=True</code>, inspect pending <code>interruptions</code>, obtain the paused state with <code>result.to_state()</code>, apply a decision to the corresponding interruption, and resume the original agent through <code>Runner.run(agent, state)</code>. The same outer-run review flow can include nested agent tools.</p>
+<p>Local MCP servers use <code>require_approval</code>; hosted MCP tools can use an always-review configuration. Keep sensitive decisions scoped to the individual call instead of enabling blanket approval for later requests. For an actual application, the server must retain the authoritative state and validate the reviewer against it. Never deserialize a client-supplied run snapshot merely because its JSON is syntactically valid.</p>
+<p>SDK interfaces can change; use the official guide for runnable examples matching your installed version. The approval gate also needs server-side authorization, access scopes and recovery logic beyond the SDK's interruption mechanism.</p>
 </section>
 
 <section id="permissions">
@@ -150,7 +183,7 @@
 <tr><td>Run ID</td><td>Connects the decision to the exact workflow</td></tr>
 <tr><td>User/request ID</td><td>Shows who initiated the task</td></tr>
 <tr><td>Tool name</td><td>Identifies the side-effecting capability</td></tr>
-<tr><td>Tool arguments</td><td>Shows exactly what was proposed</td></tr>
+<tr><td>Tool arguments</td><td>Record an authorized, redacted view and a reference to the protected original; never log credentials or unnecessary personal data</td></tr>
 <tr><td>Risk level</td><td>Explains why approval was required</td></tr>
 <tr><td>Approver</td><td>Provides accountability</td></tr>
 <tr><td>Decision</td><td>Approved, rejected or edited</td></tr>
@@ -179,7 +212,7 @@
 <li>Verify low-risk read tools execute without unnecessary prompts.</li>
 <li>Verify sensitive write tools always interrupt before execution.</li>
 <li>Reject an action and confirm no side effect occurs.</li>
-<li>Edit tool arguments during review and confirm only the approved version executes.</li>
+<li>Change tool arguments during review and verify the old approval is invalidated; the changed proposal must be approved separately.</li>
 <li>Let an approval expire and confirm the workflow fails closed.</li>
 <li>Restart the application and confirm pending state can be restored safely.</li>
 <li>Test duplicate approval submissions and ensure the tool executes only once.</li>
@@ -207,6 +240,7 @@
 <h2>Primary sources</h2>
 <ul>
 <li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" rel="noopener" target="_blank">OpenAI — Guardrails and human review</a></li>
+<li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">OpenAI Agents SDK — human-in-the-loop and secure resume</a></li>
 <li><a href="https://developers.openai.com/api/docs/guides/agents/sdk" rel="noopener" target="_blank">OpenAI — Agents SDK</a></li>
 <li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/" rel="noopener" target="_blank">OpenAI — A practical guide to building AI agents</a></li>
 <li><a href="https://openai.com/index/the-next-evolution-of-the-agents-sdk/" rel="noopener" target="_blank">OpenAI — The next evolution of the Agents SDK</a></li>
@@ -219,7 +253,7 @@
 </section>
 </div>
 </div>
-<p class="xenors-auto-related"><strong>Related:</strong> <a href="/ai/ai-agent-state-persistence-recovery-2026/">AI Agent State Persistence and Recovery: How to Handle Crashes, Retries and</a></p>
+<p class="xenors-auto-related"><strong>Related:</strong> <a href="/ai/ai-agent-state-persistence-recovery-2026/">AI Agent State Persistence: Checkpoints, Retries &amp; Recovery</a></p>
 </article>
 </main>
 <script data-xenors-common="read-also-js" defer src="/components/read-also.js"></script>
