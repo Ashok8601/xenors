@@ -124,12 +124,12 @@ def model_generate(pages, opportunities, feedback=""):
     compact=pages[-240:]
     opps=sorted(opportunities,key=lambda x:x.get("priority",0),reverse=True)[:12]
     prompt=f"""
-You are the senior SEO editor for Xenors.in. Your job is NOT to fill a publishing quota. Your job is to choose ONE article only when it has a credible path to organic traffic and strengthens Xenors topical authority.
+You are the senior SEO editor for Xenors.in. Every scheduled AM/PM run must create exactly ONE brand-new article. You must NEVER refresh, rewrite, append to, or otherwise edit an existing article.
 
 BUSINESS GOAL
 - Build toward 100k-250k organic monthly pageviews in six months.
-- Quality, search demand, topical authority and click potential outrank article count.
-- If no strong opportunity exists, return a SKIP decision instead of filler.
+- Publish one fresh, high-quality, non-cannibalizing article in every scheduled AM and PM slot.
+- Quality, search demand, topical authority and click potential still matter: choose the strongest NEW search intent available rather than filler.
 
 EDITORIAL AUTHORITY
 {chr(10).join("- "+x for x in PRIORITIES)}
@@ -145,9 +145,11 @@ EXISTING XENORS PAGES
 Choose a topic that is adjacent to a proven opportunity, but has a clearly different primary intent from the existing page. Prefer implementation, troubleshooting, commissioning, comparison, architecture, test plans, failure analysis, calculations, buyer decision criteria or real engineering workflows.
 
 Hard rules:
-- Never invent a topic merely to satisfy a slot.
+- ALWAYS return a publish decision for a scheduled run; do not return skip.
+- The output must create a NEW slug/path that does not already exist.
+- NEVER modify, refresh, rewrite, expand, or append to an existing article.
 - Do not duplicate or cannibalize an existing page.
-- The chosen topic must cite a specific opportunity_id from the GSC opportunity map unless XENORS_TOPIC_HINT is provided.
+- Prefer a specific opportunity_id from the GSC opportunity map. If none can support a genuinely new intent, use opportunity_id "fresh-authority-gap" and choose a narrow new topic inside the allowed editorial authority.
 - If the best GSC item is marked new_article_allowed=false, do not build a new article around it.
 - Focus on practical engineering value and first-hand-style implementation detail, not generic AI prose.
 - Prefer angles that answer a narrow buyer/engineer question better than a broad overview.
@@ -162,10 +164,7 @@ Hard rules:
 - slug must be lowercase kebab-case.
 - Avoid lazy titles such as generic "Ultimate Guide", "Everything You Need to Know", or near-duplicate "Explained" pages unless the query truly demands it.
 
-If there is no credible traffic opportunity, return:
-{{"decision":"skip","reason":"..."}}
-
-Otherwise return ONLY valid JSON:
+Return ONLY valid JSON:
 {{
   "decision":"publish",
   "opportunity_id":"...",
@@ -229,8 +228,8 @@ def editorial_gate(a, pages, opportunities):
         return {"approved":False,"score":0,"reason":a.get("reason","Model chose to skip weak opportunity"),"feedback":""}
 
     opp_ids={x.get("id") for x in opportunities}
-    if not TOPIC_HINT and a.get("opportunity_id") not in opp_ids:
-        return {"approved":False,"score":0,"reason":"Draft is not tied to an approved GSC opportunity.","feedback":"Choose a real opportunity_id from the supplied map."}
+    if not TOPIC_HINT and a.get("opportunity_id") not in opp_ids and a.get("opportunity_id") != "fresh-authority-gap":
+        return {"approved":False,"score":0,"reason":"Draft is not tied to an approved GSC opportunity or a valid fresh authority gap.","feedback":"Choose a real opportunity_id, or use fresh-authority-gap only for a clearly new non-cannibalizing intent."}
 
     body=BeautifulSoup(a.get("body_html",""),"html.parser")
     words=article_word_count(a)
@@ -516,28 +515,25 @@ def main():
         return
     pages=existing_pages()
     opportunities=load_opportunities()
-    article=model_generate(pages,opportunities)
-    if article.get("decision")=="skip":
-        print(f"EDITORIAL SKIP: {article.get('reason','No strong opportunity')}")
-        return
-
-    article=normalize_article(article)
-    article=expand_article_if_needed(article,1800)
-    gate=editorial_gate(article,pages,opportunities)
-
-    if not gate.get("approved"):
-        print(f"First draft rejected by editorial gate: score={gate.get('score')} reason={gate.get('reason')}")
-        article=model_generate(pages,opportunities,feedback=gate.get("feedback") or gate.get("reason",""))
+    article=None
+    gate={"approved":False,"score":0,"reason":"Not generated yet","feedback":""}
+    feedback=""
+    for attempt in range(1,5):
+        article=model_generate(pages,opportunities,feedback=feedback)
         if article.get("decision")=="skip":
-            print(f"EDITORIAL SKIP AFTER REVISION: {article.get('reason','No strong opportunity')}")
-            return
+            feedback="Scheduled runs cannot skip. Produce one brand-new, narrow, non-cannibalizing article in an allowed topic cluster."
+            print(f"Fresh-post attempt {attempt} returned skip; retrying.")
+            continue
         article=normalize_article(article)
         article=expand_article_if_needed(article,1800)
         gate=editorial_gate(article,pages,opportunities)
+        if gate.get("approved"):
+            break
+        feedback=gate.get("feedback") or gate.get("reason","")
+        print(f"Fresh-post attempt {attempt} rejected: score={gate.get('score')} reason={gate.get('reason')}")
 
-    if not gate.get("approved"):
-        print(f"EDITORIAL SKIP: final score={gate.get('score')} reason={gate.get('reason')}")
-        return
+    if not article or not gate.get("approved"):
+        raise RuntimeError(f"Scheduled slot failed to produce an approved brand-new article after 4 attempts: {gate.get('reason')}")
 
     print(f"Editorial gate approved score={gate.get('score')}: {gate.get('reason','')}")
     validate(article,pages)
@@ -549,7 +545,8 @@ def main():
     out.write_text(render_page(article,hero_name),encoding="utf-8")
     update_source_date(out.relative_to(ROOT).as_posix())
     url=f"/{article['section']}/{article['slug']}/"
-    changed=add_internal_links(article.get("internal_link_targets",[]),url,article["title"])
+    # Fresh-post-only policy: never modify existing articles for backlink injection.
+    changed=[]
     STATE.parent.mkdir(parents=True,exist_ok=True)
     state.update({
       "last_slot":slot,
@@ -557,7 +554,7 @@ def main():
       "last_title":article["title"],
       "last_url":SITE+url,
       "last_model":MODEL,
-      "last_internal_links":changed,
+      "last_internal_links":[],
       "last_keyword_cluster":article.get("keyword_cluster",[]),
       "history":(state.get("history",[])+[{"slot":slot,"url":SITE+url,"title":article["title"]}])[-60:]
     })

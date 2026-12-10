@@ -82,9 +82,28 @@ jobs:
             exit 1
           fi
 
-      - name: Generate one unique SEO article
+      - name: Generate one brand-new SEO article
         if: steps.window.outputs.enabled == 'true'
         run: python scripts/xenors_autopublish.py
+
+      - name: Enforce fresh-post-only policy
+        if: steps.window.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          echo "Checking that no existing HTML article was modified or deleted..."
+          bad="$(git diff --name-status | awk '$1 != "A" && $2 ~ /index\.html$/ {print}')"
+          if [ -n "$bad" ]; then
+            echo "::error::Fresh-post-only policy violation. Existing HTML changed:"
+            echo "$bad"
+            exit 1
+          fi
+          added="$(git diff --name-status | awk '$1 == "A" && $2 ~ /index\.html$/ {print $2}' | wc -l)"
+          if [ "$added" -ne 1 ]; then
+            echo "::error::Expected exactly one brand-new article, found $added"
+            git diff --name-status
+            exit 1
+          fi
+          echo "PASS: exactly one new article; existing HTML untouched."
 
       - name: Build and validate site
         if: steps.window.outputs.enabled == 'true'
@@ -95,8 +114,8 @@ jobs:
         shell: bash
         run: |
           if git diff --quiet && git diff --cached --quiet; then
-            echo "Editorial gate intentionally skipped this slot; no weak article will be published."
-            exit 0
+            echo "::error::Scheduled slot produced no fresh article."
+            exit 1
           fi
           git config user.name "xenors-seo-bot"
           git config user.email "xenors-seo-bot@users.noreply.github.com"
