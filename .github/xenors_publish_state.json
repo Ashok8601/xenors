@@ -1,8 +1,8 @@
 {
-  "last_slot": "2026-12-11-AM",
-  "last_published_at": "2026-12-11T10:03:15+05:30",
-  "last_title": "OpenCV RTSP Delay: Latest-Frame Python and GStreamer Fix",
-  "last_url": "https://xenors.in/ai/opencv-rtsp-latency-latest-frame/",
+  "last_slot": "2026-12-11-PM",
+  "last_published_at": "2026-12-11T20:48:00+05:30",
+  "last_title": "Forklift Red Zone Light vs Blue Spot Light: Which Warning System to Use?",
+  "last_url": "https://xenors.in/tech/forklift-red-zone-vs-blue-spot-light/",
   "history": [
     {
       "slot": "2026-11-13-PM",
@@ -48,15 +48,20 @@
       "slot": "2026-12-11-AM",
       "url": "https://xenors.in/ai/opencv-rtsp-latency-latest-frame/",
       "title": "OpenCV RTSP Delay: Latest-Frame Python and GStreamer Fix"
+    },
+    {
+      "slot": "2026-12-11-PM",
+      "url": "https://xenors.in/tech/forklift-red-zone-vs-blue-spot-light/",
+      "title": "Forklift Red Zone Light vs Blue Spot Light: Which Warning System to Use?"
     }
   ],
   "last_model": "ChatGPT",
   "last_internal_links": [],
   "last_keyword_cluster": [
-    "opencv rtsp delay",
-    "rtsp camera buffer lag",
-    "opencv latest frame python",
-    "gstreamer rtsp latency",
-    "multi camera inference latency"
+    "forklift red zone light vs blue spot light",
+    "forklift red zone light",
+    "forklift blue spot light",
+    "forklift warning light comparison",
+    "forklift pedestrian warning light"
   ]
 }
