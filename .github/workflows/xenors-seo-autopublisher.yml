@@ -10,6 +10,9 @@ on:
     # PM slot: 18:07 IST primary, 18:27 IST backup.
     - cron: "37 12 * * *"
     - cron: "57 12 * * *"
+    # Additional resilience backups. Slot de-duplication prevents duplicate posts.
+    - cron: "37 13 * * *"
+    - cron: "37 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -98,6 +101,20 @@ jobs:
             exit 1
           fi
           added="$(git diff --name-status | awk '$1 == "A" && $2 ~ /index\.html$/ {print $2}' | wc -l)"
+          if [ "$added" -eq 0 ]; then
+            slot="$(TZ=Asia/Kolkata date +%F)-$(if [ "$(TZ=Asia/Kolkata date +%H)" -lt 14 ]; then echo AM; else echo PM; fi)"
+            last_slot="$(python - <<'PY'
+import json
+from pathlib import Path
+p=Path('.github/xenors_publish_state.json')
+print(json.loads(p.read_text()).get('last_slot','') if p.exists() else '')
+PY
+)"
+            if [ "$last_slot" = "$slot" ]; then
+              echo "PASS: backup trigger detected; $slot already published."
+              exit 0
+            fi
+          fi
           if [ "$added" -ne 1 ]; then
             echo "::error::Expected exactly one brand-new article, found $added"
             git diff --name-status
