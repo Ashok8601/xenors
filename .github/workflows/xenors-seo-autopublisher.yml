@@ -131,6 +131,18 @@ PY
         shell: bash
         run: |
           if git diff --quiet && git diff --cached --quiet; then
+            slot="$(TZ=Asia/Kolkata date +%F)-$(if [ "$(TZ=Asia/Kolkata date +%H)" -lt 14 ]; then echo AM; else echo PM; fi)"
+            last_slot="$(python - <<'PY'
+import json
+from pathlib import Path
+p=Path('.github/xenors_publish_state.json')
+print(json.loads(p.read_text()).get('last_slot','') if p.exists() else '')
+PY
+)"
+            if [ "$last_slot" = "$slot" ]; then
+              echo "Backup trigger: $slot already published; nothing to commit."
+              exit 0
+            fi
             echo "::error::Scheduled slot produced no fresh article."
             exit 1
           fi

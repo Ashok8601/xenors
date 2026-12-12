@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Pedestrian Detection Acceptance Test: Factory Commissioning Checklist</title>
+<meta name="description" content="Commission an AI pedestrian detection camera with a practical factory acceptance test for ROI, missed detections, false alarms, latency, camera faults and PLC response.">
+<meta name="author" content="Ashok Kumar Yadav">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://xenors.in/ai/ai-pedestrian-detection-acceptance-test/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Xenors">
+<meta property="og:title" content="AI Pedestrian Detection Acceptance Test: Factory Commissioning Checklist">
+<meta property="og:description" content="Commission an AI pedestrian detection camera with a practical factory acceptance test for ROI, missed detections, false alarms, latency, camera faults and PLC response.">
+<meta property="og:url" content="https://xenors.in/ai/ai-pedestrian-detection-acceptance-test/">
+<meta property="og:image" content="https://xenors.in/images/ai-pedestrian-detection-camera-installation-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/components/header.css" rel="stylesheet"><link href="/components/footer.css" rel="stylesheet"><link href="/components/read-also.css" rel="stylesheet"><link href="/styles/seo-global.css" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI Pedestrian Detection Acceptance Test: Factory Commissioning Checklist","description":"Commission an AI pedestrian detection camera with a practical factory acceptance test for ROI, missed detections, false alarms, latency, camera faults and PLC response.","mainEntityOfPage":"https://xenors.in/ai/ai-pedestrian-detection-acceptance-test/","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},"publisher":{"@type":"Organization","name":"Xenors","url":"https://xenors.in/"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://xenors.in/ai/"},{"@type":"ListItem","position":3,"name":"AI Pedestrian Detection Acceptance Test","item":"https://xenors.in/ai/ai-pedestrian-detection-acceptance-test/"}]}]}</script>
+<style>
+body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}.xa{width:min(1040px,calc(100% - 28px));margin:auto;padding:28px 0 72px}.hero{background:#fff;border:1px solid #e4e8f0;border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(15,23,42,.07)}.hero-copy{padding:38px}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:.2em 0}.lede{font-size:1.08rem;color:#526074;max-width:850px}.content{max-width:800px;margin:42px auto}.content h2{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.2;margin-top:2em}.content p,.content li{color:#344054}.content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}.content th,.content td{border:1px solid #e4e8f0;padding:10px;text-align:left;vertical-align:top}.content pre{overflow:auto;background:#111827;color:#f8fafc;padding:16px;border-radius:12px}.meta,.crumbs{font-size:.9rem;color:#667085}.callout{background:#fff;border:1px solid #e4e8f0;border-radius:14px;padding:16px}@media(max-width:620px){.hero-copy{padding:24px}}
+</style>
+</head>
+<body><main class="xa" id="xenors-main-content">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/ai/">AI</a> / AI Pedestrian Detection Acceptance Test</nav>
+<article><header class="hero"><div class="hero-copy"><p class="meta">Xenors · Industrial AI · Commissioning</p>
+<h1>AI Pedestrian Detection Acceptance Test: Factory Commissioning Checklist</h1>
+<p class="lede">A pedestrian detection model should not be approved because it worked in a demo. A site acceptance test should prove that the complete camera-to-alarm or camera-to-PLC chain behaves correctly under real factory conditions.</p>
+<p class="meta">By <a href="/ashok-kumar-yadav-biography/">Ashok Kumar Yadav</a> · Published December 12, 2026</p></div></header>
+<div class="content">
+<p class="callout"><strong>Quick answer:</strong> test the system as an engineered chain: camera visibility, ROI coverage, human detection recall, false alarms, hold logic, stale frames, network loss, AI process failure, output latency, PLC response and recovery. Record pass/fail criteria before testing so acceptance is based on evidence rather than a live demonstration.</p>
+
+<h2>Why an acceptance test is different from model accuracy</h2>
+<p>A model can report good precision or recall on a dataset and still perform badly at the installed site. The deployed system adds camera placement, lens field of view, compression, lighting, RTSP transport, frame queues, preprocessing, GPU inference, tracking, temporal filters, application logic and finally the alarm or controller output. A failure in any one layer can create a missed warning even when the neural network itself is capable of detecting a person.</p>
+<p>For this reason, a factory acceptance test should measure what the operator or PLC actually receives. A useful test is not “YOLO detected this image.” A useful test is “a person entered the defined hazardous area, the system detected that condition within the permitted time, the output changed correctly, and the system returned to the expected safe state after the person left.”</p>
+
+<h2>Define pass/fail criteria before commissioning</h2>
+<p>Write the test sheet before anyone starts tuning confidence thresholds. Otherwise it is easy to move the target until the system appears to pass. Define the camera, zone, operating state, expected output, maximum response time and recovery behaviour for each test case.</p>
+<table><thead><tr><th>Item</th><th>Example acceptance question</th></tr></thead><tbody>
+<tr><td>Detection zone</td><td>Does the configured polygon cover the actual hazard area without including an unrelated walkway?</td></tr>
+<tr><td>Human detection</td><td>Is a person detected while standing, walking, crouching and partially occluded in the required area?</td></tr>
+<tr><td>Temporal logic</td><td>Does a detection have to remain valid for the configured hold time before the output changes?</td></tr>
+<tr><td>Latency</td><td>What is the measured end-to-end time from visible zone entry to the alarm or PLC bit?</td></tr>
+<tr><td>Fault handling</td><td>What happens if the camera freezes, disconnects, or the AI process stops?</td></tr>
+<tr><td>Recovery</td><td>Does the application reconnect and return to a known state without manual intervention?</td></tr>
+</tbody></table>
+
+<h2>Camera and ROI acceptance tests</h2>
+<p>Start with the image before testing AI. The camera must see the area in which the decision is expected. Check the scene with the real machine, guards, pallets, fixtures and material present. A camera position that looks clean during installation can become heavily occluded during production.</p>
+<ol>
+<li>Walk the full boundary of the ROI and confirm that the person remains visible where detection is expected.</li>
+<li>Check the nearest and farthest useful points. People at the far edge should still occupy enough pixels for the selected model and inference size.</li>
+<li>Test at the left and right edges of the frame. Distortion and perspective can make edge detections harder.</li>
+<li>Repeat with common obstructions such as pallets, welding fixtures, racks, doors or forklift masts.</li>
+<li>Verify the ROI matches the physical hazard, not simply a convenient rectangle in the camera image.</li>
+</ol>
+<p>If the ROI changes according to PLC state, test every state transition. For example, if one robot position activates Zone A and another activates Zone B, confirm the application never keeps the wrong zone active after a PLC transition.</p>
+
+<h2>Human detection scenarios that should be tested</h2>
+<p>Do not test only a person walking upright toward the camera. Build a small matrix from the real site. Useful cases include standing still, walking across the view, moving toward and away from the camera, crouching, bending, partial body visibility, multiple people, high-visibility PPE, dark clothing, reflective clothing and people appearing from behind equipment.</p>
+<p>The goal is not to prove that every possible human pose can be detected. The goal is to expose the cases most likely at that site and determine whether the installed configuration is acceptable.</p>
+<table><thead><tr><th>Scenario</th><th>Why it matters</th><th>Record</th></tr></thead><tbody>
+<tr><td>Center-frame walk</td><td>Baseline detection</td><td>Detection time and confidence trend</td></tr>
+<tr><td>Edge entry</td><td>Tests perspective and ROI boundary</td><td>First valid frame and output time</td></tr>
+<tr><td>Partial occlusion</td><td>Common around machinery and pallets</td><td>Whether the event is missed or delayed</td></tr>
+<tr><td>Crouching/bending</td><td>Changes body shape</td><td>Detection stability</td></tr>
+<tr><td>Two or more people</td><td>Tests multi-person load</td><td>Count and output behaviour</td></tr>
+<tr><td>Fast crossing</td><td>Tests sampling rate and hold time</td><td>Whether short events are captured</td></tr>
+</tbody></table>
+
+<h2>False-alarm testing should use real production conditions</h2>
+<p>A false alarm is not just an embarrassing box on a screen. In an alarm-linked system it can interrupt production, create alarm fatigue or encourage operators to ignore warnings. Run the system during normal activity and log what triggers detections. Common causes include reflections, posters with people, PPE hanging on equipment, moving machinery, steam, glare, shadows and objects whose shape resembles a person.</p>
+<p>Do not fix every false alarm by increasing the confidence threshold. That can reduce false positives while also increasing missed people. Prefer a combination of site-specific training data, a correctly drawn ROI, sensible image resolution, temporal confirmation, object tracking and explicit exclusion masks when appropriate.</p>
+<p>For a focused troubleshooting workflow, see <a href="/ai/ai-pedestrian-detection-false-alarms-fixes/">AI pedestrian detection false alarms and fixes</a>.</p>
+
+<h2>Measure end-to-end latency, not inference time alone</h2>
+<p>If a model takes 20 ms per frame, the system response is not automatically 20 ms. The RTSP stream may already be buffered, the application may be processing an old frame, the hold timer may add delay, and the PLC scan or network exchange adds more time.</p>
+<p>Measure from a visible event to the physical or logical output. One practical method is to record the scene and the output indicator with a separate high-frame-rate phone camera, then compare the frame in which the person crosses the zone with the frame in which the relay, stack light or PLC indicator changes. For software-only validation, timestamp capture, inference completion, rule confirmation and output write with the same monotonic clock.</p>
+<pre><code>t_capture = monotonic()
+# frame enters AI pipeline
+t_infer_done = monotonic()
+# zone + hold logic confirmed
+t_rule_done = monotonic()
+# PLC write / alarm command issued
+t_output = monotonic()
+
+print("AI:", t_infer_done - t_capture)
+print("Logic:", t_rule_done - t_infer_done)
+print("Total software:", t_output - t_capture)</code></pre>
+<p>If video delay grows over time, fix freshness before tuning the detector. A latest-frame architecture is covered in <a href="/ai/opencv-rtsp-latency-latest-frame/">OpenCV RTSP latest-frame latency fixes</a>.</p>
+
+<h2>PLC and output acceptance tests</h2>
+<p>Where the AI system exchanges signals with a PLC, test both normal events and communication failures. Confirm the exact meaning of each bit or register and document whether the signal is level-based, pulsed, latched or acknowledged.</p>
+<ol>
+<li>Person absent: verify normal output state.</li>
+<li>Person enters valid ROI: verify warning/stop request changes only after configured confirmation time.</li>
+<li>Person leaves: verify reset timing and whether manual acknowledgement is required.</li>
+<li>PLC communication lost: verify watchdog behaviour.</li>
+<li>AI application stopped: verify the PLC can distinguish “no person” from “AI unavailable.”</li>
+<li>Camera offline or frozen: verify a separate health/fault state rather than silently treating the image as clear.</li>
+<li>PLC reconnect: verify stale commands are not replayed incorrectly.</li>
+</ol>
+<p>A useful architecture keeps the detection result and the system-health result separate. A “person not detected” state is not equivalent to “camera unavailable” or “AI process failed.”</p>
+
+<h2>Fault-injection tests are mandatory for a production system</h2>
+<p>Disconnect the network cable, block the camera, stop the AI process, overload the GPU, reboot the PC and temporarily stop PLC communication. These tests reveal whether the application can detect stale frames, restart workers and recover without leaving the operator with an apparently healthy screen.</p>
+<p>For each fault, record detection time, visible indication, PLC state and recovery time. If automatic restart is implemented, verify that repeated restarts do not create an endless loop that hides a persistent hardware problem.</p>
+
+<h2>Build a repeatable site acceptance test sheet</h2>
+<p>A useful commissioning sheet contains the test ID, camera ID, ROI, lighting condition, machine state, pedestrian scenario, expected result, actual result, measured response time, pass/fail result and remarks. Store screenshots or short event clips for failed cases so later tuning can be verified against the same scenario.</p>
+<p>After any important change—camera moved, lens changed, model updated, confidence changed, ROI edited, PLC logic modified or inference resolution changed—rerun the affected acceptance tests. This turns commissioning into a controlled engineering process instead of one-time tuning.</p>
+
+<h2>What not to claim after a successful test</h2>
+<p>A site acceptance test demonstrates performance under the tested conditions. It does not prove that the system can never miss a person and it does not automatically make a general-purpose AI stack a safety-rated control system. If the output can directly influence machine motion or braking, the wider machinery risk assessment, safety architecture, diagnostics and applicable standards must be handled by competent safety engineers.</p>
+<p>For forklift-specific automatic intervention, the same caution applies: a camera detection result should not be treated as a complete braking safety function by itself. Xenors discusses that distinction in the <a href="/tech/forklift-ai-camera/">forklift AI camera and auto-stop guide</a>.</p>
+
+<h2>Reference material</h2>
+<ul>
+<li><a href="https://www.osha.gov/powered-industrial-trucks" rel="nofollow">OSHA: Powered Industrial Trucks</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="nofollow">NIST AI Risk Management Framework</a></li>
+<li><a href="https://docs.opencv.org/4.x/d8/dfe/classcv_1_1VideoCapture.html" rel="nofollow">OpenCV VideoCapture documentation</a></li>
+</ul>
+
+<h2>Final commissioning rule</h2>
+<p>Approve the installed system only when the complete chain has been tested under representative site conditions and the results are documented. A good acceptance test finds weaknesses before production does: blind areas, stale video, false alarms, missed edge cases, long response time, broken watchdog logic and unsafe recovery behaviour. That evidence is more valuable than a single accuracy percentage or a successful showroom demonstration.</p>
+</div></article></main>
+<script data-xenors-common="read-also-js" defer src="/components/read-also.js"></script><script data-xenors-build="site-shell-js" defer src="/components/site-shell.js"></script>
+</body></html>
