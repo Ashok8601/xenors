@@ -1,8 +1,8 @@
 {
-  "last_slot": "2026-12-11-PM",
-  "last_published_at": "2026-12-11T20:48:00+05:30",
-  "last_title": "Forklift Red Zone Light vs Blue Spot Light: Which Warning System to Use?",
-  "last_url": "https://xenors.in/tech/forklift-red-zone-vs-blue-spot-light/",
+  "last_slot": "2026-12-12-PM",
+  "last_published_at": "2026-12-12T21:58:00+05:30",
+  "last_title": "Forklift AI Pedestrian Detection Stopping Distance: Zone & Latency Test",
+  "last_url": "https://xenors.in/tech/forklift-ai-pedestrian-detection-stopping-distance/",
   "history": [
     {
       "slot": "2026-11-13-PM",
@@ -53,15 +53,25 @@
       "slot": "2026-12-11-PM",
       "url": "https://xenors.in/tech/forklift-red-zone-vs-blue-spot-light/",
       "title": "Forklift Red Zone Light vs Blue Spot Light: Which Warning System to Use?"
+    },
+    {
+      "slot": "2026-12-12-AM",
+      "url": "https://xenors.in/ai/ai-pedestrian-detection-acceptance-test/",
+      "title": "AI Pedestrian Detection Acceptance Test: Factory Commissioning Checklist"
+    },
+    {
+      "slot": "2026-12-12-PM",
+      "url": "https://xenors.in/tech/forklift-ai-pedestrian-detection-stopping-distance/",
+      "title": "Forklift AI Pedestrian Detection Stopping Distance: Zone & Latency Test"
     }
   ],
   "last_model": "ChatGPT",
   "last_internal_links": [],
   "last_keyword_cluster": [
-    "forklift red zone light vs blue spot light",
-    "forklift red zone light",
-    "forklift blue spot light",
-    "forklift warning light comparison",
-    "forklift pedestrian warning light"
+    "forklift ai pedestrian detection stopping distance",
+    "forklift pedestrian detection stop zone",
+    "forklift ai camera latency",
+    "forklift stopping distance",
+    "pedestrian detection auto stop"
   ]
 }
