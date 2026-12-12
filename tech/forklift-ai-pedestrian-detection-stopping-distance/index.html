@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forklift AI Pedestrian Detection Stopping Distance: Zone & Latency Test</title>
+<meta name="description" content="Set forklift AI pedestrian detection warning and stop zones using measured speed, system latency, braking distance, margin and real site acceptance tests.">
+<meta name="author" content="Ashok Kumar Yadav">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://xenors.in/tech/forklift-ai-pedestrian-detection-stopping-distance/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Xenors">
+<meta property="og:title" content="Forklift AI Pedestrian Detection Stopping Distance: Zone & Latency Test">
+<meta property="og:description" content="Set forklift AI pedestrian detection warning and stop zones using measured speed, system latency, braking distance, margin and real site acceptance tests.">
+<meta property="og:url" content="https://xenors.in/tech/forklift-ai-pedestrian-detection-stopping-distance/">
+<meta property="og:image" content="https://xenors.in/images/forklift-blue-spot-light-projection-distance-guide-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link href="/components/header.css" rel="stylesheet"><link href="/components/footer.css" rel="stylesheet"><link href="/components/read-also.css" rel="stylesheet"><link href="/styles/seo-global.css" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Forklift AI Pedestrian Detection Stopping Distance: Zone & Latency Test","description":"Set forklift AI pedestrian detection warning and stop zones using measured speed, system latency, braking distance, margin and real site acceptance tests.","mainEntityOfPage":"https://xenors.in/tech/forklift-ai-pedestrian-detection-stopping-distance/","datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},"publisher":{"@type":"Organization","name":"Xenors","url":"https://xenors.in/"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"Tech","item":"https://xenors.in/tech/"},{"@type":"ListItem","position":3,"name":"Forklift AI Pedestrian Detection Stopping Distance","item":"https://xenors.in/tech/forklift-ai-pedestrian-detection-stopping-distance/"}]}]}</script>
+<style>
+body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}.xa{width:min(1040px,calc(100% - 28px));margin:auto;padding:28px 0 72px}.hero{background:#fff;border:1px solid #e4e8f0;border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(15,23,42,.07)}.hero-copy{padding:38px}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.045em;margin:.2em 0}.lede{font-size:1.08rem;color:#526074;max-width:850px}.content{max-width:800px;margin:42px auto}.content h2{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.2;margin-top:2em}.content p,.content li{color:#344054}.content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}.content th,.content td{border:1px solid #e4e8f0;padding:10px;text-align:left;vertical-align:top}.content pre{overflow:auto;background:#111827;color:#f8fafc;padding:16px;border-radius:12px}.meta,.crumbs{font-size:.9rem;color:#667085}.callout{background:#fff;border:1px solid #e4e8f0;border-radius:14px;padding:16px}@media(max-width:620px){.hero-copy{padding:24px}}
+</style>
+</head>
+<body><main class="xa" id="xenors-main-content">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tech/">Tech</a> / Forklift AI Pedestrian Detection Stopping Distance</nav>
+<article><header class="hero"><div class="hero-copy"><p class="meta">Xenors · Forklift AI · Engineering Test</p>
+<h1>Forklift AI Pedestrian Detection Stopping Distance: Zone & Latency Test</h1>
+<p class="lede">A stop zone should not be drawn by eye. It should be derived from measured vehicle speed, AI-to-controller latency, braking distance and a site-specific safety margin, then verified on the actual forklift.</p>
+<p class="meta">By <a href="/ashok-kumar-yadav-biography/">Ashok Kumar Yadav</a> · Published December 12, 2026</p></div></header>
+<div class="content">
+<p class="callout"><strong>Quick answer:</strong> treat the required zone distance as the distance the forklift travels while the system is deciding and transmitting the stop request, plus the measured physical braking distance, plus a documented margin for variation. Then verify the result under representative load, floor and speed conditions.</p>
+
+<h2>Why AI inference time is not the stopping distance</h2>
+<p>A common design mistake is to measure neural-network inference at 20 or 30 milliseconds and assume the forklift can react within that time. The complete chain is longer. Video can be buffered before inference, the detector may require multiple frames or a hold timer, application logic adds processing, a PLC or controller must receive the command, and the vehicle still needs physical distance to decelerate.</p>
+<p>Stopping distance is therefore an end-to-end system property, not a model benchmark. Even a very fast detector cannot compensate for a camera feed that is one second stale or for a vehicle that needs several metres to stop on the actual floor.</p>
+
+<h2>A practical distance model</h2>
+<p>For engineering discussion, separate the problem into three parts:</p>
+<ol>
+<li><strong>System travel distance:</strong> distance covered while camera, AI, logic and communication are responding.</li>
+<li><strong>Physical braking distance:</strong> distance from the start of effective braking until the vehicle stops.</li>
+<li><strong>Margin:</strong> additional distance for measurement uncertainty and site variation.</li>
+</ol>
+<p>A simple planning equation is:</p>
+<pre><code>required_zone_distance =
+    vehicle_speed * total_system_latency
+    + measured_braking_distance
+    + engineering_margin</code></pre>
+<p>This is not a substitute for a formal machine-safety calculation. It is a useful way to prevent obviously unrealistic zone settings and to structure commissioning tests.</p>
+
+<h2>Convert forklift speed correctly</h2>
+<p>Forklift speed is often available in kilometres per hour while latency calculations need metres per second. Convert with:</p>
+<pre><code>speed_m_per_s = speed_km_per_h / 3.6</code></pre>
+<p>For example, 6 km/h is approximately 1.67 m/s. If the complete sensing and control chain takes 0.4 s, the vehicle travels about 0.67 m before physical braking distance is even added. If the system latency rises because of stale RTSP frames, that travel distance rises immediately.</p>
+<p>This is why the same detection zone should not automatically be used at every speed. If the system has access to reliable vehicle speed, a multi-zone design may use larger warning/critical distances at higher speed. Any automatic intervention must still follow the approved control architecture for the actual forklift.</p>
+
+<h2>Measure total system latency in layers</h2>
+<p>Do not rely only on software logs that begin after a frame has already reached the application. Break the chain down:</p>
+<table><thead><tr><th>Layer</th><th>Question</th><th>Typical measurement</th></tr></thead><tbody>
+<tr><td>Camera/stream</td><td>How old is the frame when the application receives it?</td><td>Visible clock or timestamp comparison</td></tr>
+<tr><td>Inference</td><td>How long does preprocessing + model + postprocessing take?</td><td>Monotonic timestamps</td></tr>
+<tr><td>Temporal logic</td><td>Does the event require a hold time or tracking confirmation?</td><td>Rule start to confirmed event</td></tr>
+<tr><td>Communication</td><td>How long from software decision to controller input change?</td><td>PC + PLC trace or external recording</td></tr>
+<tr><td>Vehicle response</td><td>How long before measurable deceleration starts?</td><td>Speed trace / controlled test</td></tr>
+</tbody></table>
+<p>If OpenCV or GStreamer is accumulating old RTSP frames, first fix video freshness. See <a href="/ai/opencv-rtsp-latency-latest-frame/">OpenCV RTSP latest-frame processing and buffering fixes</a>.</p>
+
+<h2>How to measure braking distance on the real forklift</h2>
+<p>Do not copy a generic stopping-distance value from another truck. Braking behaviour varies with vehicle model, speed, load, tyres, floor friction, slope, braking system and maintenance condition. The responsible team should perform controlled tests in a safe area with the vehicle manufacturer’s requirements and the site risk assessment in mind.</p>
+<p>A practical data sheet can record:</p>
+<ul>
+<li>forklift ID and model;</li>
+<li>load condition;</li>
+<li>test speed;</li>
+<li>floor condition;</li>
+<li>direction of travel;</li>
+<li>distance from stop command/brake initiation to complete stop;</li>
+<li>repeat number;</li>
+<li>observed variation.</li>
+</ul>
+<p>Repeat the test rather than accepting one best result. The design should not use the shortest observed stop as the guaranteed value.</p>
+
+<h2>Warning zone, slow-down zone and critical zone</h2>
+<p>Many AI pedestrian detection systems are easier to commission when the response is divided into layers rather than using one binary zone.</p>
+<table><thead><tr><th>Zone</th><th>Typical purpose</th><th>Example response</th></tr></thead><tbody>
+<tr><td>Awareness</td><td>Pedestrian is relevant but not immediately critical</td><td>Visual indication or event logging</td></tr>
+<tr><td>Warning</td><td>Pedestrian is closer or approach conditions are riskier</td><td>Audible/visual operator warning</td></tr>
+<tr><td>Critical</td><td>Site-approved intervention threshold reached</td><td>Slow-down or stop request through approved interface</td></tr>
+</tbody></table>
+<p>These names are conceptual; the actual response must match the installed product and approved control design. A polygon on a camera image is not automatically a metric distance. Wide-angle perspective means one pixel represents very different physical distances depending on where it is in the image.</p>
+
+<h2>Why image-space ROI is not enough for a stop zone</h2>
+<p>A simple polygon ROI is excellent for excluding irrelevant areas, but it should not be mistaken for a calibrated distance map. If a person is near the top of a perspective camera image, the same pixel distance may represent many more physical metres than near the bottom.</p>
+<p>If the application needs true distance-based response, use a validated calibration method, suitable camera geometry, additional ranging information, or explicitly measured scene zones. At minimum, physically mark representative positions on the floor and confirm how those positions map into the camera image.</p>
+<p>For ROI installation details, see <a href="/ai/ai-pedestrian-detection-camera-installation/">AI pedestrian detection camera installation: ROI, placement and PLC checklist</a>.</p>
+
+<h2>Example engineering calculation</h2>
+<p>Assume a test forklift travels at 6 km/h, or about 1.67 m/s. During commissioning, the measured camera-to-controller latency is 0.45 s. The average physical stopping distance under the chosen test condition is measured separately as 1.4 m. The engineering team then applies a site-defined margin based on its risk assessment and observed variation.</p>
+<pre><code>system_travel = 1.67 * 0.45
+              ≈ 0.75 m
+
+base_distance_before_margin =
+    0.75 + 1.40
+    = 2.15 m</code></pre>
+<p>The important lesson is not the 2.15 m number; that number belongs only to the stated example. The lesson is that the system travelled roughly three-quarters of a metre before the measured braking distance was added. Ignoring latency would have produced an unrealistically short zone.</p>
+
+<h2>Test the complete camera-to-stop chain</h2>
+<p>Commissioning should reproduce the real sequence. Have a pedestrian or safe test target enter the defined detection area under a controlled procedure. Record the moment the target becomes observable, the AI detection, the rule confirmation, the PLC/controller signal and the vehicle response.</p>
+<ol>
+<li>Run at the lowest intended test speed first.</li>
+<li>Confirm camera freshness and detection stability.</li>
+<li>Measure warning/output latency.</li>
+<li>Verify the controller receives the expected state.</li>
+<li>Measure where deceleration begins.</li>
+<li>Measure complete stop position.</li>
+<li>Repeat for representative speed/load/floor combinations.</li>
+<li>Record worst observed cases and investigate outliers.</li>
+</ol>
+
+<h2>Test failure modes, not only successful detections</h2>
+<p>A credible system should make camera and AI health visible. Test a disconnected camera, frozen stream, stopped inference process, lost PLC communication and PC restart. The controller should not be forced to interpret “no fresh AI result” as “no pedestrian present.”</p>
+<p>A watchdog can help distinguish normal detection state from application failure, but the watchdog itself must be tested. Confirm that the PLC detects a stuck heartbeat and that recovery does not accidentally leave an old stop or clear command latched.</p>
+<p>For a broader commissioning matrix, use the <a href="/ai/ai-pedestrian-detection-acceptance-test/">AI pedestrian detection acceptance test checklist</a>.</p>
+
+<h2>Do not treat a generic relay as a safety function</h2>
+<p>Automatic slowdown or stop changes vehicle behaviour and can create hazards if implemented incorrectly. A general-purpose AI PC, USB relay, GPIO board or ordinary PLC bit should not be assumed to form a safety-rated function. The vehicle manufacturer, safety engineer and site risk assessment need to define the approved interface, fault response, restart logic and required safety performance.</p>
+<p>Xenors covers the distinction between warning-only detection and automatic intervention in the <a href="/tech/forklift-ai-camera/">forklift AI camera pedestrian detection and auto-stop guide</a>.</p>
+
+<h2>What to record in a stopping-distance acceptance sheet</h2>
+<table><thead><tr><th>Field</th><th>Why record it</th></tr></thead><tbody>
+<tr><td>Vehicle ID</td><td>Different forklifts can behave differently</td></tr>
+<tr><td>Speed</td><td>Directly affects travel during latency and braking</td></tr>
+<tr><td>Load</td><td>Can affect vehicle dynamics</td></tr>
+<tr><td>Floor</td><td>Dry, dusty or wet conditions can differ</td></tr>
+<tr><td>Camera ID / stream</td><td>Identifies the sensing path</td></tr>
+<tr><td>Frame age</td><td>Exposes hidden RTSP backlog</td></tr>
+<tr><td>AI + logic latency</td><td>Separates inference from rule delay</td></tr>
+<tr><td>Controller latency</td><td>Measures command delivery</td></tr>
+<tr><td>Stopping distance</td><td>Physical performance</td></tr>
+<tr><td>Pass/fail and notes</td><td>Makes the test auditable and repeatable</td></tr>
+</tbody></table>
+
+<h2>Reference material</h2>
+<ul>
+<li><a href="https://www.osha.gov/powered-industrial-trucks" rel="nofollow">OSHA: Powered Industrial Trucks</a></li>
+<li><a href="https://www.energy.gov/documents/508-final-brookhaven-2026-aib-reportpdf" rel="nofollow">U.S. Department of Energy: 2026 Brookhaven forklift accident investigation</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="nofollow">NIST AI Risk Management Framework</a></li>
+</ul>
+
+<h2>Final rule for zone design</h2>
+<p>Do not ask “what stop-zone distance should I set?” before measuring the system and the vehicle. First measure frame freshness, total decision latency and physical stopping behaviour. Then select the warning/critical distances through the site’s approved risk process and validate them with repeatable tests.</p>
+<p>The most dangerous configuration is not necessarily a slow model. It is a system that appears responsive on the monitor while processing old frames, uses an unmeasured braking assumption, and draws a critical zone that is shorter than the distance the forklift actually needs.</p>
+</div></article></main>
+<script data-xenors-common="read-also-js" defer src="/components/read-also.js"></script><script data-xenors-build="site-shell-js" defer src="/components/site-shell.js"></script>
+</body></html>
