@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Connecting Edge AI Vision to PLCs: Modbus TCP Architecture, Handshakes &amp; Ladder Logic</title>
-<meta name="description" content="Learn how to connect edge AI computer vision systems to industrial PLCs over Modbus TCP: register mapping, deterministic handshaking, heartbeat watchdogs, and ladder logic.">
+<title>AI Vision to PLC via Modbus TCP: Python, Handshake &amp; Watchdog</title>
+<meta name="description" content="Connect an AI vision system to a PLC using Modbus TCP. Learn Python register mapping, trigger and result handshakes, heartbeat timeouts and bench test cases.">
 <meta name="author" content="Ashok Kumar Yadav">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://xenors.in/plc/edge-ai-vision-plc-modbus-integration/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Xenors">
-<meta property="og:title" content="Connecting Edge AI Vision to PLCs: Modbus TCP Architecture, Handshakes &amp; Ladder Logic">
-<meta property="og:description" content="Learn how to connect edge AI computer vision systems to industrial PLCs over Modbus TCP: register mapping, deterministic handshaking, heartbeat watchdogs, and ladder logic.">
+<meta property="og:title" content="AI Vision to PLC via Modbus TCP: Python, Handshake &amp; Watchdog">
+<meta property="og:description" content="Connect an AI vision system to a PLC using Modbus TCP. Learn Python register mapping, trigger and result handshakes, heartbeat timeouts and bench test cases.">
 <meta property="og:url" content="https://xenors.in/plc/edge-ai-vision-plc-modbus-integration/">
 <meta property="og:image" content="https://xenors.in/images/edge-ai-vision-plc-modbus-integration-hero.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link href="/components/footer.css" rel="stylesheet">
 <link href="/components/read-also.css" rel="stylesheet">
 <link href="/styles/seo-global.css" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Connecting Edge AI Vision to PLCs: Modbus TCP Architecture, Handshakes & Ladder Logic", "description": "Learn how to connect edge AI computer vision systems to industrial PLCs over Modbus TCP: register mapping, deterministic handshaking, heartbeat watchdogs, and ladder logic.", "mainEntityOfPage": "https://xenors.in/plc/edge-ai-vision-plc-modbus-integration/", "datePublished": "2026-11-13", "dateModified": "2026-11-13", "author": {"@type": "Person", "name": "Ashok Kumar Yadav", "url": "https://xenors.in/ashok-kumar-yadav-biography/"}, "publisher": {"@type": "Organization", "name": "Xenors", "url": "https://xenors.in"}, "image": "https://xenors.in/images/edge-ai-vision-plc-modbus-integration-hero.webp", "keywords": ["edge ai vision plc integration", "modbus tcp edge ai", "plc vision system handshake", "industrial computer vision plc trigger", "pymodbus plc machine vision"], "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI Vision to PLC via Modbus TCP: Python, Handshake & Watchdog", "description": "Connect an AI vision system to a PLC using Modbus TCP. Learn Python register mapping, trigger and result handshakes, heartbeat timeouts and bench test cases.", "mainEntityOfPage": "https://xenors.in/plc/edge-ai-vision-plc-modbus-integration/", "datePublished": "2026-11-13", "dateModified": "2026-12-20", "author": {"@type": "Person", "name": "Ashok Kumar Yadav", "url": "https://xenors.in/ashok-kumar-yadav-biography/"}, "publisher": {"@type": "Organization", "name": "Xenors", "url": "https://xenors.in"}, "image": "https://xenors.in/images/edge-ai-vision-plc-modbus-integration-hero.webp", "keywords": ["edge ai vision plc integration", "modbus tcp edge ai", "plc vision system handshake", "industrial computer vision plc trigger", "pymodbus plc machine vision"], "inLanguage": "en"}</script>
 <style>
 body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}
 .xa{width:min(1040px,calc(100% - 28px));margin:auto;padding:28px 0 72px} .hero{background:#fff;border:1px solid #e4e8f0;border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(15,23,42,.07)}
@@ -29,19 +29,20 @@ body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-appl
 .content pre{overflow:auto;background:#111827;color:#f8fafc;padding:16px;border-radius:12px} .meta{font-size:.9rem;color:#667085} .crumbs{font-size:.9rem;color:#667085;margin-bottom:16px}
 @media(max-width:620px){.xa{width:min(100% - 18px,1040px)}.hero-copy{padding:24px}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"PLC","item":"https://xenors.in/plc/"},{"@type":"ListItem","position":3,"name":"AI Vision to PLC via Modbus TCP: Python, Handshake & Watchdog","item":"https://xenors.in/plc/edge-ai-vision-plc-modbus-integration/"}]}</script>
 </head>
 <body>
 <main class="xa">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/plc/">Plc</a> / Connecting Edge AI Vision to PLCs: Modbus TCP Architecture, Handshakes &amp; Ladder Logic</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/plc/">Plc</a> / AI Vision to PLC via Modbus TCP: Python, Handshake &amp; Watchdog</nav>
 <article>
 <header class="hero">
-<div class="hero-copy"><p class="meta">Xenors · Provide an end-to-end engineering guide for integrating edge AI vision inference systems with industrial PLCs using Modbus TCP, covering network topologies, register maps, Python driver code, ladder logic state machines, and fail-safe latency budgets.</p><h1>Connecting Edge AI Vision to PLCs: Modbus TCP Architecture, Handshakes &amp; Ladder Logic</h1><p class="lede">A field-tested guide to deterministic handshakes, heartbeat watchdogs, register mapping, and fail-safe state machines between AI inference boxes and industrial controllers.</p><p class="meta">By Ashok Kumar Yadav · November 13, 2026</p></div>
-<img src="/images/edge-ai-vision-plc-modbus-integration-hero.webp" width="1200" height="630" alt="Connecting Edge AI Vision to PLCs: Modbus TCP Architecture, Handshakes &amp; Ladder Logic" fetchpriority="high" decoding="async">
+<div class="hero-copy"><p class="meta">Xenors · Industrial AI &amp; PLC automation</p><h1>AI Vision to PLC via Modbus TCP: Python, Handshake &amp; Watchdog</h1><p class="lede">Connect a Python or Jetson vision application to a PLC over Modbus TCP using a register map, trigger/busy/result/ack handshake and heartbeat watchdog. Includes a local simulator and commissioning checks for stale results and communication loss.</p><p class="meta">By Ashok Kumar Yadav · November 13, 2026 · Updated December 20, 2026</p></div>
+<img src="/images/edge-ai-vision-plc-modbus-integration-hero.webp" width="1200" height="630" alt="Industrial edge AI vision and PLC Modbus TCP integration" fetchpriority="high" decoding="async">
 </header>
-<div class="content"><h2>The IT/OT Disconnect in Industrial Edge AI</h2>
+<div class="content"><p><strong>Quick answer:</strong> Run the vision computer as a Modbus TCP server and the PLC as a client. The PLC writes a trigger, waits for Busy, clears the trigger, reads a complete result when Result Ready is set, and acknowledges it once. Monitor a changing heartbeat and reject or hold an unknown inspection result according to the machine design. This is an ordinary quality-control interface, not a safety-rated personnel protection or emergency-stop function. The examples are for isolated bench simulation, not validated on a physical PLC.</p><h2>The IT/OT Disconnect in Industrial Edge AI</h2>
 <p>Deploying deep learning models like YOLO or custom segmentation networks on industrial edge devices (such as NVIDIA Jetson Orin modules, Siemens IPCs, or Advantech industrial computers) is only half the battle in factory automation. The point of failure in computer vision deployments is rarely model accuracy in isolation; it is almost always the communication interface between the edge inference engine and the programmable logic controller (PLC).</p>
 <p>While computer vision engineers think in terms of frames per second, asynchronously scheduled inferencing, and dynamic JSON payloads, automation engineers think in deterministic scan cycles (typically 2&nbsp;ms to 20&nbsp;ms), strict register offsets, and fail-safe hardware interlocks. If an edge computer crashes, drops a packet, or takes 150&nbsp;ms longer than expected because of memory throttling, an unguided conveyor can jam, a sorting diverter can fire late, or an uninspected defective assembly can reach downstream operations.</p>
-<p>This implementation guide walks through the complete architecture required to connect an edge AI vision pipeline to a PLC using Modbus TCP—the most accessible and vendor-agnostic industrial protocol. We examine deterministic handshaking, register layout design, bidirectional heartbeat watchdogs, production-grade Python edge code, and corresponding PLC ladder logic state machines.</p>
+<p>This implementation guide walks through the complete architecture required to connect an edge AI vision pipeline to a PLC using Modbus TCP—the most accessible and vendor-agnostic industrial protocol. We examine explicit handshaking, register layout design, bidirectional heartbeat watchdogs, production-grade Python edge code, and corresponding PLC ladder logic state machines.</p>
 
 <h2>System Architecture and Physical Topology</h2>
 <p>In a standard quality inspection or parts sorting line, the edge AI computer operates alongside the PLC on an isolated Operational Technology (OT) machine network. High-speed cameras trigger on physical proximity sensors, the edge AI classifies or segments the part, and the discrete outcome (Pass/Fail, Defect Class ID, X/Y offset coordinates) must reach the PLC before the part hits the physical reject gate.</p>
@@ -80,8 +81,8 @@ body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-appl
 
 <p>For related fundamentals on how PLCs process digital signals within their internal scan loops, review our reference on <a href="/plc/plc-basics-inputs-outputs-ladder-logic/index.html">PLC basics, inputs, outputs, and ladder logic</a>. If your edge setup feeds into mobile equipment or warehouse safety cameras, compare this setup against <a href="/ai/ai-pedestrian-detection-system/index.html">factory-floor AI pedestrian detection systems</a>.</p>
 
-<h2>The Deterministic 6-Phase Handshake Protocol</h2>
-<p>The biggest architectural error engineers make is treating the PLC interface as a fire-and-forget message bus. A vision result written to a Modbus register without an explicit handshake guarantees race conditions: the PLC may read stale data from a previous cycle or read half-written registers mid-scan.</p>
+<h2>The 6-Phase Handshake Protocol</h2>
+<p>The biggest architectural error engineers make is treating the PLC interface as a fire-and-forget message bus. A vision result written to a Modbus register without an explicit handshake can introduce race conditions: the PLC may read stale data from a previous cycle or read half-written registers mid-scan.</p>
 <p>To ensure deterministic synchronization, implement an explicit 6-phase interlocking state machine using two status registers or discrete bits:</p>
 <ol>
   <li><strong>Part Present / Trigger (PLC to AI):</strong> The PLC detects a part via photo-eye or encoder latch and sets the <code>Trigger</code> bit (Coil or Register bit) HIGH.</li>
@@ -199,238 +200,171 @@ body{margin:0;background:#f6f8fc;color:#101828;font-family:Inter,system-ui,-appl
   </tbody>
 </table>
 
-<h2>Edge AI Driver: Python Implementation with PyModbus</h2>
-<p>On the edge device, running inference and serving Modbus registers in a single thread creates unbounded jitter. If an image frame takes 80&nbsp;ms to process, the Modbus server must not block incoming PLC heartbeat requests during that window. A robust implementation runs an asynchronous Modbus TCP server in a background event loop while an inference worker interacts with shared thread-safe datastores.</p>
-
-<p>The following example uses <code>pymodbus</code> (v3.x) with a decoupled worker pattern. For building custom object detection pipelines to plug into this script, see our guide on <a href="/data-science/yolo-object-detection-python/index.html">YOLO object detection in Python</a>.</p>
-
-<pre><code class="language-python">import time
+<h2>Python Modbus TCP server and PLC handshake simulator</h2>
+<p>Use an isolated localhost simulation before connecting real equipment. This example pins PyModbus 3.8.6 because later releases change datastore and client APIs. The wire address for 40001 is 0, for 40010 it is 9. Use the same context API for local and remote access so offsets remain consistent. The simulator publishes a mock result, not a camera measurement. It does not control hardware.</p>
+<pre><code class="language-python"># Local bench only: python -m pip install pymodbus==3.8.6
+import asyncio
 import struct
-import threading
-import logging
+import time
+from pymodbus.datastore import (
+    ModbusSequentialDataBlock, ModbusSlaveContext, ModbusServerContext
+)
 from pymodbus.server import StartAsyncTcpServer
-from pymodbus.datastore import ModbusSequentialDataBlock, ModbusSlaveContext, ModbusServerContext
 
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("EdgeVisionBridge")
+READY, BUSY, RESULT, FAULT = 1, 2, 4, 8
+TRIGGER, ACK, RESET = 1, 2, 4
 
-# Register Offsets (0-indexed in pymodbus)
-REG_CMD_CONTROL      = 0   # 40001
-REG_PLC_HEARTBEAT    = 1   # 40002
-REG_RECIPE_ID        = 2   # 40003
-REG_STATUS_FLAGS     = 9   # 40010
-REG_AI_HEARTBEAT     = 10  # 40011
-REG_INSPECT_RESULT   = 11  # 40012
-REG_DEFECT_CLASS     = 12  # 40013
-REG_CONFIDENCE_HI    = 13  # 40014
-REG_CONFIDENCE_LO    = 14  # 40015
-REG_INFERENCE_MS     = 15  # 40016
-REG_ERROR_CODE       = 16  # 40017
+async def supervise(store):
+    # Use context methods (function 3), not raw datablock methods.
+    read = lambda a, n=1: store.getValues(3, a, n)
+    write = lambda a, v: store.setValues(3, a, v)
+    state = "startup"
+    last_hb = read(1)[0]
+    last_change = None
+    deadline = time.monotonic() + 3.0
+    next_hb = 0.0
+    counter = 0
+    previous_cmd = 0
 
-# Bitmasks for CMD_CONTROL
-MASK_TRIGGER         = 0x0001
-MASK_ACK             = 0x0002
-MASK_RESET_ERR       = 0x0004
+    while True:
+        now = time.monotonic()
+        cmd, hb = read(0, 2)
+        trigger, ack = bool(cmd &amp; TRIGGER), bool(cmd &amp; ACK)
+        reset_edge = bool(cmd &amp; RESET) and not bool(previous_cmd &amp; RESET)
+        previous_cmd = cmd
+        if hb != last_hb:
+            last_hb, last_change = hb, now
+        fresh = last_change is not None and now - last_change &lt; 3.0
 
-# Bitmasks for STATUS_FLAGS
-FLAG_READY           = 0x0001
-FLAG_BUSY            = 0x0002
-FLAG_RESULT_READY    = 0x0004
-FLAG_FAULT           = 0x0008
+        if now &gt;= next_hb:
+            counter = (counter + 1) &amp; 0xFFFF
+            write(10, [counter])
+            next_hb = now + 0.1
 
-def pack_float32(val):
-    """Packs float32 into two 16-bit registers (Big-Endian word order)."""
-    raw = struct.pack("&gt;f", float(val))
-    hi, lo = struct.unpack("&gt;HH", raw)
-    return hi, lo
+        if state != "fault" and (
+            (last_change is not None and not fresh)
+            or (state == "startup" and not fresh and now &gt;= deadline)
+            or (state in ("busy", "result", "release") and now &gt;= deadline)
+        ):
+            state = "fault"
+            write(9, [FAULT])
+            write(11, [0, 0, 0, 0, 0, 100])
 
-class EdgeVisionPipeline:
-    def __init__(self, datastore):
-        self.store = datastore
-        self.running = True
-        self.heartbeat_counter = 0
-        self.last_plc_heartbeat = 0
-        self.heartbeat_timeout_limit = 5.0  # seconds
-        self.last_plc_change_time = time.time()
+        if state == "fault":
+            if fresh and reset_edge and not trigger and not ack:
+                write(16, [0])
+                state = "startup"
+        elif state == "startup":
+            if fresh and not trigger and not ack:
+                state = "ready"
+                write(9, [READY])
+        elif state == "ready":
+            if trigger and not ack:
+                state = "busy"
+                deadline = now + 1.5
+                write(9, [BUSY])
+                mock_done = now + 0.035
+        elif state == "busy":
+            # Hold BUSY until the PLC has observed it and cleared Trigger.
+            if not trigger and not ack and now &gt;= mock_done:
+                hi, lo = struct.unpack("&gt;HH", struct.pack("&gt;f", 0.965))
+                # Simulated PASS, not a real camera measurement.
+                write(11, [1, 0, hi, lo, 35, 0])
+                write(9, [RESULT])
+                state, deadline = "result", now + 1.5
+        elif state == "result":
+            if ack and not trigger:
+                write(9, [0])
+                state, deadline = "release", now + 1.5
+        elif state == "release":
+            if not ack and not trigger:
+                write(9, [READY])
+                state = "ready"
 
-    def run_mock_inference(self):
-        """Simulate model inference (e.g., ONNX Runtime or TensorRT)."""
-        start = time.perf_counter()
-        # Simulate 35ms inference processing time
-        time.sleep(0.035)
-        elapsed_ms = int((time.perf_counter() - start) * 1000)
-        
-        # Simulated outputs: Pass (1), Defect None (0), Confidence 0.965
-        result = 1
-        defect_class = 0
-        confidence = 0.965
-        return result, defect_class, confidence, elapsed_ms
+        await asyncio.sleep(0.01)
 
-    def loop(self):
-        logger.info("Edge AI Vision Engine loop started.")
-        # Initialize status as READY
-        self.store.setValues(3, REG_STATUS_FLAGS, [FLAG_READY])
-
-        while self.running:
-            loop_start = time.time()
-            
-            # 1. Heartbeat &amp; Watchdog Supervision
-            self.heartbeat_counter = (self.heartbeat_counter + 1) &amp; 0xFFFF
-            self.store.setValues(3, REG_AI_HEARTBEAT, [self.heartbeat_counter])
-            
-            plc_hb = self.store.getValues(3, REG_PLC_HEARTBEAT, 1)[0]
-            if plc_hb != self.last_plc_heartbeat:
-                self.last_plc_heartbeat = plc_hb
-                self.last_plc_change_time = time.time()
-            elif time.time() - self.last_plc_change_time &gt; self.heartbeat_timeout_limit:
-                # PLC stopped updating heartbeat
-                status = self.store.getValues(3, REG_STATUS_FLAGS, 1)[0]
-                self.store.setValues(3, REG_STATUS_FLAGS, [status | FLAG_FAULT])
-                self.store.setValues(3, REG_ERROR_CODE, [100]) # 100 = PLC Comm Loss
-            
-            # 2. Read Control Word from PLC
-            cmd = self.store.getValues(3, REG_CMD_CONTROL, 1)[0]
-            status = self.store.getValues(3, REG_STATUS_FLAGS, 1)[0]
-            
-            is_trigger = bool(cmd &amp; MASK_TRIGGER)
-            is_ack = bool(cmd &amp; MASK_ACK)
-            
-            # 3. Handshake Execution
-            if is_trigger and not (status &amp; FLAG_BUSY) and not (status &amp; FLAG_RESULT_READY):
-                # Transition to BUSY
-                logger.info("Trigger received. Starting inspection...")
-                self.store.setValues(3, REG_STATUS_FLAGS, [FLAG_BUSY])
-                
-                # Execute vision model
-                res, defect, conf, duration = self.run_mock_inference()
-                
-                # Write output values to data block
-                hi_w, lo_w = pack_float32(conf)
-                self.store.setValues(3, REG_INSPECT_RESULT, [res])
-                self.store.setValues(3, REG_DEFECT_CLASS, [defect])
-                self.store.setValues(3, REG_CONFIDENCE_HI, [hi_w, lo_w])
-                self.store.setValues(3, REG_INFERENCE_MS, [duration])
-                
-                # Set RESULT_READY flag, clear BUSY
-                self.store.setValues(3, REG_STATUS_FLAGS, [FLAG_RESULT_READY])
-                logger.info(f"Inspection complete ({duration}ms). Result={res}. Awaiting PLC Ack.")
-
-            elif is_ack and (status &amp; FLAG_RESULT_READY):
-                # PLC has latched result. Reset back to READY.
-                self.store.setValues(3, REG_STATUS_FLAGS, [FLAG_READY])
-                logger.info("PLC Acknowledged. State machine reset to READY.")
-
-            # Maintain ~100Hz supervisory tick
-            sleep_time = max(0.01 - (time.time() - loop_start), 0.001)
-            time.sleep(sleep_time)
-
-async def start_server():
-    # Holding registers 40001 to 40100 (100 words)
-    datablock = ModbusSequentialDataBlock(0, [0] * 100)
-    slave_context = ModbusSlaveContext(di=None, co=None, hr=datablock, ir=None)
-    server_context = ModbusServerContext(slaves=slave_context, single=True)
-
-    # Spawn edge background inspection loop
-    pipeline = EdgeVisionPipeline(datablock)
-    worker_thread = threading.Thread(target=pipeline.loop, daemon=True)
-    worker_thread.start()
-
-    logger.info("Starting Modbus TCP Server on 0.0.0.0:5020...")
-    # Port 5020 for unprivileged local testing; change to 502 for factory standard
-    await StartAsyncTcpServer(context=server_context, address=("0.0.0.0", 5020))
+async def main():
+    # PyModbus 3.8 context translates PDU offset 0 to block address 1.
+    store = ModbusSlaveContext(
+        hr=ModbusSequentialDataBlock(1, [0] * 100)
+    )
+    context = ModbusServerContext(slaves=store, single=True)
+    await asyncio.gather(
+        supervise(store),
+        StartAsyncTcpServer(context=context, address=("127.0.0.1", 5020))
+    )
 
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(start_server())
-</code></pre>
+    asyncio.run(main())</code></pre>
+<p>For a real model, keep network supervision separate from potentially blocking inference; use bounded work queues, timeouts and independent camera/frame-freshness checks. A live TCP connection or heartbeat alone does not prove that an inference result is current. See <a href="/data-science/yolo-object-detection-python/">YOLO object detection in Python</a> for the inference layer.</p>
+<h3>Test the register handshake without a PLC</h3>
+<pre><code class="language-python"># Run in a second terminal while the simulator is running.
+from pymodbus.client import ModbusTcpClient
+import time
 
-<h2>PLC Implementation: Structured Text & Ladder Logic State Machine</h2>
-<p>On the PLC side (such as a Siemens S7-1200 running TIA Portal or a Beckhoff TwinCAT controller), the vision cycle should never rely on ad-hoc timer delays. It must be implemented as a rigid Finite State Machine (FSM).</p>
+c = ModbusTcpClient("127.0.0.1", port=5020, timeout=1)
+if not c.connect():
+    raise RuntimeError("Simulator is not reachable")
 
-<h3>Structured Text (ST / SCL) Inspection Task</h3>
-<pre><code>// State Definitions
-// 0 = IDLE / WAIT_FOR_PART
-// 10 = SEND_TRIGGER
-// 20 = WAIT_FOR_BUSY
-// 30 = WAIT_FOR_RESULT
-// 40 = READ_AND_QUEUE
-// 50 = SEND_ACK
-// 60 = WAIT_AI_RESET
-// 99 = ERROR_TIMEOUT
+def checked(response):
+    if response.isError():
+        raise RuntimeError(str(response))
+    return response
 
-CASE iInspectionState OF
-    0: // IDLE
-        bTriggerBit := FALSE;
-        bAckBit := FALSE;
-        IF bPartDetectedAtCameraSensor AND (wAiStatusFlags AND 16#0001 = 16#0001) THEN
-            // Part is present AND AI Vision is in READY state
-            tonTimeout(IN := FALSE);
-            iInspectionState := 10;
-        END_IF;
+try:
+    checked(c.write_register(0, 0, slave=1))
+    hb = 0
+    def wait_status(expected):
+        global hb
+        end = time.monotonic() + 1.2
+        while time.monotonic() &lt; end:
+            hb = (hb + 1) &amp; 0xFFFF
+            checked(c.write_register(1, hb, slave=1))
+            status = checked(c.read_holding_registers(
+                9, count=1, slave=1)).registers[0]
+            if status &amp; 8:
+                raise RuntimeError("Latched vision fault")
+            if status == expected:
+                return
+            time.sleep(0.1)
+        raise TimeoutError(f"Expected status {expected}")
 
-    10: // SEND_TRIGGER
-        bTriggerBit := TRUE;
-        tonTimeout(IN := TRUE, PT := T#500MS);
-        IF (wAiStatusFlags AND 16#0002) = 16#0002 THEN
-            // AI set BUSY
-            bTriggerBit := FALSE; // Clear trigger immediately
-            tonTimeout(IN := FALSE);
-            iInspectionState := 30;
-        ELSIF tonTimeout.Q THEN
-            iInspectionState := 99; // Handshake timeout
-        END_IF;
-
-    30: // WAIT_FOR_RESULT
-        tonTimeout(IN := TRUE, PT := T#1500MS); // Max inference window
-        IF (wAiStatusFlags AND 16#0004) = 16#0004 THEN
-            // RESULT_READY asserted
-            tonTimeout(IN := FALSE);
-            iInspectionState := 40;
-        ELSIF tonTimeout.Q THEN
-            iInspectionState := 99;
-        END_IF;
-
-    40: // READ_AND_QUEUE
-        // Transfer registers into conveyor tracking FIFO
-        stPartTrackRecord.iResult := wAiResultRegister;
-        stPartTrackRecord.iDefectCode := wAiDefectRegister;
-        stPartTrackRecord.diEncoderPosition := diCurrentEncoderCount;
-        
-        // Push to downstream diverter FIFO buffer
-        fbConveyorFIFO.Push(stPartTrackRecord);
-        iInspectionState := 50;
-
-    50: // SEND_ACK
-        bAckBit := TRUE;
-        tonTimeout(IN := TRUE, PT := T#500MS);
-        IF (wAiStatusFlags AND 16#0004) = 0 THEN
-            // AI has seen ACK and cleared RESULT_READY
-            bAckBit := FALSE;
-            tonTimeout(IN := FALSE);
-            iInspectionState := 0; // Return to IDLE
-        ELSIF tonTimeout.Q THEN
-            iInspectionState := 99;
-        END_IF;
-
-    99: // ERROR / TIMEOUT
-        bTriggerBit := FALSE;
-        bAckBit := FALSE;
-        bVisionFaultAlarm := TRUE;
-        // Route uninspected part to reject bin by default (Fail-Safe)
-        stPartTrackRecord.iResult := 2; // Treat as Defective
-        fbConveyorFIFO.Push(stPartTrackRecord);
-END_CASE;
-</code></pre>
-
-<h2>The Bidirectional Heartbeat Watchdog</h2>
-<p>Unlike traditional optical sensors that fail open or closed, edge AI nodes fail in nuanced ways. An inference model can trigger a CUDA driver lockup or Python memory leak where the TCP socket remains responsive and accepts packets, but the vision application thread is deadlocked.</p>
-<p>To prevent uninspected parts from passing into packaging lines during an AI silent freeze, enforce a <strong>dual-counter rolling watchdog</strong>:</p>
-<ul>
-  <li><strong>PLC Watchdog:</strong> The PLC increments <code>PLC_HEARTBEAT</code> (register <code>40002</code>) every 100&nbsp;ms. The edge Python worker tracks changes to this value. If the value does not change for 3 consecutive seconds, the edge software logs a PLC communication error and pauses trigger listening.</li>
-  <li><strong>Edge AI Watchdog:</strong> The edge vision script increments <code>AI_HEARTBEAT</code> (register <code>40011</code>) inside its active processing loop. The PLC monitors this register using a standard timer block (e.g., Siemens <code>TON</code> or Allen-Bradley <code>TONR</code>). If the edge heartbeat register does not change for 500&nbsp;ms, the PLC trips an audible alarm, halts upstream product infeed, and defaults any in-transit parts to the reject station.</li>
-</ul>
-<p>For safety-critical architectural rules regarding autonomous system boundaries and fail-safe interlocks, consult our reference on <a href="/ai/ai-agent-guardrails-safety-2026/index.html">AI agent guardrails and operational safety</a>.</p>
-
+    wait_status(1)
+    checked(c.write_register(0, 1, slave=1))
+    wait_status(2)
+    checked(c.write_register(0, 0, slave=1))
+    wait_status(4)
+    print(checked(c.read_holding_registers(
+        11, count=5, slave=1)).registers)
+    checked(c.write_register(0, 2, slave=1))
+    wait_status(0)
+    checked(c.write_register(0, 0, slave=1))
+    wait_status(1)
+finally:
+    c.close()</code></pre>
+<p>Expected output: five integers representing simulated pass (1), defect class (0), two float32 confidence words, and mock processing time (35). These are expected outputs, not measured results. Restart the local simulator for a fresh run. The client stops heartbeats when it exits; after the configured timeout the server should latch Fault.</p>
+<h2>PLC state machine and ladder logic mapping</h2>
+<p>Translate the following state table into vendor-specific ladder or structured text using the manufacturer's Modbus client block. Use a rising part-sensor edge, one in-flight part per handshake, a timer per state and a single writer for each register region. Do not copy a generic timer or FIFO instruction into live machinery without validating its semantics.</p>
+<table><thead><tr><th>State</th><th>PLC action</th><th>Transition</th></tr></thead><tbody>
+<tr><td>IDLE</td><td>Trigger=0, Ack=0; require fresh heartbeat and Ready.</td><td>New part edge: latch part ID and encoder position.</td></tr>
+<tr><td>WAIT_BUSY</td><td>Set Trigger=1.</td><td>Busy: clear Trigger and start result timer.</td></tr>
+<tr><td>WAIT_RESULT</td><td>Wait for Result Ready; verify valid result and matching outstanding part.</td><td>Read result block once; enqueue once; set Ack=1.</td></tr>
+<tr><td>WAIT_CLEAR</td><td>Hold Ack until Result Ready clears.</td><td>Clear Ack; wait for Ready before another trigger.</td></tr>
+<tr><td>FAULT</td><td>Latch fault, clear Trigger and Ack; mark outstanding inspection unknown exactly once.</td><td>Manual or supervised recovery after fresh heartbeat, cleared handshake and queue reconciliation.</td></tr>
+</tbody></table>
+<p>At every state, a stale heartbeat, invalid response or expired deadline takes precedence over normal transitions. In a multi-part conveyor, use an explicit part sequence number echoed by the vision result and reconcile queues on restart; this basic map intentionally allows just one outstanding part. Treat unknown as unknown, not as a verified defect or pass. The machine risk assessment determines the permitted hold or reject response.</p>
+<h2>Bench test checklist: stale data, timeout and restart</h2>
+<table><thead><tr><th>Test</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>Read holding offset 9 before heartbeat changes</td><td>Not Ready; no inspection accepted.</td></tr>
+<tr><td>Hold Trigger high after Busy</td><td>Busy remains until Trigger clears or deadline faults.</td></tr>
+<tr><td>Complete normal handshake</td><td>Exactly one mock result; Ready only after Ack clears.</td></tr>
+<tr><td>Stop PLC heartbeat</td><td>Fault latches; result words invalidated.</td></tr>
+<tr><td>Keep Ack high</td><td>No new Ready until Ack clears; timeout faults.</td></tr>
+<tr><td>Restore heartbeat without reset</td><td>Fault stays latched.</td></tr>
+<tr><td>Reset with heartbeat fresh and command bits clear</td><td>Return to Ready after supervised reset edge.</td></tr>
+</tbody></table>
+<p>These are proposed acceptance checks, not physical test results. For production also inject a frozen camera, lost connection, invalid register values, restarts and full queues while equipment is safely isolated.</p>
+<h2>The bidirectional heartbeat watchdog</h2><p>Both endpoints monitor a counter that changes periodically, not simply a static ON bit. The bench server increments its counter every 100 ms and faults after a three-second PLC heartbeat gap; the PLC-side timeout must be configured and validated separately. A timeout is a diagnostic for ordinary process control, not a certified safety function. Supervise camera freshness, inference completion and outstanding part deadlines independently. Use measured worst-case communication jitter to set timeouts and verify recovery under controlled conditions.</p><p>For a related vision architecture, see <a href="/ai/ai-pedestrian-detection-system/">AI pedestrian detection systems</a>. Personnel protection requires a separate validated safety architecture; standard Modbus TCP and a generic AI camera are not a substitute.</p>
 <h2>Latency Budgets and Cycle Time Calculations</h2>
 <p>Industrial lines running at 120 parts per minute allow a maximum window of <strong>500&nbsp;ms per cycle</strong>. If the physical distance between the camera capture point and the reject pneumatic piston is 800&nbsp;mm on a conveyor running at 1.2&nbsp;m/s, the absolute time-of-flight available for inspection and actuator triggering is:</p>
 
@@ -439,13 +373,13 @@ END_CASE;
   <code>T_available = Distance / Velocity = 0.8 m / 1.2 m/s = 0.666 s (666 ms)</code>
 </blockquote>
 
-<p>Every phase of the integration eats into this budget:</p>
+<p>Every phase consumes part of this budget. The following numbers are illustrative engineering estimates, not measurements or guaranteed limits:</p>
 
 <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
   <thead>
     <tr style="background-color:#f2f4f8; text-align:left;">
       <th>Subsystem Phase</th>
-      <th>Typical Latency (Min&ndash;Max)</th>
+      <th>Illustrative Latency (Min&ndash;Max)</th>
       <th>Key Latency Drivers</th>
     </tr>
   </thead>
@@ -483,7 +417,7 @@ END_CASE;
     <tr style="font-weight:bold; background-color:#fafbfc;">
       <td>Total End-to-End Latency</td>
       <td>99&nbsp;ms &ndash; 275&nbsp;ms</td>
-      <td>Comfortably inside the 666&nbsp;ms physical line budget.</td>
+      <td>Illustrative only; measure worst-case latency and reserve margin.</td>
     </tr>
   </tbody>
 </table>
@@ -502,29 +436,31 @@ END_CASE;
 
 <h3>3. Network Port Conflicts on Industrial PCs</h3>
 <p><strong>Symptom:</strong> The Python edge driver fails to bind with <code>PermissionError: [Errno 13] Permission denied</code>.<br>
-<strong>Fix:</strong> Standard Modbus TCP operates on port <code>502</code>, which requires root/administrator privileges on Linux systems. Either grant the Python binary binding capabilities using <code>sudo setcap 'cap_net_bind_service=+ep' $(readlink -f $(which python3))</code>, or run the Modbus server on a high port (such as <code>5020</code>) and configure port redirection via <code>iptables</code>.</p>
+<strong>Fix:</strong> Use unprivileged port 5020 for local bench tests. For production, use the approved service account, network interface and firewall rules, and configure the PLC for the chosen port. Avoid granting broad privileges to a general Python interpreter.</p>
 
 <h3>4. Unbounded Modbus Poll Jitter</h3>
 <p><strong>Symptom:</strong> Handshake cycle times fluctuate randomly between 30&nbsp;ms and 250&nbsp;ms.<br>
-<strong>Fix:</strong> PLCs handle communication tasks in secondary execution slices. If your PLC program uses cyclic Modbus client blocks (such as Siemens <code>MB_CLIENT</code>), ensure the block is scheduled in a dedicated cyclic interrupt OB (Organization Block) with a fixed execution time (e.g., every 10&nbsp;ms) rather than in the main cyclic loop <code>OB1</code>.</p>
+<strong>Fix:</strong> Measure client polling interval, round-trip time and PLC scan time separately. Follow the controller documentation for scheduling its communication block and do not issue a second request while the previous request is busy.</p>
 
 <h3>5. Camera Driver Lockup During Network Dropouts</h3>
 <p><strong>Symptom:</strong> The edge computer stops responding to trigger bits after an electrician unplugs and replugs an Ethernet patch cable.<br>
-<strong>Fix:</strong> Implement explicit socket teardown and reconnection logic in your edge communications daemon. Always configure TCP Keep-Alive parameters (<code>SO_KEEPALIVE</code>, <code>TCP_KEEPIDLE=1</code>, <code>TCP_KEEPINTVL=1</code>, <code>TCP_KEEPCNT=3</code>) on both the edge server and the PLC client so that broken sockets drop within 3 seconds instead of hanging in <code>CLOSE_WAIT</code> for several minutes.</p>
+<strong>Fix:</strong> Monitor frame age independently of socket health. Use bounded reconnect attempts, mark results invalid during recovery and verify a fresh handshake before accepting another part. TCP keepalive is not a substitute for the application watchdog.</p>
 
 <h2>Commissioning Checklist for Production Sign-Off</h2>
 <ul>
   <li>[ ] <strong>Subnet Isolation:</strong> The Edge AI IPC has two physical NICs: NIC1 on the corporate IT/monitoring network, and NIC2 on a strictly isolated 24V OT subnet directly connected to the PLC.</li>
   <li>[ ] <strong>Static IP Addressing:</strong> All machine vision devices, cameras, and PLC Ethernet modules have hardcoded, non-DHCP static IP addresses recorded in electrical panel documentation.</li>
-  <li>[ ] <strong>Watchdog Trip Test:</strong> With the conveyor running, forcefully kill the edge Python process (<code>kill -9</code>). Verify that the PLC halts the upstream infeed or routes all downstream parts to reject within 500&nbsp;ms.</li>
+  <li>[ ] <strong>Watchdog Trip Test:</strong> On an isolated test rig or under an approved commissioning procedure, simulate process loss. Verify the configured timeout, fault latch and approved unknown-part handling.</li>
   <li>[ ] <strong>Part Burst Test:</strong> Run 50 parts back-to-back at maximum line speed. Ensure the PLC FIFO queue does not overrun, and verify that every physical trigger maps to exactly one inspection log entry.</li>
-  <li>[ ] <strong>Failsafe Defaulting:</strong> Ensure the PLC logic treats any unrecognized Modbus defect code or timeout as a defect (fail-safe reject), preventing uninspected product from leaving the station.</li>
+  <li>[ ] <strong>Failsafe Defaulting:</strong> Verify that invalid codes and timeouts are classified as unknown, never as confirmed pass, and handled according to the approved process design.</li>
 </ul>
 
-<h2>Sources</h2>
+<h2>Frequently asked questions</h2><h3>Can Python communicate with a PLC using Modbus TCP?</h3><p>Yes, if the PLC supports the protocol. In this example the Python vision application is the server and the PLC is the client. Confirm the controller's supported roles and address conventions.</p><h3>Is register 40001 the same as address 0?</h3><p>For the conventional holding-register reference, yes: 40001 corresponds to PDU offset 0. Some PLC configuration screens display addresses differently, so confirm the mapping with a known test value.</p><h3>What happens if the AI camera or PLC disconnects?</h3><p>Invalidate the current result, latch the relevant fault and prevent stale results from being accepted. Camera freshness and PLC heartbeat need independent monitoring.</p><h3>Can Modbus TCP directly replace a safety PLC?</h3><p>No. Ordinary Modbus TCP and general-purpose vision inference are not certified safety functions. Use an independently validated safety system for personnel protection.</p><h2>Sources</h2>
 <ul>
   <li><a href="https://www.modbus.org/specs.php">Modbus Organization &ndash; Modbus Application Protocol Specification V1.1b3</a></li>
-  <li><a href="https://pymodbus.readthedocs.io/">PyModbus Documentation &ndash; Python Modbus Library for Industrial Communications</a></li>
+  <li><a href="https://pymodbus.readthedocs.io/en/v3.8.6/source/library/datastore.html">PyModbus 3.8.6 Datastore Documentation &ndash; Python Modbus Library for Industrial Communications</a></li>
+  <li><a href="https://pymodbus.readthedocs.io/en/v3.8.6/source/server.html">PyModbus 3.8.6 server API</a></li>
+  <li><a href="https://www.modbus.org/introduction-to-modbus">Modbus Organization: register and function code overview</a></li>
   <li><a href="https://opcfoundation.org/">OPC Foundation &ndash; Unified Architecture (OPC UA) Industrial Interoperability Standards</a></li>
 </ul></div>
 <p class="xenors-auto-related"><strong>Related:</strong> <a href="/ai/edge-ai-object-detection-tensorrt-quantization-guide/">Edge AI Object Detection: TensorRT Quantization and Deployment Guide</a></p>
