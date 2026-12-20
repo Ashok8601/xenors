@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30 RS485 Sensors to MQTT Cloud: Modbus RTU Guide</title>
-<meta name="description" content="Connect 30 RS485 temperature and humidity sensors to a cloud dashboard using Modbus RTU, an MQTT gateway and offline buffering. Wiring and test guide.">
+<title>RS485 Modbus RTU: 30 Sensors, Same Slave ID &amp; MQTT</title>
+<meta name="description" content="Connect 30 RS485 sensors to MQTT with Modbus RTU. Fix duplicate slave IDs, choose isolated gateways, calculate polling time and keep offline history.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="30 RS485 Sensors to MQTT Cloud: Modbus RTU Guide">
-<meta property="og:description" content="Connect 30 RS485 temperature and humidity sensors to a cloud dashboard using Modbus RTU, an MQTT gateway and offline buffering. Wiring and test guide.">
+<meta property="og:title" content="RS485 Modbus RTU: 30 Sensors, Same Slave ID &amp; MQTT">
+<meta property="og:description" content="Connect 30 RS485 sensors to MQTT with Modbus RTU. Fix duplicate slave IDs, choose isolated gateways, calculate polling time and keep offline history.">
 <meta property="og:url" content="https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/">
 <meta property="og:image" content="https://xenors.in/images/industrial-automation-plc-integration.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/#article","headline":"30 RS485 Temperature and Humidity Sensors to MQTT Cloud: Design and Commissioning Guide","description":"Connect 30 RS485 temperature and humidity sensors to a cloud dashboard using Modbus RTU, an MQTT gateway and offline buffering. Wiring and test guide.","url":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/","mainEntityOfPage":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/","inLanguage":"en","datePublished":"2026-11-16","dateModified":"2026-11-16","author":{"@type":"Person","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},"publisher":{"@type":"Organization","name":"Xenors","url":"https://xenors.in/"},"image":["https://xenors.in/images/industrial-automation-plc-integration.webp"],"about":[{"@type":"Thing","name":"Modbus RTU"},{"@type":"Thing","name":"RS485"},{"@type":"Thing","name":"MQTT"}]},{"@type":"BreadcrumbList","@id":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"PLC & Automation","item":"https://xenors.in/plc/"},{"@type":"ListItem","position":3,"name":"30 RS485 Sensors to MQTT Cloud","item":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can one RS485 gateway read 30 temperature and humidity sensors?","acceptedAnswer":{"@type":"Answer","text":"Often yes, provided the gateway supports that number of Modbus addresses, the serial bus meets its electrical loading and cable limits, and the polling cycle meets the monitoring requirement. Check each device's unit load and the manufacturer's specification."}},{"@type":"Question","name":"Do all 30 Modbus sensors need different slave IDs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each addressed sensor on the same Modbus RTU segment must have a unique slave address. Devices normally share baud rate, parity and stop-bit settings."}},{"@type":"Question","name":"Do I need a 120-ohm resistor at every RS485 sensor?","acceptedAnswer":{"@type":"Answer","text":"No. Terminate at the two physical ends of the trunk when required by the interface and cable specification, not at every sensor. Check for built-in termination and biasing."}},{"@type":"Question","name":"Will MQTT QoS 1 protect sensor readings during an Internet outage?","acceptedAnswer":{"@type":"Answer","text":"QoS 1 alone is not an offline historian. Use a persistent, bounded local queue with timestamps and IDs, then replay after reconnection. QoS 1 messages may be duplicated."}},{"@type":"Question","name":"How should a tablet display stale sensor data?","acceptedAnswer":{"@type":"Answer","text":"Display last sample time, connection state and freshness; explicitly mark values stale after an engineering-defined timeout rather than showing old values as live."}},{"@type":"Question","name":"Can the same readings drive a safety shutdown?","acceptedAnswer":{"@type":"Answer","text":"Not without a separate hazard analysis and appropriately designed and validated protective system. Cloud connectivity and a general monitoring gateway should not be treated as a safety-rated interlock."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/#article","headline":"Connect 30 RS485 Temperature and Humidity Sensors: Modbus RTU, Duplicate IDs and MQTT","description":"Connect 30 RS485 sensors to MQTT with Modbus RTU. Fix duplicate slave IDs, choose isolated gateways, calculate polling time and keep offline history.","url":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/","mainEntityOfPage":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/","inLanguage":"en","datePublished":"2026-11-16","dateModified":"2026-12-20","author":{"@type":"Person","name":"Ashok Kumar Yadav","url":"https://xenors.in/ashok-kumar-yadav-biography/"},"publisher":{"@type":"Organization","name":"Xenors","url":"https://xenors.in/"},"image":["https://xenors.in/images/industrial-automation-plc-integration.webp"],"about":[{"@type":"Thing","name":"Modbus RTU"},{"@type":"Thing","name":"RS485"},{"@type":"Thing","name":"MQTT"}]},{"@type":"BreadcrumbList","@id":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xenors.in/"},{"@type":"ListItem","position":2,"name":"PLC & Automation","item":"https://xenors.in/plc/"},{"@type":"ListItem","position":3,"name":"30 RS485 Sensors to MQTT Cloud","item":"https://xenors.in/plc/30-rs485-temperature-humidity-sensors-mqtt-gateway/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can one RS485 gateway read 30 temperature and humidity sensors?","acceptedAnswer":{"@type":"Answer","text":"Often yes, provided the gateway supports that number of Modbus addresses, the serial bus meets its electrical loading and cable limits, and the polling cycle meets the monitoring requirement. Check each device's unit load and the manufacturer's specification."}},{"@type":"Question","name":"Do all 30 Modbus sensors need different slave IDs?","acceptedAnswer":{"@type":"Answer","text":"Every responder on the same serial segment needs a unique address. Fixed address 1 can be reused on genuinely independent serial segments or individually routed gateways, but not by multiple responders on one shared bus."}},{"@type":"Question","name":"Do I need a 120-ohm resistor at every RS485 sensor?","acceptedAnswer":{"@type":"Answer","text":"No. Terminate at the two physical ends of the trunk when required by the interface and cable specification, not at every sensor. Check for built-in termination and biasing."}},{"@type":"Question","name":"Will MQTT QoS 1 protect sensor readings during an Internet outage?","acceptedAnswer":{"@type":"Answer","text":"QoS 1 alone is not an offline historian. Use a persistent, bounded local queue with timestamps and IDs, then replay after reconnection. QoS 1 messages may be duplicated."}},{"@type":"Question","name":"How should a tablet display stale sensor data?","acceptedAnswer":{"@type":"Answer","text":"Display last sample time, connection state and freshness; explicitly mark values stale after an engineering-defined timeout rather than showing old values as live."}},{"@type":"Question","name":"Can the same readings drive a safety shutdown?","acceptedAnswer":{"@type":"Answer","text":"Not without a separate hazard analysis and appropriately designed and validated protective system. Cloud connectivity and a general monitoring gateway should not be treated as a safety-rated interlock."}}]}]}</script>
 <style>
 :root{color-scheme:light}.rs-guide{max-width:1040px;margin:0 auto;padding:34px 20px 76px;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#182638;line-height:1.78}.rs-guide h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.16;letter-spacing:-.035em;margin:15px 0}.rs-guide h2{font-size:clamp(1.38rem,2.4vw,1.95rem);line-height:1.3;margin:42px 0 15px}.rs-guide h3{font-size:1.16rem;margin:26px 0 8px}.rs-guide p,.rs-guide li{color:#3e5064}.rs-guide a{color:#0f6280;text-decoration:underline;text-underline-offset:3px}.rs-guide .eyebrow{font-size:.85rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#146c7a}.rs-guide .lede{font-size:1.13rem;max-width:850px}.rs-guide .hero{width:100%;height:auto;display:block;border-radius:18px;margin:22px 0 8px}.rs-guide .caption{font-size:.86rem;color:#687a8c;margin:3px 0 24px}.rs-guide .answer{background:#eaf6f7;border-left:4px solid #21848b;padding:18px 20px;border-radius:10px;margin:24px 0}.rs-guide .navbox{background:#f6f8fb;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;margin:24px 0}.rs-guide .navbox ul{columns:2;margin:8px 0;padding-left:22px}.rs-guide .note{background:#fff7e8;border-left:4px solid #d68a2b;padding:15px 18px;border-radius:8px}.rs-guide .diagram{background:#10253a;color:#ecf6f7;padding:26px 16px 12px;border-radius:18px;overflow:auto}.rs-guide .diagram svg{width:100%;height:auto;min-width:590px;display:block}.rs-guide .tablewrap{overflow-x:auto;border:1px solid #dce5ed;border-radius:12px}.rs-guide table{border-collapse:collapse;width:100%;font-size:.94rem}.rs-guide th,.rs-guide td{border-bottom:1px solid #e4ebf0;padding:12px 14px;text-align:left;vertical-align:top}.rs-guide th{background:#eff6f8;color:#163447}.rs-guide tr:last-child td{border-bottom:0}.rs-guide pre{max-width:100%;overflow-x:auto;background:#15273b;color:#e5f3f2;padding:21px;border-radius:12px;line-height:1.65;font-size:.88rem}.rs-guide code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.rs-guide .steps li{margin:8px 0}.rs-guide .faq details{border-top:1px solid #dbe4e9;padding:14px 0}.rs-guide .faq summary{font-weight:700;cursor:pointer;color:#183445}.rs-guide .faq details p{margin:9px 0}.rs-guide .sources li{word-break:break-word}.rs-guide .related{border-top:1px solid #e1e8ee;margin-top:42px;padding-top:18px}.rs-guide .meta{font-size:.9rem;color:#6a7888}@media(max-width:680px){.rs-guide{padding:22px 16px 55px}.rs-guide .navbox ul{columns:1}.rs-guide .tablewrap{font-size:.87rem}.rs-guide .diagram{padding:12px 8px}.rs-guide h2{margin-top:32px}}
 </style>
@@ -22,14 +22,15 @@
 <main class="rs-guide" id="xenors-main-content">
 <nav aria-label="Breadcrumb" class="meta"><a href="/">Home</a> / <a href="/plc/">PLC &amp; Automation</a> / RS485 to MQTT</nav>
 <p class="eyebrow">Industrial IoT • Modbus RTU • Commissioning</p>
-<h1>30 RS485 Temperature and Humidity Sensors to MQTT Cloud: Design and Commissioning Guide</h1>
-<p class="lede">Need live temperature and relative-humidity readings from 30 locations on a tablet, with cloud history and no missing data when the Internet drops? This guide turns that requirement into a practical RS485 Modbus RTU network, edge polling design, durable MQTT pipeline and repeatable acceptance test.</p>
-<p class="meta">Published 16 November 2026 · Engineering design guide · Vendor-neutral examples, not a claim of a completed site installation</p>
+<h1>Connect 30 RS485 Temperature and Humidity Sensors: Modbus RTU, Duplicate IDs and MQTT</h1>
+<p class="lede">To monitor 30 RS485 temperature and humidity sensors, use Modbus RTU polling, a local data store and an MQTT gateway. Every sensor on one serial bus needs a unique slave ID. If all instruments are fixed at address 1, separate the serial segments or use a gateway with explicit routing. This guide explains both designs, polling budgets and offline data recovery.</p>
+<p class="meta">Published 16 November 2026 · Updated <time datetime="2026-12-20">20 December 2026</time> · Engineering design guide · Vendor-neutral examples, not a claim of a completed site installation</p>
 <img class="hero" src="/images/industrial-automation-plc-integration.webp" alt="Industrial PLC and sensor network automation illustration for RS485 Modbus gateway design" width="1200" height="630">
 <p class="caption">Illustrative industrial automation hero. The custom wiring and data-flow architecture below describes this specific 30-sensor design.</p>
 <div class="answer"><strong>Quick answer:</strong> A typical architecture uses 30 uniquely addressed RS485 temperature/humidity sensors on an appropriately engineered Modbus RTU bus, one local master or RS485-to-IP gateway, an edge computer with a durable timestamped queue, and an MQTT broker over TLS. The tablet reads a local dashboard when offline and a synced cloud history when online. Bus loading, power, register maps, security and read-cycle budgets must be verified against actual hardware.</div>
 <nav class="navbox" aria-label="On this page"><strong>Jump to</strong><ul>
 <li><a href="#architecture">Architecture</a></li><li><a href="#wiring">RS485 wiring</a></li>
+<li><a href="#duplicate-id">Duplicate slave IDs and isolated gateways</a></li>
 <li><a href="#polling">30-device polling budget</a></li><li><a href="#registers">Register map</a></li>
 <li><a href="#cloud">MQTT + offline storage</a></li><li><a href="#commission">Commissioning checklist</a></li>
 <li><a href="#costs">Parts and cost drivers</a></li><li><a href="#faq">Buyer questions</a></li>
@@ -59,6 +60,55 @@
 <p>The <a href="https://www.modbus.org/modbus-specifications" rel="noopener">Modbus Organization’s current specification index</a> points implementers to the Serial Line Protocol and Implementation Guide V1.02. It describes termination at both physical ends and how polarization should be coordinated; it does <em>not</em> justify placing a resistor at every sensor.</p>
 <p class="note"><strong>Do not guess terminal pins or apply 24 V to RS485 data terminals.</strong> The connector marked A/B/COM is a data interface; supply terminals are different. Check the exact sensor drawing and isolation arrangement before energizing. For long/noisy sites, choose isolated interfaces and an appropriate surge-protection strategy.</p>
 </section>
+<section id="duplicate-id">
+<h2>What if every RS485 Modbus sensor has the same slave ID?</h2>
+<p>If 30 temperature and humidity sensors all answer at address 1 and their addresses cannot be changed, do not connect them all to one ordinary RS485 bus. Multiple responders can transmit at once, causing CRC errors, timeouts or even apparently valid but unattributable readings. A successful CRC verifies frame integrity, not which physical sensor produced a response. Increasing retries or changing the MQTT topic cannot resolve this ambiguity.</p>
+<h3>Choose a routing architecture before buying gateways</h3>
+<div class="tablewrap"><table><thead><tr><th>Architecture</th><th>Can fixed ID 1 be reused?</th><th>Design requirement</th></tr></thead><tbody>
+<tr><td>One shared RS485 trunk</td><td>No</td><td>Configure a unique address on every responder using the documented vendor procedure, with other duplicate devices disconnected.</td></tr>
+<tr><td>Independent isolated serial ports</td><td>Yes, on different segments</td><td>One fixed-ID sensor per independent segment; use a stable port identifier and verify that ports do not share a downstream bus.</td></tr>
+<tr><td>Modbus TCP-to-RTU gateways</td><td>Yes, across independent routes</td><td>Use separate gateway endpoints or documented per-port routing. A single TCP gateway feeding one shared serial trunk does not fix the collision.</td></tr>
+<tr><td>Addressed LoRa or other wireless serial bridge</td><td>Only if individually routed</td><td>Select exactly one remote node per transaction and verify response attribution, timeout behavior and local segment isolation. Transparent broadcast radios are insufficient.</td></tr>
+</tbody></table></div>
+<p>The Modbus Organization's <a href="https://www.modbus.org/modbus-specifications">Serial Line V1.02 and TCP/IP implementation guides</a> distinguish a serial slave address from the TCP routing identifier. On a TCP-to-serial gateway, the destination endpoint and routing configuration together determine the downstream device. A different TCP transaction ID alone does not distinguish identical responders on the same wire.</p>
+<h3>Read-only commissioning procedure for duplicate addresses</h3>
+<ol><li>With the network safely isolated, connect one sensor at a time. Confirm its documented serial format, slave address, function code and register map using a read-only request. Record its physical label and observed response.</li><li>If the manufacturer documents an address-setting procedure, assign a unique address individually and confirm it persists after a power cycle. Do not guess writable registers or broadcast configuration changes.</li><li>If addresses are fixed, provision separate routes. Poll each route individually and change the test condition at only one sensor within its operating range; verify only its logical reading changes.</li><li>Disconnect one test sensor and verify only that sensor becomes unavailable. Repeat for each route. Reconnect it and verify the same logical identity returns after gateway restart. Record timeouts and CRC errors independently.</li></ol>
+<h3>Python: validate a 30-sensor route map before polling</h3>
+<p>Use a stable logical sensor ID for the tablet and MQTT topic, and a separate physical route for communication. The following standalone Python example validates a simple configuration without connecting to hardware. A segment string must refer to a genuinely independent serial bus, not merely a different alias for the same wire. For USB adapters use stable device identifiers rather than assuming COM numbers never change.</p>
+<pre><code>def validate_routes(routes):
+    seen_routes = set()
+    seen_ids = set()
+    for sensor_id, segment, slave_id in routes:
+        if not sensor_id or not segment or not 1 &lt;= slave_id &lt;= 247:
+            raise ValueError("Invalid sensor route")
+        key = (segment, slave_id)
+        if key in seen_routes or sensor_id in seen_ids:
+            raise ValueError("Duplicate route or logical sensor ID")
+        seen_routes.add(key)
+        seen_ids.add(sensor_id)
+
+# Two genuinely independent serial segments, both using ID 1.
+validate_routes([("th-01", "gateway-a/port-1", 1),
+                 ("th-02", "gateway-b/port-1", 1)])
+
+# Thirty independently routed fixed-address devices.
+validate_routes([(f"th-{i:02}", f"segment-{i:02}", 1)
+                 for i in range(1, 31)])
+
+for bad in [
+    [("th-01", "bus-a", 1), ("th-02", "bus-a", 1)],
+    [("th-01", "bus-a", 1), ("th-01", "bus-b", 1)],
+    [("th-01", "bus-a", 0)],
+    [("th-01", "bus-a", 248)],
+]:
+    try:
+        validate_routes(bad)
+    except ValueError:
+        continue
+    raise AssertionError("Invalid route was accepted")
+print("Route checks passed")</code></pre>
+<p>Expected output: <code>Route checks passed</code>. This is a configuration check only; it cannot discover an incorrectly wired gateway or prove that a radio is routing unicast traffic. A real poller must bind each segment to its actual transport, serialize transactions per bus, validate the response and tag the reading with the configured logical ID. Store both the logical ID and route in diagnostics so maintenance can trace a failed sensor without mixing histories.</p>
+</section>
 <section id="polling">
 <h2>3. How fast can one gateway read 30 sensors?</h2>
 <p>Do not promise a fixed update rate from the sensor count alone. Polling depends on baud rate, serial framing, number of registers, device turnaround, gateway overhead, timeouts and retries. Many temperature/humidity applications need a reliable multi-second refresh rather than aggressive sub-second scanning.</p>
@@ -68,6 +118,7 @@
                 + retry allowance) per polled device
 data_age   = now - timestamp_of_last_valid_sample
 </code></pre>
+<p>For an illustrative 30 ms successful transaction budget and one failed sensor taking 300 ms in total, a serial round lasts 29 × 30 + 300 = 1,170 ms. With three failed sensors it becomes 27 × 30 + 3 × 300 = 1,710 ms. These are planning values, not measurements. Parallel independent ports may improve total throughput, but a shared wireless channel or gateway may still serialize requests. Bound retries and measure valid sample age by sensor.</p>
 <p>Set a cycle-time objective, then measure the 95th-percentile and worst-case <em>valid sample age</em> with all 30 nodes attached. Pilot with three real sensors first, expand to 10, then 30. Do not compensate for a badly wired bus by simply increasing retries indefinitely.</p>
 </section>
 <section id="registers">
@@ -85,7 +136,7 @@ data_age   = now - timestamp_of_last_valid_sample
 <pre><code># Pseudocode; adapt to the gateway and register map
 for sensor in configured_sensors:
     try:
-        raw = read_modbus(sensor.slave_id, sensor.register_map)
+        raw = read_modbus(sensor.route, sensor.slave_id, sensor.register_map)
         value = decode_with_vendor_scale(raw)
         if not within_plausible_physical_range(value):
             record_invalid(sensor, reason="out_of_range")
@@ -152,7 +203,7 @@ for sensor in configured_sensors:
 <section id="faq" class="faq">
 <h2>Frequently asked questions</h2>
 <details><summary>Can one gateway handle all 30 temperature and humidity sensors?</summary><p>Often yes, but only after checking the gateway's Modbus address count, RS485 transceiver unit loading, cable constraints and the time budget. The number 30 by itself is not an engineering guarantee.</p></details>
-<details><summary>Should every sensor use a different Modbus slave address?</summary><p>Yes, every responder on one serial segment needs a unique configured address. A duplicate address is a common cause of unreliable data and apparent communication noise.</p></details>
+<details><summary>Should every sensor use a different Modbus slave address?</summary><p>Every responder on the same serial segment needs a unique address. Fixed address 1 can be reused on genuinely independent serial segments or individually routed gateways, but not by multiple responders on one shared bus.</p></details>
 <details><summary>Do I install a 120-ohm terminator at each sensor?</summary><p>No. Install termination at the appropriate two physical ends of the trunk when required. Confirm built-in terminations and cable characteristic impedance before adding external parts.</p></details>
 <details><summary>Can MQTT QoS 1 save readings during an Internet outage?</summary><p>Not alone. A durable local database or supported gateway queue must store readings; QoS 1 can then help deliver them when connectivity returns. The cloud must handle duplicate deliveries.</p></details>
 <details><summary>Why does the tablet still show a temperature after a sensor goes offline?</summary><p>Most systems retain the last value. That is fine for history, but it must be labeled stale with a timestamp and fault indicator so an operator cannot mistake it for a live reading.</p></details>
@@ -160,7 +211,7 @@ for sensor in configured_sensors:
 </section>
 <section class="related">
 <h2>Related Xenors engineering guides</h2>
-<p>Start with <a href="/plc/plc-basics-inputs-outputs-ladder-logic/">PLC Basics: Inputs, Outputs and Ladder Logic</a> if you are learning digital interfaces, then use the broader <a href="/industrial-automation-plc-integration/">Industrial Automation and PLC Integration Guide</a> for network, commissioning and maintenance planning. Explore the <a href="/plc/">PLC &amp; Automation learning hub</a> for related tutorials.</p>
+<p>Start with <a href="/plc/plc-basics-inputs-outputs-ladder-logic/">PLC Basics: Inputs, Outputs and Ladder Logic</a> if you are learning digital interfaces, then use the broader <a href="/industrial-automation-plc-integration/">Industrial Automation and PLC Integration Guide</a> for network, commissioning and maintenance planning. For Ethernet gateway addressing and communication health, compare the <a href="/plc/edge-ai-vision-plc-modbus-integration/">Modbus TCP and PLC handshake guide</a>. Explore the <a href="/plc/">PLC &amp; Automation learning hub</a> for related tutorials.</p>
 </section>
 <section class="sources">
 <h2>Primary references</h2>
